@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ElvoCareer — Career Intelligence Workspace | ElvoLabs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/elvolabs-static/elvo.css">
+  <link rel="stylesheet" href="/elvolabs-static/scholaros.css">
+  <link rel="stylesheet" href="/elvolabs-static/elvocareer.css">
+</head>
+<body>
+<div class="sc-shell">
+  <div class="sc-scrim" id="sc-scrim" aria-hidden="true"></div>
+  <aside class="sc-sidebar" id="sc-sidebar" aria-label="ElvoCareer Navigation">
+    <div class="sc-brand-row">
+      <a href="/elvocareer" class="sc-brand-link">
+        <span class="sc-brand-mark">EC</span>
+        <span class="sc-brand-word">Elvo<em>Career</em></span>
+      </a>
+    </div>
+    <a href="/dashboard" class="sc-back-link">← Marketplace</a>
+
+    <div class="sc-cat">Workspace</div>
+    <button class="sc-nav-item active" data-nav="overview"><span class="sc-nav-ico">⌂</span><span class="sc-nav-label">Overview</span></button>
+    <button class="sc-nav-item" data-nav="runs"><span class="sc-nav-ico">◷</span><span class="sc-nav-label">Past Runs</span></button>
+
+    <div class="sc-cat">Profile &amp; Resume</div>
+    <button class="sc-nav-item" data-nav="career_profile"><span class="sc-nav-ico">◉</span><span class="sc-nav-label">Career Profile</span></button>
+    <button class="sc-nav-item" data-nav="skills_gap"><span class="sc-nav-ico">⇄</span><span class="sc-nav-label">Skills Gap</span></button>
+    <button class="sc-nav-item" data-nav="resume_intelligence"><span class="sc-nav-ico">▤</span><span class="sc-nav-label">Resume Intelligence</span></button>
+    <button class="sc-nav-item" data-nav="resume_builder"><span class="sc-nav-ico">✎</span><span class="sc-nav-label">Resume Builder</span></button>
+    <button class="sc-nav-item" data-nav="ats_analysis"><span class="sc-nav-ico">✓</span><span class="sc-nav-label">ATS Analysis</span></button>
+    <button class="sc-nav-item" data-nav="jd_analysis"><span class="sc-nav-ico">≡</span><span class="sc-nav-label">Job Description</span></button>
+
+    <div class="sc-cat">Opportunities</div>
+    <button class="sc-nav-item" data-nav="job_matching"><span class="sc-nav-ico">⌕</span><span class="sc-nav-label">Job Matching</span></button>
+    <button class="sc-nav-item" data-nav="cover_letter"><span class="sc-nav-ico">✉</span><span class="sc-nav-label">Cover Letters</span></button>
+    <button class="sc-nav-item" data-nav="interview_prep"><span class="sc-nav-ico">◈</span><span class="sc-nav-label">Interview Prep</span></button>
+
+    <div class="sc-cat">Growth</div>
+    <button class="sc-nav-item" data-nav="career_roadmap"><span class="sc-nav-ico">➜</span><span class="sc-nav-label">Career Roadmap</span></button>
+    <button class="sc-nav-item" data-nav="career_research"><span class="sc-nav-ico">⌘</span><span class="sc-nav-label">Career Research</span></button>
+    <button class="sc-nav-item" data-nav="portfolio_builder"><span class="sc-nav-ico">▦</span><span class="sc-nav-label">Portfolio Builder</span></button>
+
+    <div class="sc-user-box">
+      <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8c9ab0">Signed in as</div>
+      <div id="sb-user" style="font-size:13px;font-weight:500;margin:4px 0 12px;color:#f4f1ea;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">—</div>
+      <button type="button" class="btn btn-ghost-light btn-sm btn-full" id="btn-logout">Sign Out</button>
+    </div>
+  </aside>
+
+  <div class="sc-main-wrap">
+    <main class="sc-main">
+      <header class="sc-topbar">
+        <div style="display:flex;align-items:center;gap:12px;min-width:0">
+          <button type="button" class="btn btn-ghost btn-sm sc-mobile-menu" id="mobile-menu-btn" aria-label="Open menu">☰</button>
+          <div style="min-width:0">
+            <div class="sc-crumb" id="page-crumb">ElvoCareer · Overview</div>
+            <h1 class="sc-page-title" id="page-title">Your career, with a team of specialists</h1>
+            <div class="sc-page-sub" id="page-sub">Twelve AI agents analyze your profile, resume and goals — then build the documents and plans you need.</div>
+          </div>
+        </div>
+        <div class="sc-topbar-actions">
+          <button type="button" class="sound-btn" data-sound-toggle aria-pressed="false"></button>
+          <span class="badge badge-inactive" id="tier-pill">Checking…</span>
+          <span class="badge badge-accent hidden" id="runs-pill"></span>
+        </div>
+      </header>
+
+      <!-- Unentitled gate -->
+      <div id="inactive-gate" class="card hidden" style="text-align:center;padding:56px 32px;max-width:580px;margin:40px auto">
+        <span class="eyebrow accent">Access Required</span>
+        <h2 class="font-serif" style="margin:12px 0 12px;font-size:32px;font-weight:400;color:var(--midnight)">
+          Activate ElvoCareer Basic <em style="color:var(--lavender)">Free Forever</em>
+        </h2>
+        <p style="color:var(--ink-soft);margin:0 auto 26px;max-width:440px;font-size:14.8px">
+          Your ElvoCareer workspace is not active yet. Enable the Basic plan right now with zero payment and no waiting.
+        </p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button type="button" class="btn btn-primary btn-lg" id="btn-quick-free">Activate Free Forever →</button>
+          <a href="/dashboard" class="btn btn-ghost btn-lg">Return to Marketplace</a>
+        </div>
+      </div>
+
+      <div id="ws-active">
+        <!-- OVERVIEW -->
+        <section id="view-overview">
+          <div class="sc-welcome-hero">
+            <div style="flex:1;min-width:260px">
+              <span class="eyebrow accent">Welcome to ElvoCareer</span>
+              <h2 id="welcome-name">Your career, <em>clarified.</em></h2>
+              <p>ElvoCareer is a team of twelve specialist agents. Tell it about yourself once — through your resume or a short brief — and it can map your skills gaps, rebuild your resume for applicant tracking systems, match you to real jobs, write cover letters, prepare you for interviews, and chart your next three years.</p>
+            </div>
+            <div class="sc-welcome-actions">
+              <button type="button" class="btn btn-primary" id="ov-start-profile">Build my Career Profile →</button>
+              <button type="button" class="btn btn-ghost" id="ov-upload">Upload Resume PDF</button>
+            </div>
+          </div>
+          <div class="sc-steps-strip">
+            <div class="sc-step-card"><span class="sc-step-num">1</span><div><h4>Know yourself</h4><p>Career Profile and Skills Gap agents turn your background into a structured, honest picture.</p></div></div>
+            <div class="sc-step-card"><span class="sc-step-num">2</span><div><h4>Package it</h4><p>Resume Builder, ATS Analysis and Cover Letters make your experience impossible to skim past.</p></div></div>
+            <div class="sc-step-card"><span class="sc-step-num">3</span><div><h4>Move forward</h4><p>Job Matching, Interview Prep, Roadmap, Research and Portfolio carry you into the offer.</p></div></div>
+          </div>
+          <div id="overview-cards"></div>
+        </section>
+
+        <!-- PAST RUNS -->
+        <section id="view-runs" class="hidden">
+          <div class="sc-cat-head"><h3>Past agent runs</h3><p>Every analysis is saved privately to your account.</p></div>
+          <div id="runs-list"><div class="cv-empty">Loading…</div></div>
+        </section>
+
+        <!-- SECTION VIEWS (generated) -->
+        <section id="view-section" class="hidden">
+          <div class="sc-cat-head"><h3 id="sec-title"></h3><p id="sec-sub"></p></div>
+          <div id="sec-lock" class="cv-lock hidden"></div>
+          <form class="cv-form" id="sec-form" novalidate></form>
+          <div id="sec-results"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<input type="file" id="resume-file" accept="application/pdf,.pdf" hidden>
+
+<script src="/elvolabs-static/elvo-sound.js"></script>
+<script src="/elvolabs-static/elvo.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  /* ---------------- Section registry ---------------- */
+  const F = (key, label, opts = {}) => ({ key, label, ...opts });
+  const TALL = { tall: true };
+  const SECTIONS = {
+    career_profile: {
+      title: 'Career Profile Agent', group: 'Profile & Resume',
+      sub: 'Paste your resume text or describe your background — education, skills, experience, projects and goals — and get a structured career profile.',
+      card: 'Turn messy background into a clean, structured profile the other agents can reason about.',
+      fields: [F('prompt', 'About you', { ...TALL, required: true, placeholder: 'Paste your resume text here, or describe yourself: education, technical & soft skills, work experience, projects, certifications, interests and career goals.' })],
+    },
+    skills_gap: {
+      title: 'Skills Gap Analyzer', group: 'Profile & Resume',
+      sub: 'Compare your existing skills against a target role and get a prioritized learning roadmap.',
+      card: 'See exactly which skills you already have, which are missing, and what to learn first.',
+      fields: [
+        F('prompt', 'Your skills & background', { ...TALL, required: true, placeholder: 'List your skills and experience — e.g. Python, SQL, 2 years of data analysis, BSc Computer Science…' }),
+        F('target_career', 'Target role or career', { placeholder: 'e.g. Data Scientist, Product Manager, Civil Engineer…' }),
+      ],
+    },
+    resume_intelligence: {
+      title: 'Resume Intelligence', group: 'Profile & Resume',
+      sub: 'Upload a PDF resume (or paste the text) and extract structured, verified career data.',
+      card: 'Upload your PDF and get back clean, sectioned resume data — nothing invented.',
+      fields: [
+        F('resume_text', 'Resume text', { ...TALL, required: true, placeholder: 'Paste your resume text, or upload the PDF below.' }),
+        F('prompt', 'Anything specific to extract?', { placeholder: 'Optional — e.g. focus on my publications and certifications.' }),
+      ],
+      upload: true,
+    },
+    resume_builder: {
+      title: 'Resume Builder', group: 'Profile & Resume',
+      sub: 'Draft an ATS-friendly resume tailored to a target role, built only from your real profile.',
+      card: 'A complete, tailored resume in Markdown — keywords included, nothing fabricated.',
+      fields: [
+        F('prompt', 'Target role & key requirements', { ...TALL, required: true, placeholder: 'Paste the job description or describe the role: title, must-have skills, seniority…' }),
+        F('resume_text', 'Your resume text (optional)', { placeholder: 'Paste your current resume to improve on, or leave empty to build from your profile.' }),
+      ],
+      upload: true,
+    },
+    ats_analysis: {
+      title: 'ATS Analysis', group: 'Profile & Resume',
+      sub: 'Score a resume against a job description: keyword match, missing skills, formatting issues and fixes.',
+      card: 'An ATS compatibility score plus concrete fixes to get past screening software.',
+      fields: [
+        F('prompt', 'Target job requirements', { ...TALL, required: true, placeholder: 'Paste the full job description you are applying for…' }),
+        F('resume_text', 'Resume text (optional)', { placeholder: 'Paste your resume text, or upload the PDF below.' }),
+      ],
+      upload: true,
+    },
+    jd_analysis: {
+      title: 'Job Description Analyzer', group: 'Profile & Resume',
+      sub: 'Paste any job posting and extract title, requirements, keywords, red flags and ATS terms.',
+      card: 'Decode a job description into a clean requirements list before you apply.',
+      fields: [
+        F('job_description', 'Job description', { ...TALL, required: true, placeholder: 'Paste the complete job posting here…' }),
+      ],
+    },
+    job_matching: {
+      title: 'Job Matching Agent', group: 'Opportunities', requiresPro: true,
+      sub: 'Search live job listings and rank the best matches against your career profile.',
+      card: 'Real openings ranked by fit — with match scores and application links.',
+      fields: [
+        F('job_query', 'Job title or keyword', { required: true, placeholder: 'e.g. React Developer, Data Analyst, Registered Nurse…' }),
+        F('geo', 'Location', { placeholder: 'e.g. Lahore, Remote, Karachi… (optional)' }),
+        F('prompt', 'Your background', { placeholder: 'Optional — your skills, experience and what you are looking for.' }),
+      ],
+    },
+    cover_letter: {
+      title: 'Cover Letter Agent', group: 'Opportunities', requiresPro: true,
+      sub: 'Generate a tailored, professional cover letter for a specific job description.',
+      card: 'A personalized 250–400 word cover letter written from your real profile.',
+      fields: [
+        F('job_description', 'Job description', { ...TALL, required: true, placeholder: 'Paste the full job description…' }),
+        F('resume_text', 'Resume text (optional)', { ...TALL, placeholder: 'Paste your resume or upload the PDF below to personalize further.' }),
+        F('prompt', 'Notes for the letter', { placeholder: 'Optional — tone, things to emphasize, why this company…' }),
+      ],
+      upload: true,
+    },
+    interview_prep: {
+      title: 'Interview Preparation', group: 'Opportunities', requiresPro: true,
+      sub: 'Get role-specific technical, behavioral and scenario questions with sample answers.',
+      card: 'A complete interview prep guide personalized to your profile and the job.',
+      fields: [
+        F('job_description', 'Job description', { ...TALL, required: true, placeholder: 'Paste the job description for the role you are interviewing for…' }),
+        F('resume_text', 'Resume text (optional)', { ...TALL, placeholder: 'Paste your resume or upload the PDF below.' }),
+      ],
+      upload: true,
+    },
+    career_roadmap: {
+      title: 'Career Roadmap Agent', group: 'Growth', requiresPro: true,
+      sub: 'A staged, realistic development plan — skills, courses, projects and milestones.',
+      card: 'Short, medium and long-term milestones with the skills and projects to get there.',
+      fields: [
+        F('target_career', 'Target career', { required: true, placeholder: 'e.g. Senior Data Engineer, Consultant, Faculty…' }),
+        F('prompt', 'Your background & goals', { ...TALL, placeholder: 'Your current role, experience, education and where you want to be in 3–5 years.' }),
+        F('resume_text', 'Resume text (optional)', { placeholder: 'Paste resume text or upload the PDF below.' }),
+      ],
+      upload: true,
+    },
+    career_research: {
+      title: 'Career Research Agent', group: 'Growth', requiresPro: true,
+      sub: 'Research an occupation: responsibilities, requirements, salary, demand and certifications.',
+      card: 'A structured occupation report built on live career data — no invented statistics.',
+      fields: [
+        F('prompt', 'Occupation or career to research', { ...TALL, required: true, placeholder: 'e.g. UX Designer, Actuary, Renewable Energy Engineer…' }),
+      ],
+    },
+    portfolio_builder: {
+      title: 'Portfolio Builder', group: 'Growth', requiresPro: true,
+      sub: 'Turn your profile and resume into a publish-ready professional portfolio in Markdown.',
+      card: 'A complete portfolio — bio, skills, projects, experience — ready for a website.',
+      fields: [
+        F('resume_text', 'Resume text', { ...TALL, required: true, placeholder: 'Paste your resume or upload the PDF below — the portfolio is built only from this.' }),
+        F('prompt', 'Portfolio notes', { placeholder: 'Optional — links to include, projects to highlight, tone…' }),
+        F('target_career', 'Target career (optional)', { placeholder: 'e.g. Frontend Developer…' }),
+      ],
+      upload: true,
+    },
+  };
+
+  const GROUPS = [
+    { name: 'Profile & Resume', items: ['career_profile', 'skills_gap', 'resume_intelligence', 'resume_builder', 'ats_analysis', 'jd_analysis'] },
+    { name: 'Opportunities', items: ['job_matching', 'cover_letter', 'interview_prep'] },
+    { name: 'Growth', items: ['career_roadmap', 'career_research', 'portfolio_builder'] },
+  ];
+
+  const AGENT_LABELS = {
+    carr_out: 'Career Profile', gap_out: 'Skills Gap', resume_out: 'Resume Intelligence',
+    build_out: 'Resume Builder', ats_out: 'ATS Analysis', jd_out: 'Job Description',
+    match_out: 'Job Matching', cover_out: 'Cover Letter', prep_out: 'Interview Prep',
+    road_out: 'Career Roadmap', research_out: 'Career Research', port_out: 'Portfolio',
+  };
+
+  /* ---------------- State ---------------- */
+  let entitlement = null, sectionsMeta = [], user = null, runsUsed = 0, runsLimit = 0;
+  let tierRank = { Basic: 1, Pro: 2, Max: 3 };
+  let userRank = 0;
+  let currentSection = null;
+  let cvResumeText = '';
+
+  /* ---------------- Helpers ---------------- */
+  const $ = (id) => document.getElementById(id);
+  const esc = Elvo.escapeHtml;
+  const tierOf = () => (entitlement && entitlement.tier) || null;
+  const entActive = () => Boolean(entitlement && entitlement.is_active);
+
+  function sectionLocked(id) {
+    if (!entActive()) return true;
+    const meta = sectionsMeta.find(s => s.id === id);
+    const need = meta ? (meta.min_tier === 'Pro' ? 2 : 1) : 1;
+    return userRank < need;
+  }
+
+  function lockIcon() {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  }
+
+  function setSidebar(open) {
+    $('sc-sidebar').classList.toggle('open', open);
+    $('sc-scrim').classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  /* ---------------- Markdown-lite renderer ---------------- */
+  function renderMd(src) {
+    if (!src) return '';
+    let s = String(src);
+    // extract code blocks first
+    const blocks = [];
+    s = s.replace(/```([\s\S]*?)```/g, (_, code) => { blocks.push(code); return `\u0000CB${blocks.length - 1}\u0000`; });
+    s = esc(s);
+    s = s.replace(/\u0000CB(\d+)\u0000/g, (_, i) => `<pre><code>${blocks[+i]}</code></pre>`);
+    s = s.replace(/^######\s?(.*)$/gm, '<h4>$1</h4>')
+         .replace(/^#####\s?(.*)$/gm, '<h4>$1</h4>')
+         .replace(/^####\s?(.*)$/gm, '<h4>$1</h4>')
+         .replace(/^###\s?(.*)$/gm, '<h3>$1</h3>')
+         .replace(/^##\s?(.*)$/gm, '<h2>$1</h2>')
+         .replace(/^#\s?(.*)$/gm, '<h1>$1</h1>')
+         .replace(/^\s*[-*]\s+(.*)$/gm, '<li>$1</li>')
+         .replace(/(<li>.*<\/li>\n?)+/g, m => `<ul>${m}</ul>`)
+         .replace(/^\s*\d+\.\s+(.*)$/gm, '<li>$1</li>')
+         .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+         .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
+         .replace(/`([^`\n]+)`/g, '<code>$1</code>')
+         .replace(/^---+$/gm, '<hr>')
+         .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+         .replace(/\n{2,}/g, '</p><p>').replace(/\n/g, '<br>');
+    return `<div class="cv-md"><p>${s}</p></div>`;
+  }
+
+  function looksJson(s) {
+    const t = String(s).trim();
+    return (t.startsWith('{') && t.endsWith('}')) || (t.startsWith('[') && t.endsWith(']'));
+  }
+
+  function agentBody(content) {
+    if (!content) return '';
+    let s = String(content).trim();
+    const fenced = s.match(/^```(?:json)?\s*([\s\S]*?)```$/i);
+    if (fenced) s = fenced[1].trim();
+    if (looksJson(s)) {
+      try { return `<pre>${esc(JSON.stringify(JSON.parse(s), null, 2))}</pre>`; }
+      catch { /* fall through */ }
+    }
+    return renderMd(s);
+  }
+
+  /* ---------------- Views ---------------- */
+  function showView(name) {
+    ['overview', 'runs', 'section'].forEach(v => $('view-' + v).classList.toggle('hidden', v !== name));
+    setSidebar(false);
+  }
+
+  function setCrumb(crumb, title, sub) {
+    $('page-crumb').textContent = crumb;
+    $('page-title').textContent = title;
+    $('page-sub').textContent = sub;
+  }
+
+  function goOverview() {
+    showView('overview');
+    setCrumb('ElvoCareer · Overview', 'Your career, with a team of specialists', 'Twelve AI agents analyze your profile, resume and goals — then build the documents and plans you need.');
+    document.querySelectorAll('.sc-nav-item').forEach(b => b.classList.toggle('active', b.dataset.nav === 'overview'));
+    renderOverviewCards();
+  }
+
+  function goRuns() {
+    showView('runs');
+    setCrumb('ElvoCareer · Workspace', 'Past Runs', 'Every analysis is saved privately to your account.');
+    document.querySelectorAll('.sc-nav-item').forEach(b => b.classList.toggle('active', b.dataset.nav === 'runs'));
+    loadRuns();
+  }
+
+  function renderOverviewCards() {
+    const mount = $('overview-cards');
+    mount.innerHTML = GROUPS.map(g => `
+      <div class="sc-cat-block">
+        <div class="sc-cat-head"><h3>${esc(g.name)}</h3><p>${g.items.length} specialist${g.items.length > 1 ? 's' : ''}</p></div>
+        <div class="sc-cards-grid">
+          ${g.items.map(id => {
+            const s = SECTIONS[id];
+            const locked = sectionLocked(id);
+            const meta = sectionsMeta.find(x => x.id === id);
+            const need = meta && meta.min_tier === 'Pro' ? 'Pro' : 'Basic';
+            return `
+            <button type="button" class="sc-feat-card" data-section="${id}">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                <strong style="font-size:14.5px;color:var(--midnight)">${esc(s.title)}</strong>
+                ${locked ? `<span class="sc-nav-lock" title="Requires ElvoCareer ${need}">${lockIcon()}</span>` : ''}
+              </div>
+              <p style="margin:0;font-size:12.8px;color:var(--ink-soft);line-height:1.55">${esc(s.card)}</p>
+              <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)">${esc(need)} plan</span>
+            </button>`;
+          }).join('')}
+        </div>
+      </div>`).join('');
+    mount.querySelectorAll('[data-section]').forEach(b => b.addEventListener('click', () => openSection(b.dataset.section)));
+  }
+
+  function openSection(id) {
+    const s = SECTIONS[id];
+    if (!s) return;
+    currentSection = id;
+    showView('section');
+    setCrumb(`ElvoCareer · ${s.group}`, s.title, s.sub);
+    document.querySelectorAll('.sc-nav-item').forEach(b => b.classList.toggle('active', b.dataset.nav === id));
+
+    const locked = sectionLocked(id);
+    const meta = sectionsMeta.find(x => x.id === id);
+    const need = meta && meta.min_tier === 'Pro' ? 'Pro' : 'Basic';
+    const lockBox = $('sec-lock');
+    if (locked) {
+      lockBox.classList.remove('hidden');
+      lockBox.innerHTML = `${lockIcon()} <span><strong>Requires ElvoCareer ${need}.</strong> ${entActive() ? `Your current plan is ${esc(tierOf())}.` : 'Activate Basic Free Forever or upgrade to Pro from the Product Hub.'}</span>
+        <a href="/dashboard" class="btn btn-ghost btn-sm" style="margin-left:auto">View plans →</a>`;
+    } else {
+      lockBox.classList.add('hidden');
+      lockBox.innerHTML = '';
+    }
+
+    // Build form
+    const form = $('sec-form');
+    form.innerHTML = s.fields.map(f => `
+      <div class="cv-field">
+        <label for="f-${f.key}">${esc(f.label)}${f.required ? ' <span style="color:var(--danger)">*</span>' : ''}</label>
+        ${f.key === 'resume_text' && s.upload ? `
+          <div class="cv-upload-row" style="margin-bottom:8px">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-pdf">↑ Upload resume PDF</button>
+            <span class="cv-upload-name" id="pdf-name">${cvResumeText ? 'Resume text loaded ✓' : 'No file selected'}</span>
+          </div>` : ''}
+        <textarea id="f-${f.key}" class="${f.tall ? 'tall' : ''}" placeholder="${esc(f.placeholder || '')}" ${f.required ? 'required' : ''}></textarea>
+        ${f.hint ? `<div class="cv-hint">${esc(f.hint)}</div>` : ''}
+      </div>`).join('') + `
+      <div class="cv-run-bar">
+        <button type="submit" class="btn btn-primary" id="btn-run" ${locked ? 'disabled' : ''}>${locked ? 'Locked' : 'Run ' + esc(s.title.replace(' Agent', ''))}</button>
+        <span class="cv-run-meta" id="run-meta">${runsLimit ? `${runsUsed}/${runsLimit} agent runs used this month` : ''}</span>
+      </div>`;
+
+    // Prefill resume text from earlier upload
+    if (cvResumeText) {
+      const rt = $('f-resume_text');
+      if (rt && !rt.value) rt.value = cvResumeText;
+    }
+
+    if (s.upload) {
+      $('btn-pdf').addEventListener('click', () => $('resume-file').click());
+    }
+    $('sec-results').innerHTML = '';
+  }
+
+  /* ---------------- Run ---------------- */
+  async function runSection(e) {
+    e.preventDefault();
+    const id = currentSection, s = SECTIONS[id];
+    const body = { section: id };
+    for (const f of s.fields) {
+      const el = $('f-' + f.key);
+      if (!el) continue;
+      let v = el.value.trim();
+      if (f.required && !v) { Elvo.toast(`${f.label} is required.`, 'error'); el.focus(); return; }
+      body[f.key] = v;
+    }
+    const btn = $('btn-run');
+    Elvo.setBusy(btn, true, 'Agents working…');
+    const results = $('sec-results');
+    results.innerHTML = `<div class="cv-loading"><div class="cv-spin"></div><p>Specialist agents are analyzing your request…</p><div class="cv-elapsed" id="cv-elapsed">0s</div></div>`;
+    const t0 = Date.now();
+    const timer = setInterval(() => { const el = $('cv-elapsed'); if (el) el.textContent = Math.round((Date.now() - t0) / 1000) + 's'; }, 500);
+    try {
+      const res = await Elvo.api('/api/career/run', { method: 'POST', body });
+      clearInterval(timer);
+      runsUsed++;
+      updateRunsPill();
+      const rm = $('run-meta');
+      if (rm && runsLimit) rm.textContent = `${runsUsed}/${runsLimit} agent runs used this month`;
+      renderResults(res);
+    } catch (err) {
+      clearInterval(timer);
+      let msg = err.message;
+      if (err.status === 403) msg = err.data?.detail || msg;
+      results.innerHTML = `<div class="alert error">${esc(msg)}</div>`;
+      if (err.status === 403) loadStatus();
+    } finally {
+      Elvo.setBusy(btn, false);
+    }
+  }
+
+  function renderResults(res) {
+    const outputs = res.output || {};
+    const keys = Object.keys(AGENT_LABELS).filter(k => (outputs[k] || '').trim());
+    $('sec-results').innerHTML = `
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+        <span class="badge badge-active">Completed</span>
+        <span class="cv-run-meta">${esc(res.label)} · ${res.agents.length} agent${res.agents.length > 1 ? 's' : ''} · ${(res.duration_ms / 1000).toFixed(1)}s · run #${res.run_id}</span>
+      </div>
+      <div class="cv-results">
+        ${keys.length ? keys.map(k => `
+          <div class="cv-agent-card">
+            <div class="cv-agent-head"><h4>${esc(AGENT_LABELS[k])}</h4><span class="cv-agent-tag">${esc(k.replace('_out', ''))}</span></div>
+            <div class="cv-agent-body">${agentBody(outputs[k])}</div>
+          </div>`).join('')
+        : '<div class="cv-empty">The agents completed but returned no output. Try rephrasing your request.</div>'}
+      </div>`;
+  }
+
+  /* ---------------- Runs history ---------------- */
+  async function loadRuns() {
+    const list = $('runs-list');
+    try {
+      const data = await Elvo.api('/api/career/status');
+      const runs = data.runs || [];
+      if (!runs.length) { list.innerHTML = '<div class="cv-empty">No agent runs yet — open any tool and run your first analysis.</div>'; return; }
+      list.innerHTML = runs.map(r => `
+        <div class="cv-run-row" data-run="${r.id}">
+          <div>
+            <div class="cv-run-title">${esc(SECTIONS[r.section]?.title || r.section)}</div>
+            <div class="cv-run-sub">${esc(r.prompt || '—')} · ${Elvo.formatDateTime(r.created_at)} · ${r.duration_ms}ms</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="badge ${r.status === 'completed' ? 'badge-active' : (r.status === 'failed' ? 'badge-failed' : 'badge-inactive')}">${esc(r.status)}</span>
+            <span style="color:var(--muted)">›</span>
+          </div>
+        </div>
+        <div class="cv-run-detail" id="run-detail-${r.id}"></div>`).join('');
+      list.querySelectorAll('.cv-run-row').forEach(row => row.addEventListener('click', async () => {
+        const d = $('run-detail-' + row.dataset.run);
+        if (d.classList.contains('open')) { d.classList.remove('open'); return; }
+        d.classList.add('open');
+        if (!d.dataset.loaded) {
+          d.innerHTML = '<div class="skeleton" style="height:60px"></div>';
+          try {
+            const detail = await Elvo.api(`/api/career/runs/${row.dataset.run}`);
+            const outs = detail.output || {};
+            const keys = Object.keys(AGENT_LABELS).filter(k => (outs[k] || '').trim());
+            d.innerHTML = keys.length
+              ? `<div class="cv-results">${keys.map(k => `
+                  <div class="cv-agent-card">
+                    <div class="cv-agent-head"><h4>${esc(AGENT_LABELS[k])}</h4></div>
+                    <div class="cv-agent-body">${agentBody(outs[k])}</div>
+                  </div>`).join('')}</div>`
+              : `<div class="cv-empty">No output stored for this run.</div>`;
+            d.dataset.loaded = '1';
+          } catch (err) { d.innerHTML = `<div class="alert error">${esc(err.message)}</div>`; }
+        }
+      }));
+    } catch (err) { list.innerHTML = `<div class="alert error">${esc(err.message)}</div>`; }
+  }
+
+  /* ---------------- PDF upload ---------------- */
+  $('resume-file').addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    const nameEl = $('pdf-name');
+    if (nameEl) nameEl.textContent = file.name + ' — uploading…';
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('parse', 'false');
+    try {
+      const res = await Elvo.api('/api/career/resume/parse', { method: 'POST', body: fd });
+      cvResumeText = res.resume_text || '';
+      const rt = $('f-resume_text');
+      if (rt) rt.value = cvResumeText;
+      if (nameEl) nameEl.textContent = `${file.name} → ${res.chars.toLocaleString()} chars loaded ✓`;
+      Elvo.toast('Resume text extracted — review it below, then run the agent.', 'success');
+    } catch (err) {
+      if (nameEl) nameEl.textContent = 'Upload failed';
+      Elvo.toast(err.message, 'error');
+    }
+  });
+
+  /* ---------------- Status / entitlement ---------------- */
+  function updateRunsPill() {
+    const pill = $('runs-pill');
+    if (!runsLimit) { pill.classList.add('hidden'); return; }
+    pill.classList.remove('hidden');
+    pill.textContent = `${runsUsed}/${runsLimit} runs this month`;
+    pill.className = 'badge ' + (runsUsed >= runsLimit ? 'badge-failed' : 'badge-accent');
+  }
+
+  async function loadStatus() {
+    try {
+      const data = await Elvo.api('/api/career/status');
+      entitlement = data.entitlement || null;
+      sectionsMeta = data.sections || [];
+      user = data.user || null;
+      runsUsed = data.usage?.runs_this_month || 0;
+      const lim = entitlement?.limits?.runs_per_month;
+      runsLimit = lim || 0;
+      userRank = tierRank[tierOf()] || 0;
+
+      $('sb-user').textContent = user?.display_name || user?.email || '—';
+      $('welcome-name').innerHTML = `Welcome${user?.display_name ? ', <em>' + esc(user.display_name.split(' ')[0]) + '</em>' : ''}`;
+
+      const pill = $('tier-pill');
+      if (entActive()) {
+        pill.className = 'badge badge-active';
+        pill.textContent = `ElvoCareer ${tierOf()}`;
+      } else {
+        pill.className = 'badge badge-inactive';
+        pill.textContent = 'Not activated';
+      }
+      updateRunsPill();
+
+      if (!entActive()) {
+        $('inactive-gate').classList.remove('hidden');
+        $('ws-active').classList.add('hidden');
+      } else {
+        $('inactive-gate').classList.add('hidden');
+        $('ws-active').classList.remove('hidden');
+        renderOverviewCards();
+        // refresh locks on current section view
+        if (!$('view-section').classList.contains('hidden') && currentSection) openSection(currentSection);
+      }
+    } catch (err) {
+      if (err.status === 401) window.location.href = '/login?next=/elvocareer';
+      else Elvo.toast(err.message, 'error');
+    }
+  }
+
+  /* ---------------- Wiring ---------------- */
+  document.querySelectorAll('.sc-nav-item[data-nav]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const nav = btn.dataset.nav;
+      if (nav === 'overview') goOverview();
+      else if (nav === 'runs') goRuns();
+      else openSection(nav);
+    });
+  });
+  $('sec-form').addEventListener('submit', runSection);
+  $('mobile-menu-btn').addEventListener('click', () => setSidebar(!$('sc-sidebar').classList.contains('open')));
+  $('sc-scrim').addEventListener('click', () => setSidebar(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setSidebar(false); });
+  $('btn-logout').addEventListener('click', () => Elvo.logout('/login'));
+  $('btn-quick-free').addEventListener('click', async () => {
+    Elvo.setBusy($('btn-quick-free'), true, 'Activating…');
+    try {
+      await Elvo.api('/api/elvolabs/subscriptions/activate-free', { method: 'POST', body: { product: 'elvocareer' } });
+      Elvo.toast('ElvoCareer Basic activated — Free Forever.', 'success');
+      loadStatus();
+    } catch (err) { Elvo.toast(err.message, 'error'); }
+    finally { Elvo.setBusy($('btn-quick-free'), false); }
+  });
+  $('ov-start-profile').addEventListener('click', () => openSection('career_profile'));
+  $('ov-upload').addEventListener('click', () => $('resume-file').click());
+
+  loadStatus();
+})();
+</script>
+</body>
+</html>

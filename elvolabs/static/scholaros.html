@@ -1,0 +1,1279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ScholarOS — Academic &amp; Research Workspace | ElvoLabs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/elvolabs-static/elvo.css">
+  <link rel="stylesheet" href="/elvolabs-static/scholaros.css">
+</head>
+<body>
+<div class="sc-shell">
+  <div class="sc-scrim" id="sc-scrim" aria-hidden="true"></div>
+  <!-- Calm Grouped Sidebar -->
+  <aside class="sc-sidebar" id="sc-sidebar" aria-label="ScholarOS Navigation">
+    <div class="sc-brand-row">
+      <a href="/scholaros" class="sc-brand-link">
+        <span class="sc-brand-mark">S</span>
+        <span class="sc-brand-word">Scholar<em>OS</em></span>
+      </a>
+    </div>
+    <a href="/dashboard" class="sc-back-link">← Marketplace</a>
+
+    <div class="sc-cat">Workspace</div>
+    <button class="sc-nav-item active" data-nav="home"><span class="sc-nav-ico">⌂</span><span class="sc-nav-label">Start Here</span></button>
+    <button class="sc-nav-item" data-nav="files"><span class="sc-nav-ico">▤</span><span class="sc-nav-label">My Study Files</span></button>
+    <button class="sc-nav-item" data-nav="history"><span class="sc-nav-ico">◷</span><span class="sc-nav-label">Past Results</span></button>
+
+    <div id="sc-sidebar-cats"></div>
+
+    <div class="sc-user-box">
+      <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8c9ab0">Signed in as</div>
+      <div id="sb-user" style="font-size:13px;font-weight:500;margin:4px 0 12px;color:#f4f1ea;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">—</div>
+      <button type="button" class="btn btn-ghost-light btn-sm btn-full" id="btn-logout">Sign Out</button>
+    </div>
+  </aside>
+
+  <!-- Main Workspace Column -->
+  <div class="sc-main-wrap">
+    <main class="sc-main">
+      <header class="sc-topbar">
+        <div style="display:flex;align-items:center;gap:12px;min-width:0">
+          <button type="button" class="btn btn-ghost btn-sm sc-mobile-menu" id="mobile-menu-btn" aria-label="Open menu">☰</button>
+          <div style="min-width:0">
+            <div class="sc-crumb" id="page-crumb">ScholarOS · Welcome</div>
+            <h1 class="sc-page-title" id="page-title">Your quiet academic desk</h1>
+            <div class="sc-page-sub" id="page-sub">Choose a goal below. Every tool includes plain-English instructions.</div>
+          </div>
+        </div>
+        <div class="sc-topbar-actions">
+          <button type="button" class="sound-btn" data-sound-toggle aria-pressed="false"></button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-open-tour">Quick Tour</button>
+          <span class="badge badge-inactive" id="tier-pill">Checking…</span>
+        </div>
+      </header>
+
+      <!-- Unentitled Gate (Instant Free Forever Basic Activation) -->
+      <div id="inactive-gate" class="card hidden" style="text-align:center;padding:56px 32px;max-width:580px;margin:40px auto">
+        <span class="eyebrow accent">Access Required</span>
+        <h2 class="font-serif" style="margin:12px 0 12px;font-size:32px;font-weight:400;color:var(--midnight)">
+          Activate ScholarOS Basic <em style="color:var(--sage)">Free Forever</em>
+        </h2>
+        <p style="color:var(--ink-soft);margin:0 auto 26px;max-width:440px;font-size:14.8px">
+          Your ScholarOS workspace is not active yet. Enable the Basic plan right now with zero payment and no waiting.
+        </p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button type="button" class="btn btn-primary btn-lg" id="btn-quick-free">Activate Free Forever →</button>
+          <a href="/dashboard" class="btn btn-ghost btn-lg">Return to Marketplace</a>
+        </div>
+      </div>
+
+      <!-- Active Workspace Views -->
+      <div id="ws-active">
+        <!-- HOME / START HERE -->
+        <section id="view-home">
+          <div class="sc-welcome-hero">
+            <div style="flex:1;min-width:260px">
+              <span class="eyebrow accent">Welcome to ScholarOS</span>
+              <h2>Calm, structured help for <em>study &amp; research</em>.</h2>
+              <p>
+                ScholarOS helps you understand exam results, spot weak concepts, practice with solutions,
+                plan revision, and discover real academic papers from OpenAlex — all without technical jargon.
+              </p>
+            </div>
+            <div class="sc-welcome-actions">
+              <button type="button" class="btn btn-primary" id="home-btn-files">Upload Study PDFs</button>
+              <button type="button" class="btn btn-ghost" id="home-btn-tour">Take a 30-sec Tour</button>
+            </div>
+          </div>
+
+          <div class="sc-steps-strip">
+            <div class="sc-step-card">
+              <span class="sc-step-num">1</span>
+              <div>
+                <h4>Add your PDFs (optional)</h4>
+                <p>Upload a course syllabus or past exam paper in <strong>My Study Files</strong> for tailored results.</p>
+              </div>
+            </div>
+            <div class="sc-step-card">
+              <span class="sc-step-num">2</span>
+              <div>
+                <h4>Pick one clear goal</h4>
+                <p>Choose from <strong>Academic Performance</strong>, <strong>Learning</strong>, or <strong>Research</strong> below.</p>
+              </div>
+            </div>
+            <div class="sc-step-card">
+              <span class="sc-step-num">3</span>
+              <div>
+                <h4>Click “How to use” anytime</h4>
+                <p>Every feature includes a simple step-by-step guide and a one-click example you can run.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="home-categories"></div>
+        </section>
+
+        <!-- MY STUDY FILES -->
+        <section id="view-files" class="hidden">
+          <div class="sc-upload-grid">
+            <div class="sc-upload-tile">
+              <span class="badge badge-active">Basic+</span>
+              <h4>Course Syllabi</h4>
+              <p>Used for topic mapping, practice questions, and personalized learning roadmaps.</p>
+              <div style="font-family:var(--font-mono);font-size:12px;color:var(--accent)" id="cnt-syllabus">0 uploaded</div>
+            </div>
+            <div class="sc-upload-tile">
+              <span class="badge badge-active">Basic+</span>
+              <h4>Past Exam Papers</h4>
+              <p>Used to classify questions, spot exam patterns, and analyze your performance.</p>
+              <div style="font-family:var(--font-mono);font-size:12px;color:var(--accent)" id="cnt-exam">0 uploaded</div>
+            </div>
+            <div class="sc-upload-tile">
+              <span class="badge badge-lavender">Max</span>
+              <h4>Research Papers</h4>
+              <p>Private PDF library for asking questions, tracking milestones, and side-by-side comparison.</p>
+              <div style="font-family:var(--font-mono);font-size:12px;color:var(--lavender)" id="cnt-research">0 uploaded</div>
+            </div>
+          </div>
+
+          <form class="sc-form-card" id="upload-form" style="margin-bottom:22px">
+            <h3 class="font-serif" style="margin:0 0 6px;font-size:22px;font-weight:400;color:var(--midnight)">Upload a PDF</h3>
+            <p style="margin:0 0 18px;font-size:13.5px;color:var(--ink-soft)">Files remain private to your account. Only valid PDF files are accepted.</p>
+            <div class="grid-3">
+              <div class="field">
+                <label for="doc-type">Folder / Purpose</label>
+                <select class="select" id="doc-type">
+                  <option value="syllabus">Course Syllabus (Basic+)</option>
+                  <option value="exam">Past Exam Paper (Basic+)</option>
+                  <option value="research">Research Paper (Max)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="doc-subject">Subject or Course</label>
+                <input class="input" id="doc-subject" placeholder="e.g. Linear Algebra, Biology">
+              </div>
+              <div class="field">
+                <label for="doc-file">PDF File</label>
+                <input class="input" id="doc-file" type="file" accept="application/pdf,.pdf" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" id="btn-upload">Upload &amp; Prepare PDF →</button>
+          </form>
+
+          <div class="sc-form-card">
+            <h3 class="font-serif" style="margin:0 0 14px;font-size:21px;font-weight:400;color:var(--midnight)">Your Uploaded Files</h3>
+            <div id="docs-list"></div>
+          </div>
+        </section>
+
+        <!-- PAST RESULTS -->
+        <section id="view-history" class="hidden">
+          <div class="sc-form-card">
+            <h3 class="font-serif" style="margin:0 0 6px;font-size:22px;font-weight:400;color:var(--midnight)">Your Past Results</h3>
+            <p style="margin:0 0 16px;font-size:13.5px;color:var(--ink-soft)">Reopen any previous analysis saved to your private account.</p>
+            <div id="runs-list"></div>
+            <div id="history-detail" style="margin-top:20px"></div>
+          </div>
+        </section>
+
+        <!-- DYNAMIC GUIDED FEATURE VIEW -->
+        <section id="view-feature" class="hidden">
+          <div id="feature-container"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="sc-footer">
+      <span>ScholarOS by ElvoLabs — private academic workspace.</span>
+      <span style="display:flex;gap:16px;flex-wrap:wrap">
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/acceptable-use">Acceptable Use</a>
+        <a href="/cookies">Cookies</a>
+      </span>
+    </footer>
+  </div>
+</div>
+
+<!-- First-Time Walkthrough Modal -->
+<div class="modal-backdrop" id="tour-modal" role="dialog" aria-modal="true" aria-labelledby="tour-title">
+  <div class="modal-panel" style="max-width:520px;text-align:center">
+    <span class="eyebrow accent" id="tour-step-label">Step 1 of 4</span>
+    <h2 id="tour-title" style="margin:10px 0 10px;font-family:var(--font-serif);font-size:28px;font-weight:400;color:var(--midnight)"></h2>
+    <p id="tour-body" style="margin:0 0 8px;font-size:14.8px;line-height:1.68;color:var(--ink-soft)"></p>
+    <div class="sc-tour-steps" id="tour-dots"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px">
+      <button type="button" class="btn btn-ghost btn-sm" id="tour-skip">Skip</button>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn btn-ghost btn-sm hidden" id="tour-prev">Back</button>
+        <button type="button" class="btn btn-primary btn-sm" id="tour-next">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/elvolabs-static/elvo-sound.js"></script>
+<script src="/elvolabs-static/elvo.js"></script>
+<script src="/elvolabs-static/scholaros-guides.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  const TIER_RANK = { Inactive: 0, Basic: 1, Pro: 2, Max: 3 };
+  const GUIDES = window.SCHOLAR_GUIDES || {};
+  const CATS = window.SCHOLAR_CATEGORIES || [];
+
+  const state = {
+    entitlement: null,
+    userTier: 'Inactive',
+    docCounts: { syllabus: 0, exam: 0, research: 0 },
+    activeFeature: null,
+    guideOpen: false,
+    prefillPractice: '',
+    tourIdx: 0,
+    loadingTimer: null,
+  };
+
+  /* ---------------- Safe Markdown-to-HTML Renderer ---------------- */
+  function safeUrl(raw) {
+    try {
+      const u = new URL(String(raw || '').trim(), window.location.origin);
+      return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '#';
+    } catch { return '#'; }
+  }
+
+  function inlineMd(escaped) {
+    let s = escaped;
+    s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_m, label, url) => `<a href="${safeUrl(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`);
+    return s;
+  }
+
+  function renderMd(raw) {
+    if (raw === null || raw === undefined) return '';
+    const text = typeof raw === 'string' ? raw : JSON.stringify(raw, null, 2);
+    const lines = text.replace(/\r\n/g, '\n').split('\n');
+    const out = [];
+    let inCode = false;
+    let inUl = false;
+    let inOl = false;
+    let tableRows = [];
+
+    const closeLists = () => {
+      if (inUl) { out.push('</ul>'); inUl = false; }
+      if (inOl) { out.push('</ol>'); inOl = false; }
+    };
+    const flushTable = () => {
+      if (!tableRows.length) return;
+      const clean = tableRows.filter(r => !/^[\s|:-]+$/.test(r));
+      if (!clean.length) { tableRows = []; return; }
+      const parseRow = (r) => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+      const head = parseRow(clean[0]);
+      out.push('<table><thead><tr>' + head.map(c => `<th>${inlineMd(Elvo.escapeHtml(c))}</th>`).join('') + '</tr></thead><tbody>');
+      clean.slice(1).forEach(r => {
+        out.push('<tr>' + parseRow(r).map(c => `<td>${inlineMd(Elvo.escapeHtml(c))}</td>`).join('') + '</tr>');
+      });
+      out.push('</tbody></table>');
+      tableRows = [];
+    };
+
+    for (const line of lines) {
+      if (line.trim().startsWith('```')) {
+        closeLists(); flushTable();
+        out.push(inCode ? '</code></pre>' : '<pre><code>');
+        inCode = !inCode;
+        continue;
+      }
+      if (inCode) { out.push(Elvo.escapeHtml(line) + '\n'); continue; }
+      if (/^\s*\|.+\|\s*$/.test(line)) { closeLists(); tableRows.push(line); continue; }
+      else flushTable();
+
+      const t = line.trim();
+      if (!t) { closeLists(); continue; }
+      if (/^#{1,4}\s+/.test(t)) {
+        closeLists();
+        const lvl = t.match(/^#+/)[0].length;
+        out.push(`<h${lvl}>${inlineMd(Elvo.escapeHtml(t.replace(/^#+\s+/, '')))}</h${lvl}>`);
+      } else if (/^[-*•]\s+/.test(t)) {
+        if (inOl) { out.push('</ol>'); inOl = false; }
+        if (!inUl) { out.push('<ul>'); inUl = true; }
+        out.push(`<li>${inlineMd(Elvo.escapeHtml(t.replace(/^[-*•]\s+/, '')))}</li>`);
+      } else if (/^\d+\.\s+/.test(t)) {
+        if (inUl) { out.push('</ul>'); inUl = false; }
+        if (!inOl) { out.push('<ol>'); inOl = true; }
+        out.push(`<li>${inlineMd(Elvo.escapeHtml(t.replace(/^\d+\.\s+/, '')))}</li>`);
+      } else if (/^---+$/.test(t)) {
+        closeLists();
+        out.push('<hr style="border:0;border-top:1px solid var(--line);margin:14px 0">');
+      } else {
+        closeLists();
+        out.push(`<p>${inlineMd(Elvo.escapeHtml(t))}</p>`);
+      }
+    }
+    if (inCode) out.push('</code></pre>');
+    closeLists();
+    flushTable();
+    return `<div class="sc-md">${out.join('')}</div>`;
+  }
+
+  /* ---------------- Build Sidebar & Home Categories ---------------- */
+  const NAV_LABELS = {
+    academic_performance: 'Performance',
+    concept_weakness: 'Weak Concepts',
+    exam_analysis: 'Exam Analysis',
+    question_classification: 'Question Types',
+    study_progress_plan: 'Study Plan',
+    personalized_learning: 'Learning Path',
+    practice_questions: 'Practice Questions',
+    practice_with_answers: 'Practice & Grading',
+    concept_revision: 'Revision Timetable',
+    complete_study_pack: 'Study Pack',
+    research_discovery: 'Paper Discovery',
+    literature_analysis: 'Literature Analysis',
+    research_gaps: 'Research Gaps',
+    research_proposal: 'Research Proposal',
+    citation_assistance: 'Citation Help',
+    research_workspace_vault: 'Research Vault',
+    smart_assistant: 'Smart Assistant',
+  };
+  const LOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+
+  function buildSidebarAndHome() {
+    const sbCats = document.getElementById('sc-sidebar-cats');
+    sbCats.innerHTML = CATS.map((cat, ci) => `
+      <button type="button" class="sc-group" aria-expanded="${ci === 0}" aria-controls="sc-group-${ci}">
+        <span class="sc-group-name">${Elvo.escapeHtml(cat.name)}</span>
+        <svg class="sc-group-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="sc-group-items" id="sc-group-${ci}" ${ci === 0 ? '' : 'hidden'}>
+        ${cat.ids.map(id => {
+          const g = GUIDES[id];
+          if (!g) return '';
+          const locked = g.minTier !== 'Basic';
+          const reqLabel = `Requires ScholarOS ${g.minTier}`;
+          return `<button type="button" class="sc-nav-item" data-feature="${g.id}" data-min-tier="${Elvo.escapeHtml(g.minTier)}">
+            <span class="sc-nav-ico">${g.icon}</span>
+            <span class="sc-nav-label">${Elvo.escapeHtml(NAV_LABELS[id] || g.title)}</span>
+            ${locked ? `<span class="sc-nav-lock" role="img" aria-label="${reqLabel}" title="${reqLabel}" hidden>${LOCK_SVG}</span>` : ''}
+          </button>`;
+        }).join('')}
+      </div>
+    `).join('');
+
+    sbCats.querySelectorAll('[data-feature]').forEach(btn => {
+      btn.addEventListener('click', () => openFeature(btn.dataset.feature));
+    });
+    sbCats.addEventListener('click', (e) => {
+      const gbtn = e.target.closest('.sc-group');
+      if (!gbtn) return;
+      const idx = Array.from(sbCats.querySelectorAll('.sc-group')).indexOf(gbtn);
+      setGroupOpen(gbtn.getAttribute('aria-expanded') === 'true' ? -1 : idx);
+    });
+
+    const home = document.getElementById('home-categories');
+    home.innerHTML = CATS.map(cat => `
+      <div class="sc-cat-block">
+        <div class="sc-cat-head">
+          <h3>${Elvo.escapeHtml(cat.name)}</h3>
+          <p>${Elvo.escapeHtml(cat.desc)}</p>
+        </div>
+        <div class="sc-cards-grid">
+          ${cat.ids.map(id => {
+            const g = GUIDES[id];
+            if (!g) return '';
+            const isLav = cat.name === 'Research';
+            const badge = g.minTier === 'Basic'
+              ? '<span class="badge badge-active">Free Forever</span>'
+              : `<span class="badge badge-lavender">${Elvo.escapeHtml(g.minTier)}</span>`;
+            return `<button type="button" class="sc-feat-card ${isLav ? 'lavender' : ''}" data-open-feat="${g.id}">
+              <div class="sc-feat-top">
+                <span class="sc-feat-icon">${g.icon}</span>
+                ${badge}
+              </div>
+              <h4>${Elvo.escapeHtml(g.title)}</h4>
+              <p>${Elvo.escapeHtml(g.shortDesc)}</p>
+              <span class="sc-feat-cta">Open tool &amp; guide →</span>
+            </button>`;
+          }).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    home.querySelectorAll('[data-open-feat]').forEach(card => {
+      card.addEventListener('click', () => openFeature(card.dataset.openFeat));
+    });
+  }
+
+  /* ---------------- Navigation ---------------- */
+  function setSidebar(open) {
+    document.getElementById('sc-sidebar').classList.toggle('open', open);
+    document.getElementById('sc-scrim')?.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  function setActiveNav(selectorMatch) {
+    document.querySelectorAll('.sc-nav-item').forEach(b => b.classList.remove('active'));
+    const target = document.querySelector(selectorMatch);
+    if (target) target.classList.add('active');
+    setSidebar(false);
+  }
+
+  /* ---------------- Sidebar Groups & Plan Locks ---------------- */
+  function setGroupOpen(index) {
+    document.querySelectorAll('#sc-sidebar-cats .sc-group').forEach((g, i) => {
+      const open = i === index;
+      g.setAttribute('aria-expanded', open ? 'true' : 'false');
+      const panel = document.getElementById(g.getAttribute('aria-controls'));
+      if (panel) panel.hidden = !open;
+    });
+  }
+
+  function openGroupForFeature(id) {
+    const idx = CATS.findIndex(c => c.ids.includes(id));
+    setGroupOpen(idx >= 0 ? idx : 0);
+  }
+
+  function updateSidebarLocks() {
+    const userRank = TIER_RANK[state.userTier] || 0;
+    document.querySelectorAll('.sc-nav-item[data-feature]').forEach(btn => {
+      const lock = btn.querySelector('.sc-nav-lock');
+      if (!lock) return;
+      lock.hidden = userRank >= (TIER_RANK[btn.dataset.minTier] || 1);
+    });
+  }
+
+  function showSection(name) {
+    ['home', 'files', 'history', 'feature'].forEach(v => {
+      document.getElementById(`view-${v}`).classList.toggle('hidden', v !== name);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goHome() {
+    state.activeFeature = null;
+    setActiveNav('[data-nav="home"]');
+    setGroupOpen(0);
+    document.getElementById('page-crumb').textContent = 'ScholarOS · Welcome';
+    document.getElementById('page-title').textContent = 'Your quiet academic desk';
+    document.getElementById('page-sub').textContent = 'Choose a goal below. Every tool includes plain-English instructions.';
+    showSection('home');
+  }
+
+  function goFiles() {
+    state.activeFeature = null;
+    setActiveNav('[data-nav="files"]');
+    setGroupOpen(0);
+    document.getElementById('page-crumb').textContent = 'ScholarOS · Library';
+    document.getElementById('page-title').textContent = 'My Study Files';
+    document.getElementById('page-sub').textContent = 'Upload syllabi, past exams, or research papers to ground your results.';
+    showSection('files');
+    loadDocs();
+  }
+
+  function goHistory() {
+    state.activeFeature = null;
+    setActiveNav('[data-nav="history"]');
+    setGroupOpen(0);
+    document.getElementById('page-crumb').textContent = 'ScholarOS · History';
+    document.getElementById('page-title').textContent = 'Past Results';
+    document.getElementById('page-sub').textContent = 'Review any previous analysis scoped strictly to your account.';
+    showSection('history');
+    loadRuns();
+  }
+
+  document.querySelector('[data-nav="home"]').addEventListener('click', goHome);
+  document.querySelector('[data-nav="files"]').addEventListener('click', goFiles);
+  document.querySelector('[data-nav="history"]').addEventListener('click', goHistory);
+  document.getElementById('home-btn-files').addEventListener('click', goFiles);
+  document.getElementById('btn-logout').addEventListener('click', () => Elvo.logout('/login'));
+  const sidebarEl = document.getElementById('sc-sidebar');
+  document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+    setSidebar(!sidebarEl.classList.contains('open'));
+  });
+  document.getElementById('sc-scrim')?.addEventListener('click', () => setSidebar(false));
+  // Close drawer on Escape for accessibility
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setSidebar(false); });
+
+  /* ---------------- Dynamic Score / Answer Row Builders ---------------- */
+  function scoreRowHtml(s = { subject: '', obtained: '', total: '' }) {
+    return `<div class="sc-score-row">
+      <input class="input" data-k="subject" placeholder="Subject (e.g. Calculus)" value="${Elvo.escapeHtml(s.subject)}">
+      <input class="input" data-k="obtained" type="number" min="0" step="any" placeholder="Marks got" value="${Elvo.escapeHtml(s.obtained)}">
+      <input class="input" data-k="total" type="number" min="1" step="any" placeholder="Out of" value="${Elvo.escapeHtml(s.total)}">
+      <button type="button" class="sc-row-del" title="Remove row" aria-label="Remove score row">×</button>
+    </div>`;
+  }
+
+  function answerRowHtml(a = { q: '', answer: '' }) {
+    return `<div class="sc-answer-row">
+      <input class="input" data-k="q" placeholder="Q1" value="${Elvo.escapeHtml(a.q)}">
+      <input class="input" data-k="answer" placeholder="Write the answer you attempted" value="${Elvo.escapeHtml(a.answer)}">
+      <button type="button" class="sc-row-del" title="Remove row" aria-label="Remove answer row">×</button>
+    </div>`;
+  }
+
+  function bindRowControls(container) {
+    container.querySelectorAll('.sc-row-del').forEach(btn => {
+      btn.addEventListener('click', () => btn.parentElement.remove());
+    });
+  }
+
+  function readScoresDict(container) {
+    const out = {};
+    container.querySelectorAll('.sc-score-row').forEach(row => {
+      const subject = row.querySelector('[data-k="subject"]').value.trim();
+      const got = row.querySelector('[data-k="obtained"]').value.trim();
+      const tot = row.querySelector('[data-k="total"]').value.trim();
+      if (!subject) return;
+      out[subject] = {
+        obtained: got === '' ? null : Number(got),
+        total: tot === '' ? null : Number(tot),
+      };
+    });
+    return out;
+  }
+
+  function readAnswersList(container) {
+    const list = [];
+    container.querySelectorAll('.sc-answer-row').forEach(row => {
+      const q = row.querySelector('[data-k="q"]').value.trim();
+      const answer = row.querySelector('[data-k="answer"]').value.trim();
+      if (q || answer) list.push({ question: q || 'Q', answer });
+    });
+    return list;
+  }
+
+  function readAnswersDict(container) {
+    const obj = {};
+    container.querySelectorAll('.sc-answer-row').forEach((row, i) => {
+      const q = row.querySelector('[data-k="q"]').value.trim() || `Q${i + 1}`;
+      const answer = row.querySelector('[data-k="answer"]').value.trim();
+      if (answer) obj[q] = answer;
+    });
+    return obj;
+  }
+
+  /* ---------------- Doc Readiness Banner ---------------- */
+  function docHintHtml(g) {
+    if (!g.docNeeds || !g.docNeeds.length) return '';
+    const labels = { syllabus: 'Course Syllabus', exam: 'Past Exam Paper', research: 'Research Paper' };
+    const missing = g.docNeeds.filter(t => (state.docCounts[t] || 0) === 0);
+    if (!missing.length) {
+      return `<div class="sc-doc-hint">
+        <span>Your required study files (${g.docNeeds.map(t => labels[t]).join(', ')}) are uploaded and ready.</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="jump-files-inline">Manage Files</button>
+      </div>`;
+    }
+    return `<div class="sc-doc-hint missing">
+      <span><strong>Tip:</strong> For the most accurate results, consider uploading a <strong>${missing.map(t => labels[t]).join(' & ')}</strong> PDF first.</span>
+      <button type="button" class="btn btn-ghost btn-sm" id="jump-files-inline">Upload PDF →</button>
+    </div>`;
+  }
+
+  /* ---------------- Render Dynamic Feature View ---------------- */
+  function openFeature(id, opts = {}) {
+    const g = GUIDES[id];
+    if (!g) return;
+    state.activeFeature = id;
+    state.guideOpen = Boolean(opts.openGuide);
+    setActiveNav(`[data-feature="${id}"]`);
+    openGroupForFeature(id);
+    document.getElementById('page-crumb').textContent = `ScholarOS · ${g.category}`;
+    document.getElementById('page-title').textContent = g.title;
+    document.getElementById('page-sub').textContent = g.shortDesc;
+    showSection('feature');
+
+    const userRank = TIER_RANK[state.userTier] || 0;
+    const reqRank = TIER_RANK[g.minTier] || 1;
+    const locked = userRank < reqRank;
+
+    const guideHtml = `
+      <div class="sc-guide-panel ${state.guideOpen ? '' : 'hidden'}" id="guide-panel">
+        <div class="sc-guide-head">
+          <strong>How to use ${Elvo.escapeHtml(g.title)}</strong>
+          <button type="button" class="btn btn-ghost btn-sm" id="close-guide-btn">Hide guide</button>
+        </div>
+        <div class="sc-guide-grid">
+          <div class="sc-guide-item"><h5>What does it do?</h5><p>${Elvo.escapeHtml(g.guide.what)}</p></div>
+          <div class="sc-guide-item"><h5>When should I use it?</h5><p>${Elvo.escapeHtml(g.guide.when)}</p></div>
+          <div class="sc-guide-item"><h5>What do I need to provide?</h5><p>${Elvo.escapeHtml(g.guide.need)}</p></div>
+          <div class="sc-guide-item"><h5>What will I receive?</h5><p>${Elvo.escapeHtml(g.guide.receive)}</p></div>
+          <div class="sc-guide-item" style="grid-column:1 / -1"><h5>How to use it</h5>
+            <ol>${g.guide.how.map(step => `<li>${Elvo.escapeHtml(step)}</li>`).join('')}</ol>
+          </div>
+          <div class="sc-guide-example">
+            <div><h5>Example</h5><p>${Elvo.escapeHtml(g.guide.example)}</p></div>
+            <button type="button" class="btn btn-accent btn-sm" id="btn-fill-example">Try this example</button>
+          </div>
+        </div>
+      </div>`;
+
+    const lockBanner = locked ? `
+      <div class="sc-lock-card">
+        <div>
+          <strong style="color:var(--midnight);font-size:14.5px">Requires ScholarOS ${Elvo.escapeHtml(g.minTier)}</strong>
+          <div style="font-size:13px;color:var(--ink-soft);margin-top:2px">
+            Your current plan is <strong>${Elvo.escapeHtml(state.userTier)}</strong>. You can read the guide below, and upgrade anytime from the Marketplace.
+          </div>
+        </div>
+        <a href="/dashboard" class="btn btn-primary btn-sm">View Plans →</a>
+      </div>` : '';
+
+    const extraFields = buildExtraFieldsHtml(g);
+
+    const container = document.getElementById('feature-container');
+    container.innerHTML = `
+      <div class="sc-feat-header">
+        <div>
+          <span class="badge ${g.minTier === 'Basic' ? 'badge-active' : 'badge-lavender'}">${g.minTier === 'Basic' ? 'Included in Basic (Free Forever)' : `ScholarOS ${g.minTier}`}</span>
+          <h2>${g.icon} ${Elvo.escapeHtml(g.title)}</h2>
+          <p>${Elvo.escapeHtml(g.shortDesc)}</p>
+        </div>
+        <button type="button" class="sc-help-btn" id="toggle-guide-btn">${state.guideOpen ? 'Hide guide' : '? How to use'}</button>
+      </div>
+
+      ${guideHtml}
+      ${lockBanner}
+      ${docHintHtml(g)}
+
+      <form class="sc-form-card" id="feat-form">
+        <div class="field">
+          <label for="feat-prompt">${Elvo.escapeHtml(g.promptLabel)} <span class="sc-tip" tabindex="0" data-tip="${Elvo.escapeHtml(g.promptTip)}">?</span></label>
+          <textarea class="textarea" id="feat-prompt" required placeholder="${Elvo.escapeHtml(g.promptPlaceholder)}"></textarea>
+        </div>
+        ${extraFields}
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px">
+          <button type="submit" class="btn btn-primary" id="feat-submit" ${locked ? 'disabled' : ''}>${Elvo.escapeHtml(g.ctaLabel)}</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-fill-inline">Fill example</button>
+        </div>
+      </form>
+
+      <div id="feat-loading"></div>
+      <div id="feat-results"></div>
+    `;
+
+    // Prefill practice text if student clicked "Grade My Answers" from Practice Questions
+    if (g.formKind === 'learning_eval' && state.prefillPractice) {
+      const box = document.getElementById('lr-practice-text');
+      if (box) box.value = state.prefillPractice;
+      state.prefillPractice = '';
+    }
+
+    // Guide toggle
+    const panel = document.getElementById('guide-panel');
+    const toggleBtn = document.getElementById('toggle-guide-btn');
+    const setGuide = (open) => {
+      state.guideOpen = open;
+      panel.classList.toggle('hidden', !open);
+      toggleBtn.textContent = open ? 'Hide guide' : '? How to use';
+    };
+    toggleBtn.addEventListener('click', () => setGuide(!state.guideOpen));
+    document.getElementById('close-guide-btn').addEventListener('click', () => setGuide(false));
+
+    // Jump to files
+    document.getElementById('jump-files-inline')?.addEventListener('click', goFiles);
+
+    // Dynamic add buttons
+    document.getElementById('add-score-btn')?.addEventListener('click', () => {
+      const wrap = document.getElementById('score-rows');
+      wrap.insertAdjacentHTML('beforeend', scoreRowHtml());
+      bindRowControls(wrap);
+    });
+    document.getElementById('add-ans-btn')?.addEventListener('click', () => {
+      const wrap = document.getElementById('answer-rows');
+      wrap.insertAdjacentHTML('beforeend', answerRowHtml());
+      bindRowControls(wrap);
+    });
+    bindRowControls(container);
+
+    // Autofill example helper
+    const fillExample = () => {
+      document.getElementById('feat-prompt').value = g.examplePrompt || '';
+      if (g.exampleResults && document.getElementById('score-rows')) {
+        const w = document.getElementById('score-rows');
+        w.innerHTML = g.exampleResults.map(scoreRowHtml).join('');
+        bindRowControls(w);
+      }
+      if (g.exampleAnswers && document.getElementById('answer-rows')) {
+        const w = document.getElementById('answer-rows');
+        w.innerHTML = g.exampleAnswers.map(answerRowHtml).join('');
+        bindRowControls(w);
+      }
+      if (g.examplePractice && document.getElementById('lr-practice-text')) {
+        document.getElementById('lr-practice-text').value = g.examplePractice;
+      }
+      if (g.exampleDailyHours && document.getElementById('pr-hours')) {
+        document.getElementById('pr-hours').value = g.exampleDailyHours;
+      }
+      if (g.exampleExamDate && document.getElementById('pr-date')) {
+        document.getElementById('pr-date').value = g.exampleExamDate;
+      }
+      Elvo.toast('Example filled in. Adjust anything you like, then click Run.', 'info');
+    };
+    document.getElementById('btn-fill-example')?.addEventListener('click', fillExample);
+    document.getElementById('btn-fill-inline')?.addEventListener('click', fillExample);
+
+    // Submit handler
+    document.getElementById('feat-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (locked) return;
+      runFeature(g);
+    });
+  }
+
+  function buildExtraFieldsHtml(g) {
+    if (g.formKind === 'academic') {
+      return `
+        <div class="sc-builder">
+          <div class="sc-builder-head">
+            <strong>Your Actual Marks <span class="sc-optional-note">(optional — never invented)</span></strong>
+            <button type="button" class="btn btn-ghost btn-sm" id="add-score-btn">+ Add subject</button>
+          </div>
+          <div class="sc-builder-rows" id="score-rows">${scoreRowHtml()}</div>
+        </div>
+        <div class="sc-builder">
+          <div class="sc-builder-head">
+            <strong>Your Attempted Answers <span class="sc-optional-note">(optional — helps find exact mistakes)</span></strong>
+            <button type="button" class="btn btn-ghost btn-sm" id="add-ans-btn">+ Add answer</button>
+          </div>
+          <div class="sc-builder-rows" id="answer-rows">${answerRowHtml()}</div>
+        </div>`;
+    }
+    if (g.formKind === 'progress') {
+      return `
+        <div class="grid-2">
+          <div class="field"><label for="pr-hours">Daily study hours available</label><input class="input" id="pr-hours" type="number" min="0.5" max="14" step="0.5" value="2"></div>
+          <div class="field"><label for="pr-date">Target exam date <span class="sc-optional-note">(optional)</span></label><input class="input" id="pr-date" type="date"></div>
+        </div>
+        <div class="sc-builder">
+          <div class="sc-builder-head">
+            <strong>Current Subject Scores <span class="sc-optional-note">(optional)</span></strong>
+            <button type="button" class="btn btn-ghost btn-sm" id="add-score-btn">+ Add subject</button>
+          </div>
+          <div class="sc-builder-rows" id="score-rows">${scoreRowHtml()}</div>
+        </div>`;
+    }
+    if (g.formKind === 'learning_practice') {
+      return `
+        <div class="grid-3">
+          <div class="field"><label for="lp-count">Number of questions</label>
+            <select class="select" id="lp-count"><option value="3">3 questions</option><option value="5" selected>5 questions</option><option value="8">8 questions</option><option value="10">10 questions</option></select>
+          </div>
+          <div class="field"><label for="lp-diff">Difficulty</label>
+            <select class="select" id="lp-diff"><option value="easy">Easy (warm-up)</option><option value="medium" selected>Medium (exam level)</option><option value="hard">Hard (challenge)</option></select>
+          </div>
+          <div class="field"><label for="lp-format">Question style</label>
+            <select class="select" id="lp-format"><option value="mixed" selected>Mixed styles</option><option value="MCQs">Multiple choice (MCQs)</option><option value="short answer">Short answer</option><option value="numerical problems">Numerical problems</option><option value="conceptual long questions">Long conceptual</option></select>
+          </div>
+        </div>`;
+    }
+    if (g.formKind === 'learning_eval') {
+      return `
+        <div class="field">
+          <label for="lr-practice-text">Original Questions &amp; Answer Key <span class="sc-tip" tabindex="0" data-tip="Paste the practice questions and correct answers here so grading is accurate.">?</span></label>
+          <textarea class="textarea" id="lr-practice-text" placeholder="Paste the practice questions and answer key here (or click 'Grade My Answers' from Practice Questions)."></textarea>
+        </div>
+        <div class="sc-builder">
+          <div class="sc-builder-head">
+            <strong>Your Attempted Answers</strong>
+            <button type="button" class="btn btn-ghost btn-sm" id="add-ans-btn">+ Add answer</button>
+          </div>
+          <div class="sc-builder-rows" id="answer-rows">${answerRowHtml()}</div>
+        </div>`;
+    }
+    if (g.formKind === 'learning_revision') {
+      return `
+        <div class="grid-3">
+          <div class="field"><label for="rv-days">Days until exam</label><input class="input" id="rv-days" type="number" min="1" max="60" value="5"></div>
+          <div class="field"><label for="rv-hours">Hours per day</label><input class="input" id="rv-hours" type="number" min="0.5" max="12" step="0.5" value="2"></div>
+          <div class="field"><label for="rv-weak">Hardest topic <span class="sc-optional-note">(optional)</span></label><input class="input" id="rv-weak" placeholder="e.g. Stereochemistry"></div>
+        </div>`;
+    }
+    if (g.formKind === 'research_manage') {
+      return `
+        <div class="field"><label>Which tasks should we run?</label>
+          <div class="sc-check-grid">
+            <label class="sc-check-card"><input type="checkbox" id="rm-c1" checked><div><strong>Search Saved Papers</strong><small>Ask questions across PDFs you uploaded to ResearchDB.</small></div></label>
+            <label class="sc-check-card"><input type="checkbox" id="rm-c2"><div><strong>Track Progress</strong><small>Summarize completed tasks, pending work, and deadlines.</small></div></label>
+            <label class="sc-check-card"><input type="checkbox" id="rm-c3"><div><strong>Compare Papers</strong><small>Compare methods, datasets, results, and limits side by side.</small></div></label>
+          </div>
+        </div>`;
+    }
+    if (g.formKind === 'orchestrate') {
+      return `
+        <div class="accordion" style="margin:6px 0 18px">
+          <button type="button" class="acc-toggle" id="orch-opt-toggle" aria-expanded="false">
+            <span>Optional: include your marks or daily study hours</span>
+            <span class="chev">⌄</span>
+          </button>
+          <div class="acc-body" id="orch-opt-body">
+            <div class="acc-inner">
+              <div class="sc-builder">
+                <div class="sc-builder-head">
+                  <strong>Subject Marks</strong>
+                  <button type="button" class="btn btn-ghost btn-sm" id="add-score-btn">+ Add subject</button>
+                </div>
+                <div class="sc-builder-rows" id="score-rows">${scoreRowHtml()}</div>
+              </div>
+              <div class="field" style="max-width:220px"><label for="or-hours">Daily study hours</label><input class="input" id="or-hours" type="number" min="0.5" max="14" step="0.5" placeholder="e.g. 2.5"></div>
+            </div>
+          </div>
+        </div>`;
+    }
+    return '';
+  }
+
+  /* ---------------- Delegate Accordion inside Orchestrator ---------------- */
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('#orch-opt-toggle');
+    if (!t) return;
+    const body = document.getElementById('orch-opt-body');
+    const open = t.getAttribute('aria-expanded') !== 'true';
+    t.setAttribute('aria-expanded', String(open));
+    body.classList.toggle('open', open);
+  });
+
+  /* ---------------- Loading Progress Helper ---------------- */
+  function showLoading(steps) {
+    const el = document.getElementById('feat-loading');
+    const res = document.getElementById('feat-results');
+    res.innerHTML = '';
+    let idx = 0;
+    const draw = () => {
+      el.innerHTML = `<div class="sc-loading-card">
+        <div style="display:inline-flex;align-items:center;gap:10px;font-weight:500;color:var(--midnight);font-size:15px">
+          <span class="spinner" style="color:var(--accent)"></span>
+          Working on your request…
+        </div>
+        <div style="font-size:13px;color:var(--muted);margin-top:6px">Complex workflows usually finish in 10–30 seconds.</div>
+        <div class="sc-loading-steps">
+          ${steps.map((s, i) => `<span class="sc-loading-pill ${i === idx ? 'active' : ''}">${i + 1}. ${Elvo.escapeHtml(s)}</span>`).join('')}
+        </div>
+      </div>`;
+    };
+    draw();
+    clearInterval(state.loadingTimer);
+    state.loadingTimer = setInterval(() => {
+      if (idx < steps.length - 1) { idx += 1; draw(); }
+    }, 3200);
+  }
+  function clearLoading() {
+    clearInterval(state.loadingTimer);
+    const el = document.getElementById('feat-loading');
+    if (el) el.innerHTML = '';
+  }
+
+  /* ---------------- Build Payload & Execute ---------------- */
+  async function runFeature(g) {
+    const btn = document.getElementById('feat-submit');
+    const rawPrompt = document.getElementById('feat-prompt').value.trim();
+    if (!rawPrompt || rawPrompt.length < 3) {
+      Elvo.toast('Please write at least a short sentence describing what you need.', 'error');
+      return;
+    }
+
+    let payload = { prompt: rawPrompt };
+    const formEl = document.getElementById('feat-form');
+
+    if (g.formKind === 'academic') {
+      payload.student_results = readScoresDict(formEl);
+      payload.student_answers = readAnswersList(formEl);
+    } else if (g.formKind === 'progress') {
+      const hours = document.getElementById('pr-hours').value;
+      const date = document.getElementById('pr-date').value;
+      const scores = readScoresDict(formEl);
+      payload.student_data = {
+        daily_hours: hours ? Number(hours) : undefined,
+        exam_date: date || undefined,
+        scores: Object.keys(scores).length ? scores : undefined,
+      };
+    } else if (g.formKind === 'learning_practice') {
+      const cnt = document.getElementById('lp-count').value;
+      const diff = document.getElementById('lp-diff').value;
+      const fmt = document.getElementById('lp-format').value;
+      payload = {
+        prompt: `Generate ${cnt} ${diff}-difficulty ${fmt} practice questions with a step-by-step answer key on: ${rawPrompt}`,
+        mode: '1',
+      };
+    } else if (g.formKind === 'learning_eval') {
+      payload = {
+        prompt: rawPrompt,
+        mode: '2',
+        practice_out: document.getElementById('lr-practice-text').value.trim(),
+        student_answers: readAnswersDict(formEl),
+      };
+    } else if (g.formKind === 'learning_revision') {
+      const days = document.getElementById('rv-days').value || '5';
+      const hrs = document.getElementById('rv-hours').value || '2';
+      const weak = document.getElementById('rv-weak').value.trim();
+      payload = {
+        prompt: `Create a ${days}-day revision timetable with ${hrs} hours per day for: ${rawPrompt}.${weak ? ` Prioritize my hardest topic: ${weak}.` : ''}`,
+        mode: '4',
+      };
+    } else if (g.formKind === 'learning_simple') {
+      payload = { prompt: rawPrompt, mode: g.learningMode || '3' };
+    } else if (g.formKind === 'research_manage') {
+      const c1 = document.getElementById('rm-c1').checked;
+      const c2 = document.getElementById('rm-c2').checked;
+      const c3 = document.getElementById('rm-c3').checked;
+      let mode = 'auto';
+      if (c1 && c2 && c3) mode = '7';
+      else if (c2 && c3) mode = '6';
+      else if (c1 && c3) mode = '5';
+      else if (c1 && c2) mode = '4';
+      else if (c3) mode = '3';
+      else if (c2) mode = '2';
+      else if (c1) mode = '1';
+      payload = { prompt: rawPrompt, mode };
+    } else if (g.formKind === 'orchestrate') {
+      const hrs = document.getElementById('or-hours')?.value;
+      payload = {
+        prompt: rawPrompt,
+        student_results: readScoresDict(formEl),
+        student_data: hrs ? { daily_hours: Number(hrs) } : {},
+      };
+    }
+
+    Elvo.setBusy(btn, true, 'Working…');
+    showLoading(g.loadingSteps || ['Running analysis', 'Formatting results']);
+    try {
+      const res = await Elvo.api(g.endpoint, { method: 'POST', body: payload });
+      clearLoading();
+      renderFeatureOutput(document.getElementById('feat-results'), g, res);
+      if (window.ElvoSound?.isEnabled()) window.ElvoSound.confirm();
+      loadStatus();
+      document.getElementById('feat-results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (err) {
+      clearLoading();
+      document.getElementById('feat-results').innerHTML = `<div class="alert error" style="margin-top:20px">${Elvo.escapeHtml(err.message)}</div>`;
+      if (err.status === 401) window.location.href = '/login?next=/scholaros';
+    } finally {
+      Elvo.setBusy(btn, false);
+    }
+  }
+
+  /* ---------------- Readable Output Rendering ---------------- */
+  function cardHtml(title, body, opts = {}) {
+    if (!body || !String(body).trim()) return '';
+    return `<article class="sc-res-card ${opts.primary ? 'primary' : ''} ${opts.verified ? 'verified' : ''}">
+      <div class="sc-res-card-head">
+        <h3>${Elvo.escapeHtml(title)}</h3>
+        ${opts.badge ? `<span class="badge ${opts.badgeCls || 'badge-accent'}">${Elvo.escapeHtml(opts.badge)}</span>` : ''}
+      </div>
+      ${renderMd(body)}
+    </article>`;
+  }
+
+  function renderPapersHtml(papers, errorMsg, query) {
+    const body = (papers || []).length
+      ? papers.map(p => `<div class="sc-paper-card">
+          <strong>${Elvo.escapeHtml(p.title || 'Untitled paper')}</strong>
+          <div class="sc-paper-meta">${Elvo.escapeHtml((p.authors || []).join(', ') || 'Authors unavailable')} · ${Elvo.escapeHtml(p.publication_year || 'Year N/A')} · ${Elvo.escapeHtml(p.venue || 'Venue unavailable')}${p.cited_by_count != null ? ` · Cited by ${Elvo.escapeHtml(p.cited_by_count)}` : ''}</div>
+          ${p.doi ? `<a href="${safeUrl(p.doi)}" target="_blank" rel="noopener noreferrer" style="font-size:12.8px;color:var(--accent);text-decoration:underline">${Elvo.escapeHtml(p.doi)}</a>` : '<span style="font-size:12px;color:var(--muted)">DOI unavailable</span>'}
+          ${p.abstract ? `<p class="sc-paper-abs">${Elvo.escapeHtml(String(p.abstract).slice(0, 320))}${String(p.abstract).length > 320 ? '…' : ''}</p>` : ''}
+        </div>`).join('')
+      : `<div class="alert notice" style="margin:0">${Elvo.escapeHtml(errorMsg || 'No matching papers returned by OpenAlex.')}</div>`;
+
+    return `<article class="sc-res-card verified">
+      <div class="sc-res-card-head">
+        <h3>Verified Retrieved Papers (OpenAlex)</h3>
+        <span class="badge badge-pending">Real Source Metadata</span>
+      </div>
+      ${query ? `<div style="font-size:12.5px;color:var(--muted);margin-bottom:12px">Search query used: <code>${Elvo.escapeHtml(query)}</code></div>` : ''}
+      ${body}
+    </article>`;
+  }
+
+  function renderFeatureOutput(target, g, res) {
+    const o = res.output || {};
+    const secs = [];
+    let handoffPractice = '';
+
+    if (g.endpoint.includes('/academic/analyze')) {
+      const map = [
+        ['academic_performance', 'Academic Performance Summary', o.academic_performance],
+        ['concept_weakness', 'Concept Weakness Diagnosis', o.concept_weakness],
+        ['exam_analysis', 'Exam Paper Analysis', o.exam_analysis],
+        ['question_classification', 'Question Classification', o.question_classification],
+        ['syllabus_analysis', 'Syllabus Overview', o.syllabus_analysis],
+      ];
+      map.sort((a, b) => (a[0] === g.primaryKey ? -1 : b[0] === g.primaryKey ? 1 : 0));
+      map.forEach(([k, t, val]) => {
+        if (val && String(val).trim()) secs.push(cardHtml(t, val, { primary: k === g.primaryKey, badge: k === g.primaryKey ? 'Main Result' : '' }));
+      });
+    } else if (g.endpoint.includes('/learning/run')) {
+      handoffPractice = o.practice || '';
+      const map = [
+        ['practice', 'Practice Questions & Answer Key', o.practice],
+        ['answer_evaluation', 'Answer Grading & Feedback', o.answer_evaluation],
+        ['learning_recommendations', 'Personalized Learning Path', o.learning_recommendations],
+        ['revision_plan', 'Revision Timetable', o.revision_plan],
+      ];
+      map.sort((a, b) => (a[0] === g.primaryKey ? -1 : b[0] === g.primaryKey ? 1 : 0));
+      map.forEach(([k, t, val]) => {
+        if (val && String(val).trim()) secs.push(cardHtml(t, val, { primary: k === g.primaryKey, badge: k === g.primaryKey ? 'Main Result' : '' }));
+      });
+    } else if (g.endpoint.includes('/progress/plan')) {
+      secs.push(cardHtml('Personalized Study Plan', o.improvement_plan, { primary: true, badge: 'Main Result' }));
+      secs.push(cardHtml('Academic Analytics', o.academic_analytics));
+    } else if (g.endpoint.includes('/research/discover')) {
+      secs.push(renderPapersHtml(o.retrieved_papers, o.retrieval_error, o.structured_query));
+      const gen = o.generated_analysis || {};
+      const map = [
+        ['literature_review', 'Generated · Literature Review', gen.literature_review],
+        ['research_gaps', 'Generated · Research Gaps', gen.research_gaps],
+        ['citations_apa_ieee', 'Generated · APA 7th & IEEE Citations', gen.citations_apa_ieee],
+        ['research_proposal', 'Generated · Research Proposal Draft', gen.research_proposal],
+      ];
+      map.sort((a, b) => (a[0] === g.primaryKey ? -1 : b[0] === g.primaryKey ? 1 : 0));
+      map.forEach(([k, t, val]) => {
+        if (val && String(val).trim()) secs.push(cardHtml(t, val, { primary: k === g.primaryKey, badge: 'AI Synthesis', badgeCls: 'badge-lavender' }));
+      });
+    } else if (g.endpoint.includes('/research/manage')) {
+      secs.push(cardHtml('Answers From Your Saved Papers', o.research_knowledge, { primary: true }));
+      secs.push(cardHtml('Research Progress & Deadlines', o.research_progress));
+      secs.push(cardHtml('Side-by-Side Paper Comparison', o.research_comparison));
+    } else if (g.endpoint.includes('/orchestrate')) {
+      const depts = o.selected_departments || [];
+      if (depts.length) secs.push(cardHtml('Tools Selected Automatically', depts.map(d => `- ${d}`).join('\n'), { primary: true, badge: 'Router Summary' }));
+      Object.entries(o.department_outputs || {}).forEach(([k, v]) => {
+        const pretty = typeof v === 'string' ? v
+          : Object.entries(v || {}).filter(([, val]) => val && String(val).trim()).map(([subK, subV]) => `### ${subK.replace(/_/g, ' ')}\n${typeof subV === 'string' ? subV : JSON.stringify(subV, null, 2)}`).join('\n\n');
+        secs.push(cardHtml(k.replace(/_/g, ' '), pretty));
+      });
+    }
+
+    const durationSec = res.duration_ms ? `Completed in ${(res.duration_ms / 1000).toFixed(1)}s` : 'Completed';
+    target.innerHTML = `<div class="sc-results-wrap">
+      <div class="sc-res-summary">
+        <div>
+          <strong style="color:#264036;font-size:15px">Analysis Ready</strong>
+          <div style="font-size:12.8px;color:#3d5e50">${Elvo.escapeHtml(durationSec)} · Saved automatically to Past Results</div>
+        </div>
+        <div class="sc-res-actions">
+          ${handoffPractice ? '<button type="button" class="btn btn-accent btn-sm" id="btn-handoff-grade">Grade My Answers →</button>' : ''}
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-start-another">Start another analysis</button>
+        </div>
+      </div>
+
+      ${secs.filter(Boolean).join('') || '<div class="empty-state">The workflow finished without text output.</div>'}
+
+      <div class="sc-meaning-box">
+        <h4>What this means</h4>
+        <p>${Elvo.escapeHtml(g.meaning)}</p>
+      </div>
+    </div>`;
+
+    document.getElementById('btn-start-another')?.addEventListener('click', () => {
+      document.getElementById('feat-results').innerHTML = '';
+      document.getElementById('feat-prompt').focus();
+      document.getElementById('feat-form').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('btn-handoff-grade')?.addEventListener('click', () => {
+      state.prefillPractice = handoffPractice;
+      openFeature('practice_with_answers');
+      Elvo.toast('Practice questions copied over! Write your answers below to get graded.', 'info');
+    });
+  }
+
+  /* ---------------- Status, Files & History ---------------- */
+  async function loadStatus() {
+    try {
+      const data = await Elvo.api('/api/scholaros/status');
+      document.getElementById('sb-user').textContent = data.user.display_name;
+      const ent = data.entitlement;
+      state.entitlement = ent;
+      state.docCounts = data.usage.documents_by_type || { syllabus: 0, exam: 0, research: 0 };
+
+      document.getElementById('cnt-syllabus').textContent = `${state.docCounts.syllabus || 0} uploaded`;
+      document.getElementById('cnt-exam').textContent = `${state.docCounts.exam || 0} uploaded`;
+      document.getElementById('cnt-research').textContent = `${state.docCounts.research || 0} uploaded`;
+
+      const pill = document.getElementById('tier-pill');
+      if (!ent.is_active) {
+        state.userTier = 'Inactive';
+        updateSidebarLocks();
+        pill.className = 'badge badge-inactive';
+        pill.textContent = 'Inactive';
+        document.getElementById('inactive-gate').classList.remove('hidden');
+        document.getElementById('ws-active').classList.add('hidden');
+        return;
+      }
+
+      state.userTier = ent.tier;
+      updateSidebarLocks();
+      pill.className = ent.tier === 'Basic' ? 'badge badge-active' : 'badge badge-lavender';
+      pill.textContent = `${ent.tier}${ent.is_free_forever ? ' · Free Forever' : ''}`;
+      document.getElementById('inactive-gate').classList.add('hidden');
+      document.getElementById('ws-active').classList.remove('hidden');
+
+      if (!localStorage.getItem('scholaros_tour_seen_v1')) {
+        openTour();
+      }
+    } catch (err) {
+      if (err.status === 401) window.location.href = '/login?next=/scholaros';
+      else Elvo.toast(err.message, 'error');
+    }
+  }
+
+  async function loadDocs() {
+    const el = document.getElementById('docs-list');
+    try {
+      const data = await Elvo.api('/api/scholaros/documents');
+      if (!data.documents.length) {
+        el.innerHTML = '<div class="empty-state">No PDFs uploaded yet. Upload a syllabus or past exam above to get started.</div>';
+        return;
+      }
+      const labels = { syllabus: 'Syllabus', exam: 'Past Exam', research: 'Research Paper' };
+      el.innerHTML = `<div class="table-wrap"><table class="data-table"><thead><tr><th>File</th><th>Folder</th><th>Subject</th><th>Pages</th><th>Action</th></tr></thead><tbody>
+        ${data.documents.map(d => `<tr>
+          <td><strong>${Elvo.escapeHtml(d.filename)}</strong></td>
+          <td><span class="badge ${d.doc_type === 'research' ? 'badge-lavender' : 'badge-accent'}">${Elvo.escapeHtml(labels[d.doc_type] || d.doc_type)}</span></td>
+          <td>${Elvo.escapeHtml(d.subject || '—')}</td>
+          <td>${d.page_count}</td>
+          <td><button type="button" class="btn btn-danger btn-sm btn-del-doc" data-id="${d.id}">Remove</button></td>
+        </tr>`).join('')}
+      </tbody></table></div>`;
+      el.querySelectorAll('.btn-del-doc').forEach(b => b.addEventListener('click', async () => {
+        try {
+          await Elvo.api(`/api/scholaros/documents/${b.dataset.id}`, { method: 'DELETE' });
+          Elvo.toast('File removed from your private library.', 'success');
+          loadDocs(); loadStatus();
+        } catch (err) { Elvo.toast(err.message, 'error'); }
+      }));
+    } catch (err) { el.innerHTML = `<div class="alert error">${Elvo.escapeHtml(err.message)}</div>`; }
+  }
+
+  async function loadRuns() {
+    const el = document.getElementById('runs-list');
+    document.getElementById('history-detail').innerHTML = '';
+    try {
+      const data = await Elvo.api('/api/scholaros/runs');
+      if (!data.runs.length) {
+        el.innerHTML = '<div class="empty-state">No saved analyses yet. Run any tool from Start Here to see your history here.</div>';
+        return;
+      }
+      el.innerHTML = `<div class="table-wrap"><table class="data-table"><thead><tr><th>Date</th><th>Category</th><th>Request</th><th>Time</th><th></th></tr></thead><tbody>
+        ${data.runs.map(r => `<tr>
+          <td style="white-space:nowrap">${Elvo.formatDateTime(r.created_at)}</td>
+          <td><span class="badge badge-accent">${Elvo.escapeHtml(r.department.replace(/_/g, ' '))}</span></td>
+          <td>${Elvo.escapeHtml(r.prompt.slice(0, 88))}${r.prompt.length > 88 ? '…' : ''}</td>
+          <td style="white-space:nowrap">${(r.duration_ms / 1000).toFixed(1)}s</td>
+          <td><button type="button" class="btn btn-ghost btn-sm btn-view-run" data-id="${r.id}">Open</button></td>
+        </tr>`).join('')}
+      </tbody></table></div>`;
+      el.querySelectorAll('.btn-view-run').forEach(b => b.addEventListener('click', async () => {
+        try {
+          const detail = await Elvo.api(`/api/scholaros/runs/${b.dataset.id}`);
+          const dEl = document.getElementById('history-detail');
+          const out = detail.output || {};
+          const blocks = [];
+          if (out.retrieved_papers) blocks.push(renderPapersHtml(out.retrieved_papers, out.retrieval_error, out.structured_query));
+          Object.entries(out).forEach(([k, v]) => {
+            if (['retrieved_papers', 'retrieval_error', 'structured_query', 'retrieval_source'].includes(k)) return;
+            if (k === 'generated_analysis' && v && typeof v === 'object') {
+              Object.entries(v).forEach(([gk, gv]) => blocks.push(cardHtml(gk.replace(/_/g, ' '), gv, { badge: 'AI Synthesis', badgeCls: 'badge-lavender' })));
+            } else if (v && String(v).trim()) {
+              blocks.push(cardHtml(k.replace(/_/g, ' '), typeof v === 'string' ? v : JSON.stringify(v, null, 2)));
+            }
+          });
+          dEl.innerHTML = `<div style="border-top:1px solid var(--line);padding-top:20px">
+            <h4 class="font-serif" style="margin:0 0 12px;font-size:20px;font-weight:400;color:var(--midnight)">Saved Result #${detail.id}</h4>
+            <div style="display:grid;gap:14px">${blocks.join('') || '<div class="empty-state">No content saved.</div>'}</div>
+          </div>`;
+          dEl.scrollIntoView({ behavior: 'smooth' });
+        } catch (err) { Elvo.toast(err.message, 'error'); }
+      }));
+    } catch (err) { el.innerHTML = `<div class="alert error">${Elvo.escapeHtml(err.message)}</div>`; }
+  }
+
+  document.getElementById('upload-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const file = document.getElementById('doc-file').files[0];
+    if (!file) return;
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('doc_type', document.getElementById('doc-type').value);
+    fd.append('subject', document.getElementById('doc-subject').value.trim());
+    const btn = document.getElementById('btn-upload');
+    Elvo.setBusy(btn, true, 'Uploading PDF…');
+    try {
+      const res = await Elvo.api('/api/scholaros/documents/upload', { method: 'POST', body: fd });
+      Elvo.toast(res.message, 'success');
+      e.target.reset();
+      loadDocs(); loadStatus();
+    } catch (err) { Elvo.toast(err.message, 'error'); }
+    finally { Elvo.setBusy(btn, false); }
+  });
+
+  document.getElementById('btn-quick-free')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    Elvo.setBusy(btn, true, 'Activating…');
+    try {
+      await Elvo.api('/api/elvolabs/subscriptions/activate-free', { method: 'POST', body: { product: 'scholaros' } });
+      Elvo.toast('ScholarOS Basic activated — Free Forever.', 'success');
+      loadStatus();
+    } catch (err) { Elvo.toast(err.message, 'error'); }
+    finally { Elvo.setBusy(btn, false); }
+  });
+
+  /* ---------------- First-Time Walkthrough Tour ---------------- */
+  const TOUR_STEPS = [
+    {
+      title: 'Welcome to ScholarOS',
+      body: 'This is a calm, organized workspace built for students and researchers. You do not need any AI background — every feature walks you through step by step.',
+    },
+    {
+      title: 'Start with My Study Files',
+      body: 'Upload your course syllabus or past exam papers as PDFs. ScholarOS keeps them strictly private to your account and uses them to make feedback accurate.',
+    },
+    {
+      title: 'Three clear categories',
+      body: 'Academic Performance helps with marks & weak concepts. Learning creates roadmaps, practice questions & revision timetables. Research searches real peer-reviewed OpenAlex papers.',
+    },
+    {
+      title: 'Click “? How to use” anytime',
+      body: 'Every tool has a collapsible 6-part guide and a one-click “Try this example” button. You can reopen this quick tour anytime from the top right.',
+    },
+  ];
+
+  function renderTour() {
+    const s = TOUR_STEPS[state.tourIdx];
+    document.getElementById('tour-step-label').textContent = `Step ${state.tourIdx + 1} of ${TOUR_STEPS.length}`;
+    document.getElementById('tour-title').textContent = s.title;
+    document.getElementById('tour-body').textContent = s.body;
+    document.getElementById('tour-dots').innerHTML = TOUR_STEPS.map((_, i) => `<span class="sc-tour-dot ${i === state.tourIdx ? 'active' : ''}"></span>`).join('');
+    document.getElementById('tour-prev').classList.toggle('hidden', state.tourIdx === 0);
+    document.getElementById('tour-next').textContent = state.tourIdx === TOUR_STEPS.length - 1 ? 'Get Started' : 'Next →';
+  }
+  function openTour() {
+    state.tourIdx = 0;
+    renderTour();
+    document.getElementById('tour-modal').classList.add('open');
+  }
+  function closeTour() {
+    localStorage.setItem('scholaros_tour_seen_v1', '1');
+    document.getElementById('tour-modal').classList.remove('open');
+  }
+  document.getElementById('btn-open-tour').addEventListener('click', openTour);
+  document.getElementById('home-btn-tour').addEventListener('click', openTour);
+  document.getElementById('tour-skip').addEventListener('click', closeTour);
+  document.getElementById('tour-prev').addEventListener('click', () => { if (state.tourIdx > 0) { state.tourIdx -= 1; renderTour(); } });
+  document.getElementById('tour-next').addEventListener('click', () => {
+    if (state.tourIdx < TOUR_STEPS.length - 1) { state.tourIdx += 1; renderTour(); }
+    else closeTour();
+  });
+
+  buildSidebarAndHome();
+  updateSidebarLocks();
+  loadStatus();
+})();
+</script>
+</body>
+</html>

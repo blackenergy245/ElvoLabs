@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ElvoLabs — Building Intelligence. Creating Possibilities.</title>
+  <meta name="description" content="ElvoLabs unites CarbonOS for business intelligence, ElvoCareer for AI-powered career development, and ScholarOS for guided academic and research intelligence under one calm, private account.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/elvolabs-static/elvo.css">
+</head>
+<body>
+<div class="scroll-rail" aria-hidden="true"></div>
+
+<header class="elvo-nav">
+  <div class="container nav-inner">
+    <a href="/" class="brand" aria-label="ElvoLabs Home"><span class="brand-mark">E</span><span>ElvoLabs</span></a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary">
+      <a href="#carbonos" class="nav-link">CarbonOS</a>
+      <a href="#elvocareer" class="nav-link">ElvoCareer</a>
+      <a href="#scholaros" class="nav-link">ScholarOS</a>
+      <a href="#pricing" class="nav-link">Pricing</a>
+      <a href="#principles" class="nav-link">Principles</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="sound-btn" data-sound-toggle aria-pressed="false"><span class="sound-label">Sound Off</span></button>
+      <a href="/login" class="btn btn-ghost btn-sm hide-sm" id="nav-signin">Sign In</a>
+      <a href="/signup" class="btn btn-primary btn-sm" id="nav-signup">Create Account</a>
+      <a href="/dashboard" class="btn btn-primary btn-sm hidden" id="nav-dash">Marketplace →</a>
+      <button class="mobile-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- PEACEFUL EDITORIAL HERO -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow accent">ElvoLabs Platform</span>
+          <h1 class="display-title" style="margin-top:20px">
+            Building Intelligence.<br>
+            <em>Creating</em> Possibilities.
+          </h1>
+          <p class="lead" style="max-width:520px;margin:24px 0 0">
+            Three calm, focused AI workspaces — <strong>CarbonOS</strong> for organizational knowledge and business decisions,
+            <strong>ElvoCareer</strong> for resumes, ATS scoring and interview preparation,
+            and <strong>ScholarOS</strong> for guided learning, exam preparation, and verifiable academic research.
+          </p>
+          <div class="hero-actions">
+            <a href="/signup" class="btn btn-primary btn-lg">Start Free Forever</a>
+            <a href="#pricing" class="btn btn-ghost btn-lg">View Monthly Plans</a>
+          </div>
+          <div class="hero-note">
+            <div><b>Basic Free Forever</b><span>Instant access on every product</span></div>
+            <div><b>Private Workspaces</b><span>Per-user isolated document vaults</span></div>
+            <div><b>One Account</b><span>Independent subscriptions</span></div>
+          </div>
+        </div>
+
+        <div class="editorial-frame" data-parallax="24">
+          <span class="eyebrow light">Inside the Ecosystem</span>
+          <h2 style="font-family:var(--font-serif);font-size:30px;font-weight:400;margin:12px 0 6px;color:var(--midnight-ink)">
+            Thoughtful software, not visual noise.
+          </h2>
+          <p style="margin:0;color:var(--midnight-muted);font-size:14.2px">
+            Every workflow is built around real retrieved sources — your PDFs, your syllabus, your exam papers, and verified OpenAlex literature.
+          </p>
+          <div class="frame-divider"></div>
+          <div class="frame-row">
+            <div><strong style="font-family:var(--font-serif);font-size:20px;font-weight:400">CarbonOS</strong><div style="font-size:12.5px;color:var(--midnight-muted)">Business RAG · Strategy · Finance</div></div>
+            <span class="badge badge-dark">Basic Free</span>
+          </div>
+          <div class="frame-row">
+            <div><strong style="font-family:var(--font-serif);font-size:20px;font-weight:400">ElvoCareer</strong><div style="font-size:12.5px;color:var(--midnight-muted)">Resumes · ATS · Interviews · Roadmaps</div></div>
+            <span class="badge badge-dark">Basic Free</span>
+          </div>
+          <div class="frame-row">
+            <div><strong style="font-family:var(--font-serif);font-size:20px;font-weight:400">ScholarOS</strong><div style="font-size:12.5px;color:var(--midnight-muted)">Exams · Practice · OpenAlex Research</div></div>
+            <span class="badge badge-dark">Basic Free</span>
+          </div>
+          <div style="margin-top:24px">
+            <a href="/signup" class="btn btn-ivory btn-full">Create Your Free Account →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARBONOS SHOWCASE -->
+  <section class="section section-alt" id="carbonos">
+    <div class="container">
+      <div class="showcase reveal">
+        <div>
+          <span class="eyebrow accent">01 · Business Intelligence</span>
+          <h2 class="section-title">CarbonOS — <em>clarity</em> from your own documents.</h2>
+          <p class="lead" style="font-size:16px;margin:0 0 22px">
+            Upload internal PDFs, SOPs, reports, and financial snapshots into a private workspace.
+            Ask practical questions and receive cited answers linked to the exact source file and page.
+          </p>
+          <ul class="clean-list">
+            <li>Private per-user document vault powered by Chroma and <code>all-MiniLM-L6-v2</code></li>
+            <li>Automatic department routing for Finance, Sales, Strategy, and Operations</li>
+            <li>Tavily web research, Competitor SWOT, Market Research, and emailed reports (Pro)</li>
+            <li>Deterministic Python financial math, Risk Scenarios, and AI Strategic Advisor (Business)</li>
+          </ul>
+          <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">
+            <a href="/signup" class="btn btn-primary">Activate CarbonOS Basic Free</a>
+            <a href="/login" class="btn btn-ghost">Sign In</a>
+          </div>
+        </div>
+
+        <div class="preview-sheet" data-parallax="-18">
+          <div class="preview-top"><span>CarbonOS · Private Workspace</span><span>Cited Evidence</span></div>
+          <div class="preview-body">
+            <div class="preview-msg" style="color:var(--midnight);font-weight:500">
+              “Why did our operating margin tighten in Q3 compared to Q2?”
+            </div>
+            <div class="preview-msg accent">
+              <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--accent);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.08em">Finance Router</div>
+              Operating expenses increased faster than gross profit, driven primarily by supplier price revisions noted on page 7 of your Q3 report.
+              <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
+                <span class="badge badge-accent">Q3-Report.pdf · p.7</span>
+                <span class="badge badge-inactive">Verified Retrieval</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHOLAROS SHOWCASE -->
+  <section class="section" id="scholaros">
+    <div class="container">
+      <div class="showcase reverse reveal">
+        <div class="preview-sheet" data-parallax="-18">
+          <div class="preview-top"><span>ScholarOS · Guided Academic Studio</span><span>Beginner Friendly</span></div>
+          <div class="preview-body">
+            <div class="preview-msg" style="color:var(--midnight);font-weight:500">
+              “Find which Calculus concepts I keep missing before Friday’s exam.”
+            </div>
+            <div class="preview-msg lavender">
+              <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--lavender);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.08em">Concept Weakness Summary</div>
+              Based only on your submitted answers and Syllabus PDF, review <strong>Integration by Parts</strong> first (high priority), followed by <strong>Chain Rule substitutions</strong>.
+              <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
+                <span class="badge badge-lavender">No Raw JSON Needed</span>
+                <span class="badge badge-inactive">Guided Tutorials Built In</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="eyebrow accent">02 · Academic &amp; Research Intelligence</span>
+          <h2 class="section-title">ScholarOS — a calm, guided place to <em>study well.</em></h2>
+          <p class="lead" style="font-size:16px;margin:0 0 22px">
+            Built so any student can open the dashboard, understand every tool immediately through step-by-step tutorials,
+            and get clear, organized help for exams, learning, and real OpenAlex research.
+          </p>
+          <ul class="clean-list">
+            <li>Academic Performance: score analysis, exam patterns, question classification, weak concepts</li>
+            <li>Learning: personalized roadmaps, practice questions, answer grading, revision timetables</li>
+            <li>Research: real OpenAlex paper discovery, literature analysis, gaps, citations, proposals</li>
+            <li>Every feature includes clear “How to use” guides, examples, and readable results</li>
+          </ul>
+          <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">
+            <a href="/signup" class="btn btn-primary">Activate ScholarOS Basic Free</a>
+            <a href="/login" class="btn btn-ghost">Sign In</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ELVOCAREER SHOWCASE -->
+  <section class="section section-alt" id="elvocareer">
+    <div class="container">
+      <div class="showcase reveal">
+        <div>
+          <span class="eyebrow accent">03 · Career Intelligence &amp; Development</span>
+          <h2 class="section-title">ElvoCareer — a team of specialists for your <em>next move.</em></h2>
+          <p class="lead" style="font-size:16px;margin:0 0 22px">
+            Twelve specialist AI agents work as one team: they read your resume, map your skills gaps,
+            rebuild your resume for applicant tracking systems, match you to real job listings,
+            write cover letters, prepare you for interviews, and chart your career roadmap.
+          </p>
+          <ul class="clean-list">
+            <li>Twelve agents behind one calm workspace — profile, gap analysis, resume, ATS, jobs, outreach, roadmap</li>
+            <li>Upload a PDF resume or paste your details; every output is built only from what you provide</li>
+            <li>Live job matching from real listings, plus occupation research with salary and demand data</li>
+            <li>Interview prep with technical, behavioral and scenario questions tailored to the role</li>
+          </ul>
+          <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">
+            <a href="/signup" class="btn btn-primary">Activate ElvoCareer Basic Free</a>
+            <a href="/login" class="btn btn-ghost">Sign In</a>
+          </div>
+        </div>
+
+        <div class="preview-sheet" data-parallax="-18">
+          <div class="preview-top"><span>ElvoCareer · Multi-Agent Workspace</span><span>ATS Score: 78/100</span></div>
+          <div class="preview-body">
+            <div class="preview-msg" style="color:var(--midnight);font-weight:500">
+              “Score my resume against this Senior Python Developer role.”
+            </div>
+            <div class="preview-msg accent">
+              <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--accent);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.08em">ATS Analyzer + Resume Builder</div>
+              Strong keyword coverage on Python &amp; FastAPI. Add measurable achievements to your experience bullets and quantify your PostgreSQL work — estimated score rises to <strong>86/100</strong>.
+              <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
+                <span class="badge badge-accent">Tailored Resume Drafted</span>
+                <span class="badge badge-inactive">Nothing Fabricated</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MONTHLY PRICING -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow accent">Simple Monthly Pricing</span>
+        <h2 class="section-title">Free forever to begin. <em>Independent</em> monthly plans.</h2>
+        <p>Subscribe only to what you need. CarbonOS, ElvoCareer, and ScholarOS are billed separately on a monthly recurring basis and can be cancelled anytime.</p>
+      </div>
+
+      <h3 style="font-family:var(--font-serif);font-size:26px;font-weight:400;margin:0 0 18px">CarbonOS</h3>
+      <div class="plan-grid reveal" style="margin-bottom:48px">
+        <div class="plan-card">
+          <span class="badge badge-active" style="align-self:flex-start">Free Forever</span>
+          <h4 style="margin:12px 0 0;font-size:19px">Basic</h4>
+          <div class="plan-price">PKR 0 <small>forever</small></div>
+          <div class="plan-meta">Instant activation · Never expires</div>
+          <ul class="clean-list" style="flex:1">
+            <li>3 private PDF documents (10 MB each)</li>
+            <li>20 cited queries per month</li>
+            <li>Automatic department routing</li>
+          </ul>
+          <a href="/signup" class="btn btn-ghost btn-full">Start Free Forever</a>
+        </div>
+        <div class="plan-card recommended">
+          <span class="badge badge-accent" style="align-self:flex-start">Monthly Recurring</span>
+          <h4 style="margin:12px 0 0;font-size:19px">Pro</h4>
+          <div class="plan-price">PKR 5,000<small>/month</small></div>
+          <div class="plan-meta">Billed monthly · Cancel anytime</div>
+          <ul class="clean-list" style="flex:1">
+            <li>50 PDF documents · 500 queries/month</li>
+            <li>Tavily external web research</li>
+            <li>Competitor &amp; Market Intelligence + Resend reports</li>
+          </ul>
+          <a href="/signup" class="btn btn-primary btn-full">Get Started</a>
+        </div>
+        <div class="plan-card">
+          <span class="badge badge-lavender" style="align-self:flex-start">Monthly Recurring</span>
+          <h4 style="margin:12px 0 0;font-size:19px">Business</h4>
+          <div class="plan-price">PKR 10,000<small>/month</small></div>
+          <div class="plan-meta">Billed monthly · Cancel anytime</div>
+          <ul class="clean-list" style="flex:1">
+            <li>250 PDF documents · 3,000 queries/month</li>
+            <li>Financial, Risk &amp; Performance suites</li>
+            <li>Executive Reports &amp; AI Strategic Advisor</li>
+          </ul>
+          <a href="/signup" class="btn btn-ghost btn-full">Get Started</a>
+        </div>
+      </div>
+
+      <h3 style="font-family:var(--font-serif);font-size:26px;font-weight:400;margin:0 0 18px">ScholarOS</h3>
+      <div class="plan-grid reveal">
+        <div class="plan-card">
+          <span class="badge badge-active" style="align-self:flex-start">Free Forever</span>
+          <h4 style="margin:12px 0 0;font-size:19px">Basic</h4>
+          <div class="plan-price">PKR 0 <small>forever</small></div>
+          <div class="plan-meta">Instant activation · Never expires</div>
+          <ul class="clean-list" style="flex:1">
+            <li>10 Syllabus &amp; Exam PDFs · 40 runs/month</li>
+            <li>Performance, Weak Concepts, Exam &amp; Classification</li>
+            <li>Learning path, Practice Questions &amp; Revision</li>
+          </ul>
+          <a href="/signup" class="btn btn-ghost btn-full">Start Free Forever</a>
+        </div>
+        <div class="plan-card recommended">
+          <span class="badge badge-accent" style="align-self:flex-start">Monthly Recurring</span>
+          <h4 style="margin:12px 0 0;font-size:19px">Pro</h4>
+          <div class="plan-price">PKR 2,000<small>/month</small></div>
+          <div class="plan-meta">Billed monthly · Cancel anytime</div>
+          <ul class="clean-list" style="flex:1">
+            <li>50 PDF documents · 200 runs/month</li>
+            <li>Answer grading &amp; Complete Study Pack</li>
+            <li>OpenAlex Research, Literature, Gaps, Citations &amp; Proposals</li>
+          </ul>
+          <a href="/signup" class="btn btn-primary btn-full">Get Started</a>
+        </div>
+        <div class="plan-card">
+          <span class="badge badge-lavender" style="align-self:flex-start">Monthly Recurring</span>
+          <h4 style="margin:12px 0 0;font-size:19px">Max</h4>
+          <div class="plan-price">PKR 5,000<small>/month</small></div>
+          <div class="plan-meta">Billed monthly · Cancel anytime</div>
+          <ul class="clean-list" style="flex:1">
+            <li>200 PDF documents · 1,000 runs/month</li>
+            <li>Private ResearchDB saved-papers vault</li>
+            <li>Paper comparison &amp; Smart All-in-One Request</li>
+          </ul>
+          <a href="/signup" class="btn btn-ghost btn-full">Get Started</a>
+        </div>
+      </div>
+
+      <h3 style="font-family:var(--font-serif);font-size:26px;font-weight:400;margin:0 0 18px">ElvoCareer</h3>
+      <div class="plan-grid reveal" style="margin-bottom:48px">
+        <div class="plan-card">
+          <span class="badge badge-active" style="align-self:flex-start">Free Forever</span>
+          <h4 style="margin:12px 0 0;font-size:19px">Basic</h4>
+          <div class="plan-price">PKR 0 <small>forever</small></div>
+          <div class="plan-meta">Instant activation · Never expires</div>
+          <ul class="clean-list" style="flex:1">
+            <li>30 agent runs per month</li>
+            <li>Career Profile, Skills Gap &amp; Resume Intelligence</li>
+            <li>Resume Builder, ATS Analysis &amp; JD Analyzer</li>
+          </ul>
+          <a href="/signup" class="btn btn-ghost btn-full">Start Free Forever</a>
+        </div>
+        <div class="plan-card recommended">
+          <span class="badge badge-accent" style="align-self:flex-start">Monthly Recurring</span>
+          <h4 style="margin:12px 0 0;font-size:19px">Pro</h4>
+          <div class="plan-price">PKR 1,500<small>/month</small></div>
+          <div class="plan-meta">Billed monthly · Cancel anytime</div>
+          <ul class="clean-list" style="flex:1">
+            <li>300 agent runs per month</li>
+            <li>Job Matching, Cover Letters &amp; Interview Prep</li>
+            <li>Career Roadmap, Research &amp; Portfolio Builder</li>
+          </ul>
+          <a href="/signup" class="btn btn-primary btn-full">Get Started</a>
+        </div>
+        <div class="plan-card">
+          <span class="badge badge-lavender" style="align-self:flex-start">Monthly Recurring</span>
+          <h4 style="margin:12px 0 0;font-size:19px">Max</h4>
+          <div class="plan-price">PKR 2,500<small>/month</small></div>
+          <div class="plan-meta">Billed monthly · Cancel anytime</div>
+          <ul class="clean-list" style="flex:1">
+            <li>1,000 agent runs per month</li>
+            <li>Priority agent queue during peak hours</li>
+            <li>Unlimited resume versions &amp; strategist reports</li>
+          </ul>
+          <a href="/signup" class="btn btn-ghost btn-full">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section class="section section-midnight" id="principles">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow light">Our Principles</span>
+        <h2 class="section-title" style="color:var(--midnight-ink)">Built with <em style="color:#b7c9df">restraint</em> and honesty.</h2>
+        <p>Security, transparency, and verifiable outputs matter more than flashy demos.</p>
+      </div>
+      <div class="grid-3 reveal">
+        <div class="card dark">
+          <div class="eyebrow light" style="margin-bottom:10px">01 · Grounded</div>
+          <h3 style="font-family:var(--font-serif);font-size:22px;font-weight:400;margin:0 0 8px">No invented facts</h3>
+          <p style="margin:0;color:var(--midnight-muted);font-size:14px">CarbonOS cites internal files and pages. ScholarOS separates real OpenAlex papers from generated commentary. ElvoCareer builds every document only from the profile and resume you provide.</p>
+        </div>
+        <div class="card dark">
+          <div class="eyebrow light" style="margin-bottom:10px">02 · Private</div>
+          <h3 style="font-family:var(--font-serif);font-size:22px;font-weight:400;margin:0 0 8px">Per-user isolation</h3>
+          <p style="margin:0;color:var(--midnight-muted);font-size:14px">Dedicated Chroma directories, bcrypt hashing, revocable server sessions, and strict backend authorization.</p>
+        </div>
+        <div class="card dark">
+          <div class="eyebrow light" style="margin-bottom:10px">03 · Transparent Billing</div>
+          <h3 style="font-family:var(--font-serif);font-size:22px;font-weight:400;margin:0 0 8px">Verified payments only</h3>
+          <p style="margin:0;color:var(--midnight-muted);font-size:14px">Paid monthly plans activate exclusively after verified Stripe or Safepay webhook confirmation — never simulated.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="grid-2" style="gap:56px;align-items:start">
+        <div class="reveal">
+          <span class="eyebrow accent">Contact</span>
+          <h2 class="section-title">Have a question about ElvoLabs?</h2>
+          <p class="lead" style="font-size:15.5px;margin:0 0 24px">
+            Send us a message regarding institutional usage, technical support, or billing. For instant free access to Basic plans, simply create your account.
+          </p>
+          <a href="/signup" class="btn btn-primary">Create Free Account →</a>
+        </div>
+        <form class="card reveal" id="contact-form">
+          <div id="contact-alert" class="alert hidden"></div>
+          <div class="field"><label for="c-name">Full Name</label><input class="input" id="c-name" required minlength="2" placeholder="Your name"></div>
+          <div class="field"><label for="c-email">Email Address</label><input class="input" id="c-email" type="email" required placeholder="you@example.com"></div>
+          <div class="field"><label for="c-subject">Subject</label><input class="input" id="c-subject" placeholder="Support, Research, or Billing"></div>
+          <div class="field"><label for="c-message">Message</label><textarea class="textarea" id="c-message" required minlength="10" placeholder="How can we help?"></textarea></div>
+          <button type="submit" class="btn btn-primary btn-full" id="contact-btn">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="elvo-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="/" class="brand light" style="margin-bottom:14px"><span class="brand-mark">E</span><span>ElvoLabs</span></a>
+        <p style="margin:0;max-width:290px">Building Intelligence. Creating Possibilities. Unified workspace for business and academic clarity.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <a href="#carbonos">CarbonOS</a>
+        <a href="#elvocareer">ElvoCareer</a>
+        <a href="#scholaros">ScholarOS</a>
+        <a href="#pricing">Monthly Plans</a>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <a href="/login">Sign In</a>
+        <a href="/signup">Create Account</a>
+        <a href="/dashboard">Marketplace</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="/terms">Terms of Service</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/acceptable-use">Acceptable Use</a>
+        <a href="/cookies">Cookie Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ElvoLabs. All rights reserved.</span>
+      <span>Building Intelligence. Creating Possibilities.</span>
+    </div>
+  </div>
+</footer>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="/elvolabs-static/elvo-sound.js"></script>
+<script defer src="/elvolabs-static/elvo.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', async () => {
+    try {
+      const me = await Elvo.api('/api/elvolabs/auth/me');
+      if (me?.user) {
+        document.getElementById('nav-signin')?.classList.add('hidden');
+        document.getElementById('nav-signup')?.classList.add('hidden');
+        document.getElementById('nav-dash')?.classList.remove('hidden');
+      }
+    } catch {}
+    document.getElementById('contact-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('contact-btn');
+      const box = document.getElementById('contact-alert');
+      box.className = 'alert hidden';
+      Elvo.setBusy(btn, true, 'Sending...');
+      try {
+        const res = await Elvo.api('/api/elvolabs/contact', {
+          method: 'POST',
+          body: {
+            name: document.getElementById('c-name').value.trim(),
+            email: document.getElementById('c-email').value.trim(),
+            subject: document.getElementById('c-subject').value.trim() || 'General Inquiry',
+            message: document.getElementById('c-message').value.trim(),
+          },
+        });
+        box.className = 'alert success';
+        box.textContent = res.message;
+        e.target.reset();
+      } catch (err) {
+        box.className = 'alert error';
+        box.textContent = err.message;
+      } finally { Elvo.setBusy(btn, false); }
+    });
+  });
+</script>
+</body>
+</html>

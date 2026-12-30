@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Legal &amp; Policies — ElvoLabs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/elvolabs-static/elvo.css">
+</head>
+<body>
+<div class="scroll-rail" aria-hidden="true"></div>
+
+<header class="elvo-nav">
+  <div class="container nav-inner">
+    <a href="/" class="brand"><span class="brand-mark">E</span><span>ElvoLabs</span></a>
+    <nav class="nav-links" id="nav-links">
+      <a href="/terms" class="nav-link" data-doc="terms">Terms</a>
+      <a href="/privacy" class="nav-link" data-doc="privacy">Privacy</a>
+      <a href="/acceptable-use" class="nav-link" data-doc="acceptable-use">Acceptable Use</a>
+      <a href="/cookies" class="nav-link" data-doc="cookies">Cookies</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="sound-btn" data-sound-toggle aria-pressed="false"><span class="sound-label">Sound Off</span></button>
+      <a href="/login" class="btn btn-ghost btn-sm hide-sm">Sign In</a>
+      <a href="/signup" class="btn btn-primary btn-sm">Create Account</a>
+      <button class="mobile-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<section class="legal-hero">
+  <div class="container container-narrow">
+    <span class="eyebrow accent" id="legal-eyebrow">Policy Documentation · Draft v2026-12-21-v1</span>
+    <h1 class="display-title" style="font-size:clamp(34px,4.5vw,52px);margin-top:14px" id="legal-title">Legal &amp; Policies</h1>
+    <p class="lead" style="margin:14px 0 0;max-width:660px" id="legal-sub">Clear initial policy drafts reflecting how ElvoLabs, CarbonOS, and ScholarOS actually handle accounts, uploaded files, AI processing, and subscriptions.</p>
+    <div class="legal-placeholder">
+      <strong>Owner Review Notice:</strong> This is an initial draft aligned to the implemented ElvoLabs codebase. Legal entity registration details, physical address, governing jurisdiction, support email, and formal compliance reviews must be confirmed by the platform owner and qualified legal counsel before public launch.
+    </div>
+  </div>
+</section>
+
+<main class="legal-body">
+  <div class="container container-narrow">
+    <div class="tabs" style="margin-bottom:32px">
+      <button type="button" class="tab-btn" data-switch="terms">Terms of Service</button>
+      <button type="button" class="tab-btn" data-switch="privacy">Privacy Policy</button>
+      <button type="button" class="tab-btn" data-switch="acceptable-use">Acceptable Use</button>
+      <button type="button" class="tab-btn" data-switch="cookies">Cookie Policy</button>
+    </div>
+
+    <article class="legal-article" id="doc-terms">
+      <h2>1. Overview &amp; Acceptance</h2>
+      <p>These Terms of Service govern your use of <strong>ElvoLabs</strong> and its integrated software products, <strong>CarbonOS</strong> and <strong>ScholarOS</strong>. By creating an account and selecting the acceptance checkbox during registration, you agree to these terms and acknowledge our Privacy Policy. Your acceptance timestamp and policy version (<code>2026-12-21-v1</code>) are stored with your account record.</p>
+      <p><em>[Owner confirmation required: insert registered legal entity name, postal address, and governing law/jurisdiction.]</em></p>
+
+      <h2>2. Accounts &amp; Security</h2>
+      <ul>
+        <li>You must provide a valid email address and maintain a strong password.</li>
+        <li>Passwords are stored only as cryptographic bcrypt hashes, never in plain text.</li>
+        <li>You are responsible for activity performed under your signed-in session. Use Sign Out on shared devices to revoke your server-side session token.</li>
+        <li>Administrative routes (<code>/hidden-admin</code>) are restricted solely to authorized administrators.</li>
+      </ul>
+
+      <h2>3. Independent Product Subscriptions &amp; Monthly Billing</h2>
+      <p>CarbonOS and ScholarOS maintain independent subscription entitlements under one central ElvoLabs account:</p>
+      <ul>
+        <li><strong>CarbonOS:</strong> Basic — Free Forever; Pro — PKR 5,000/month; Business — PKR 10,000/month.</li>
+        <li><strong>ScholarOS:</strong> Basic — Free Forever; Pro — PKR 2,000/month; Max — PKR 5,000/month.</li>
+        <li>Paid subscriptions are billed on a recurring monthly basis (30-day cycle) and activate only after verified payment confirmation from a configured payment provider (Stripe or Safepay).</li>
+        <li>Free Forever Basic plans carry no recurring charge and do not expire unless revoked for policy violations or account closure.</li>
+        <li>You may cancel a paid monthly subscription at any time from your Marketplace Dashboard. Cancellation stops future renewal while preserving paid access until the end of the current paid period.</li>
+      </ul>
+      <p><em>[Owner confirmation required: add refund policy, applicable tax/GST disclosures, and formal billing support contact.]</em></p>
+
+      <h2>4. AI-Generated Outputs &amp; User Responsibility</h2>
+      <p>CarbonOS and ScholarOS assist with document analysis, academic preparation, and research discovery using automated AI models. Outputs are intended to support human judgment and are <strong>not</strong> a substitute for professional legal, financial, medical, or academic supervision. Always verify important citations, figures, and conclusions against primary sources.</p>
+
+      <h2>5. Uploaded Content &amp; Availability</h2>
+      <p>You retain ownership of the documents, results, and prompts you upload to your private workspace. You represent that you have the right to upload those files. ElvoLabs may suspend accounts that breach the Acceptable Use Policy or threaten platform stability.</p>
+
+      <h2>6. Changes to These Terms</h2>
+      <p>We may update these Terms as the platform evolves. Material updates will update the policy version identifier displayed at the top of this page.</p>
+    </article>
+
+    <article class="legal-article hidden" id="doc-privacy">
+      <h2>1. Data We Actually Collect</h2>
+      <p>Based on the implemented ElvoLabs platform, we store only the data required to operate your account and requested product features:</p>
+      <ul>
+        <li><strong>Account &amp; Profile Data:</strong> Email address, full name, optional organization/university/department/bio, bcrypt password hash, role, and account timestamps.</li>
+        <li><strong>Legal Consent Metadata:</strong> Timestamp of Terms acceptance, Privacy acknowledgement, and policy version (<code>2026-12-21-v1</code>).</li>
+        <li><strong>Session &amp; Security Data:</strong> Server-side session identifiers (<code>jti</code>), truncated user-agent string, and HMAC-hashed IP address for rate-limiting and abuse prevention.</li>
+        <li><strong>Uploaded Documents &amp; Vector Indexes:</strong> PDFs you upload to CarbonOS or ScholarOS (<code>SyllabusDB</code>, <code>ExamDB</code>, <code>ResearchDB</code>), plus derived text chunks and embeddings stored in per-user Chroma vector directories.</li>
+        <li><strong>Workflow Inputs &amp; Outputs:</strong> Questions, student results/answers you voluntarily submit, generated analysis outputs, and run metadata.</li>
+        <li><strong>Billing Records:</strong> Subscription tier, status, renewal/expiry dates, cancellation timestamps, and payment-gateway order references. Card details are never stored on ElvoLabs servers.</li>
+        <li><strong>Contact Inquiries:</strong> Name, email, subject, and message submitted through the public contact form.</li>
+      </ul>
+
+      <h2>2. How Data Is Processed by Third-Party Services</h2>
+      <p>Depending on the features you invoke and the environment keys configured by the platform operator, prompts or document excerpts may be sent to:</p>
+      <ul>
+        <li><strong>LLM Providers:</strong> Groq, Mistral, or Gemini (for generating requested responses).</li>
+        <li><strong>Academic &amp; Web Search:</strong> OpenAlex API (ScholarOS paper search queries) and Tavily (CarbonOS external research, Pro/Business only).</li>
+        <li><strong>Transactional Email:</strong> Resend (password reset links and optional CarbonOS research reports).</li>
+        <li><strong>Payment Providers:</strong> Stripe or Safepay (when configured for paid monthly subscriptions).</li>
+      </ul>
+      <p><em>[Owner confirmation required: verify data-processing agreements, hosting region, and retention periods for Railway, PostgreSQL, and each enabled third-party provider.]</em></p>
+
+      <h2>3. Tenant Isolation &amp; Storage</h2>
+      <p>Uploaded documents, Chroma vector stores, query history, and workflow runs are scoped to your authenticated user account ID. Other regular users cannot read or delete your private files or runs.</p>
+
+      <h2>4. Your Rights &amp; Data Deletion</h2>
+      <p>You can delete individual uploaded documents from CarbonOS or ScholarOS at any time, which removes both the stored file and associated vector entries. For full account deletion or data-export requests, contact the platform owner.</p>
+      <p><em>[Owner confirmation required: insert official privacy contact email and jurisdiction-specific rights (e.g. GDPR/local law).]</em></p>
+    </article>
+
+    <article class="legal-article hidden" id="doc-acceptable-use">
+      <h2>1. Permitted Academic &amp; Business Use</h2>
+      <p>ElvoLabs is built for legitimate business knowledge management, personal study, teaching support, and academic research.</p>
+
+      <h2>2. Prohibited Activities</h2>
+      <ul>
+        <li>Uploading unlawful, malicious, copyrighted material you are not authorized to use, or sensitive third-party personal data without permission.</li>
+        <li>Attempting to bypass authentication, entitlement checks, payment verification, rate limits, or tenant isolation.</li>
+        <li>Probing, scraping, overloading, or attempting unauthorized access to <code>/hidden-admin</code> or other users’ records.</li>
+        <li>Presenting unverified AI-generated text as fabricated academic citations, falsified student grades, or fraudulent financial statements.</li>
+        <li>Creating multiple accounts solely to evade usage quotas or abuse Free Forever Basic resources.</li>
+      </ul>
+
+      <h2>3. Academic Integrity</h2>
+      <p>ScholarOS is designed to help students understand concepts, practice, and discover real OpenAlex literature. Users are responsible for complying with their school or university’s academic integrity policies when using AI-assisted outputs.</p>
+
+      <h2>4. Enforcement</h2>
+      <p>Violations may result in temporary throttling, removal of offending files, revocation of entitlements, or account suspension.</p>
+    </article>
+
+    <article class="legal-article hidden" id="doc-cookies">
+      <h2>1. Essential Authentication Cookie</h2>
+      <p>ElvoLabs sets one strictly necessary HTTP-only session cookie (<code>elvolabs_session</code>) when you sign in. It uses <code>SameSite=Lax</code> (and <code>Secure</code> in HTTPS production) so your browser stays authenticated across ElvoLabs, CarbonOS, and ScholarOS without requiring repeated logins.</p>
+
+      <h2>2. Local Browser Storage</h2>
+      <p>ElvoLabs stores minimal functional preferences in your browser’s <code>localStorage</code>:</p>
+      <ul>
+        <li><code>elvolabs_token</code> / <code>carbon_token</code> — Session token synced for authenticated API requests and cleared on Sign Out.</li>
+        <li><code>elvo_sound_enabled</code> — Optional subtle sound toggle preference (defaults to <strong>off</strong>).</li>
+        <li><code>scholaros_tour_seen_v1</code> — Remembers whether you dismissed the first-time ScholarOS welcome walkthrough.</li>
+      </ul>
+
+      <h2>3. Third-Party Tracking &amp; Advertising Cookies</h2>
+      <p>ElvoLabs does <strong>not</strong> include advertising trackers or cross-site marketing cookies in this application codebase. Google Fonts stylesheets are loaded for typography when network access is available.</p>
+      <p><em>[Owner confirmation required: update this Cookie Policy if analytics or additional third-party embeds are added in the future.]</em></p>
+    </article>
+  </div>
+</main>
+
+<footer class="elvo-footer">
+  <div class="container">
+    <div class="footer-bottom" style="padding-top:0;border-top:0">
+      <span>© 2026 ElvoLabs · Draft Policy Version 2026-12-21-v1</span>
+      <div style="display:flex;gap:18px;flex-wrap:wrap">
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/acceptable-use">Acceptable Use</a>
+        <a href="/cookies">Cookies</a>
+        <a href="/">Home</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="/elvolabs-static/elvo-sound.js"></script>
+<script src="/elvolabs-static/elvo.js"></script>
+<script>
+(() => {
+  const META = {
+    'terms': ['Terms of Service', 'Rules governing your ElvoLabs account, Free Forever Basic plans, monthly recurring subscriptions, and product usage.'],
+    'privacy': ['Privacy Policy', 'An honest overview of the personal data, uploaded files, and third-party services ElvoLabs actually uses.'],
+    'acceptable-use': ['Acceptable Use Policy', 'Guidelines to keep CarbonOS, ScholarOS, and our academic research tools safe, honest, and fair.'],
+    'cookies': ['Cookie Policy', 'Exactly which cookies and browser storage keys ElvoLabs uses — zero ad trackers.'],
+  };
+  function show(id) {
+    if (!META[id]) id = 'terms';
+    document.getElementById('legal-title').textContent = META[id][0];
+    document.getElementById('legal-sub').textContent = META[id][1];
+    document.title = `${META[id][0]} — ElvoLabs`;
+    Object.keys(META).forEach(k => {
+      document.getElementById(`doc-${k}`)?.classList.toggle('hidden', k !== id);
+    });
+    document.querySelectorAll('[data-switch]').forEach(b => b.classList.toggle('active', b.dataset.switch === id));
+  }
+  const initial = window.location.pathname.replace(/^\/+|\/+$/g, '') || 'terms';
+  show(initial);
+  document.querySelectorAll('[data-switch]').forEach(btn => btn.addEventListener('click', () => {
+    const target = btn.dataset.switch;
+    window.history.replaceState({}, '', `/${target}`);
+    show(target);
+  }));
+})();
+</script>
+</body>
+</html>

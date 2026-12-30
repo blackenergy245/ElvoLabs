@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Admin Console — ElvoLabs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/elvolabs-static/elvo.css">
+</head>
+<body>
+<header class="elvo-nav">
+  <div class="container nav-inner">
+    <a href="/dashboard" class="brand"><span class="brand-mark">E</span><span>ElvoLabs <span class="badge badge-lavender" style="margin-left:8px;vertical-align:middle">Admin</span></span></a>
+    <div class="nav-actions">
+      <button type="button" class="sound-btn" data-sound-toggle aria-pressed="false"><span class="sound-label">Sound Off</span></button>
+      <a href="/dashboard" class="btn btn-ghost btn-sm">Marketplace</a>
+      <button type="button" class="btn btn-danger btn-sm" id="btn-logout">Sign Out</button>
+    </div>
+  </div>
+</header>
+
+<main class="container" style="padding:40px 0 88px">
+  <div id="admin-gate" class="card hidden" style="max-width:500px;margin:64px auto;text-align:center;padding:42px">
+    <span class="eyebrow accent">Restricted</span>
+    <h2 style="font-family:var(--font-serif);font-size:28px;font-weight:400;margin:10px 0">Administrator access required</h2>
+    <p id="admin-gate-msg" style="color:var(--ink-soft);margin:0 0 24px">Sign in with an authorized ElvoLabs administrator account.</p>
+    <a href="/login?next=/hidden-admin" class="btn btn-primary">Sign In</a>
+  </div>
+
+  <div id="admin-app" class="hidden">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:18px;margin-bottom:28px">
+      <div>
+        <span class="eyebrow accent">Control Plane</span>
+        <h1 class="display-title" style="font-size:clamp(30px,3.6vw,42px);margin-top:8px">Administration</h1>
+        <div style="font-size:13px;color:var(--muted)" id="admin-identity">—</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-ghost btn-sm" id="btn-sweep">Run Expiry Sweep</button>
+        <button class="btn btn-primary btn-sm" id="btn-refresh">Refresh</button>
+      </div>
+    </div>
+
+    <div id="admin-gw-status" class="alert notice hidden"></div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-bottom:28px">
+      <div class="card" style="padding:20px"><div style="font-family:var(--font-serif);font-size:32px" id="kpi-users">0</div><div style="font-size:12px;color:var(--muted)">Total Users</div></div>
+      <div class="card" style="padding:20px"><div style="font-family:var(--font-serif);font-size:32px;color:var(--accent)" id="kpi-carbon">0</div><div style="font-size:12px;color:var(--muted)">Active CarbonOS</div></div>
+      <div class="card" style="padding:20px"><div style="font-family:var(--font-serif);font-size:32px;color:var(--lavender)" id="kpi-career">0</div><div style="font-size:12px;color:var(--muted)">Active ElvoCareer</div></div>
+      <div class="card" style="padding:20px"><div style="font-family:var(--font-serif);font-size:32px;color:var(--sage)" id="kpi-scholar">0</div><div style="font-size:12px;color:var(--muted)">Active ScholarOS</div></div>
+      <div class="card" style="padding:20px"><div style="font-family:var(--font-serif);font-size:32px;color:var(--amber)" id="kpi-paid">0</div><div style="font-size:12px;color:var(--muted)">Verified Paid Orders</div></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="users">Users &amp; Entitlements</button>
+      <button class="tab-btn" data-tab="payments">Payment Orders</button>
+      <button class="tab-btn" data-tab="history">History</button>
+      <button class="tab-btn" data-tab="audit">Audit Logs</button>
+      <button class="tab-btn" data-tab="inquiries">Inquiries</button>
+    </div>
+
+    <section class="card" id="panel-users">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
+        <input class="input" id="user-search" placeholder="Search users by email or name..." style="max-width:380px">
+        <button class="btn btn-primary btn-sm" id="btn-search">Search</button>
+      </div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>User</th><th>CarbonOS</th><th>ElvoCareer</th><th>ScholarOS</th><th>Manage</th></tr></thead><tbody id="users-tbody"></tbody></table></div>
+    </section>
+    <section class="card hidden" id="panel-payments"><div id="payments-wrap"></div></section>
+    <section class="card hidden" id="panel-history"><div id="history-wrap"></div></section>
+    <section class="card hidden" id="panel-audit"><div id="audit-wrap"></div></section>
+    <section class="card hidden" id="panel-inquiries"><div id="inquiries-wrap"></div></section>
+  </div>
+</main>
+
+<div class="modal-backdrop" id="manage-modal" role="dialog" aria-modal="true">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <div><span class="eyebrow accent">Audited Action</span><h2>Manage Entitlement</h2><div id="m-user-email" style="font-size:13px;color:var(--muted);margin-top:4px"></div></div>
+      <button type="button" class="modal-close" data-close="manage-modal">×</button>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>Product</label><select class="select" id="m-product"><option value="carbonos">CarbonOS</option><option value="elvocareer">ElvoCareer</option><option value="scholaros">ScholarOS</option></select></div>
+      <div class="field"><label>Tier</label><select class="select" id="m-tier"></select></div>
+    </div>
+    <div class="field"><label>Duration in days (0 = lifetime for Basic, 30 = monthly paid)</label><input class="input" id="m-days" type="number" min="0" max="3650" value="30"></div>
+    <div class="field"><label>Notes</label><input class="input" id="m-notes" placeholder="Reason or reference"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" class="btn btn-primary" id="m-activate" style="flex:1">Apply Tier</button>
+      <button type="button" class="btn btn-ghost" id="m-extend">Extend Days</button>
+      <button type="button" class="btn btn-danger" id="m-revoke">Revoke</button>
+    </div>
+  </div>
+</div>
+
+<script src="/elvolabs-static/elvo-sound.js"></script>
+<script src="/elvolabs-static/elvo.js"></script>
+<script>
+(() => {
+  'use strict';
+  let activeTab = 'users', selectedUser = null;
+  const TIERS = { carbonos: ['Basic', 'Pro', 'Business'], elvocareer: ['Basic', 'Pro', 'Max'], scholaros: ['Basic', 'Pro', 'Max'] };
+  const fillTiers = (p) => { document.getElementById('m-tier').innerHTML = (TIERS[p] || []).map(t => `<option value="${t}">${t}</option>`).join(''); };
+  document.getElementById('m-product').addEventListener('change', e => fillTiers(e.target.value));
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.close)?.classList.remove('open')));
+  document.getElementById('btn-logout').addEventListener('click', () => Elvo.logout('/login'));
+
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+    activeTab = btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+    ['users', 'payments', 'history', 'audit', 'inquiries'].forEach(t => document.getElementById(`panel-${t}`)?.classList.toggle('hidden', t !== activeTab));
+    loadTab(activeTab);
+  }));
+
+  async function loadOverview() {
+    const d = await Elvo.api('/api/elvolabs/admin/overview');
+    document.getElementById('admin-identity').textContent = `Signed in as ${d.admin_email}`;
+    document.getElementById('kpi-users').textContent = d.total_users;
+    document.getElementById('kpi-carbon').textContent = d.active_carbonos;
+    document.getElementById('kpi-career').textContent = d.active_elvocareer;
+    document.getElementById('kpi-scholar').textContent = d.active_scholaros;
+    document.getElementById('kpi-paid').textContent = d.paid_orders;
+    const gw = document.getElementById('admin-gw-status');
+    gw.className = d.payment_gateway?.configured ? 'alert success' : 'alert notice';
+    gw.textContent = d.payment_gateway?.configured
+      ? `Payment gateway active: ${d.payment_gateway.provider.toUpperCase()} verified monthly webhooks.`
+      : `Payment gateway setup required: ${d.payment_gateway?.message || ''}`;
+  }
+
+  function subCell(ent) {
+    const info = ent.is_lifetime ? 'Free Forever' : ent.cancel_at_period_end ? `Cancels ${Elvo.formatDate(ent.expires_at)}` : ent.expires_at ? `Renews ${Elvo.formatDate(ent.expires_at)}` : '—';
+    return `<div>${Elvo.badgeHtml(ent.status, ent.cancel_at_period_end)} <strong style="margin-left:6px;font-size:13px">${Elvo.escapeHtml(ent.tier || 'None')}</strong></div><div style="font-size:12px;color:var(--muted);margin-top:4px">${info}</div>`;
+  }
+
+  async function loadUsers() {
+    const q = document.getElementById('user-search').value.trim();
+    const d = await Elvo.api(`/api/elvolabs/admin/users?q=${encodeURIComponent(q)}`);
+    const tb = document.getElementById('users-tbody');
+    if (!d.users.length) { tb.innerHTML = '<tr><td colspan="5" style="color:var(--muted)">No matching users.</td></tr>'; return; }
+    tb.innerHTML = d.users.map(u => `
+      <tr>
+        <td><strong>${Elvo.escapeHtml(u.email)}</strong><div style="font-size:12px;color:var(--muted)">${Elvo.escapeHtml(u.full_name || '')} · ${Elvo.escapeHtml(u.role)}</div></td>
+        <td>${subCell(u.carbonos)}</td>
+        <td>${subCell(u.elvocareer)}</td>
+        <td>${subCell(u.scholaros)}</td>
+        <td style="white-space:nowrap">
+          <button class="btn btn-ghost btn-sm btn-manage" data-uid="${u.id}" data-email="${Elvo.escapeHtml(u.email)}" data-prod="carbonos">CarbonOS</button>
+          <button class="btn btn-ghost btn-sm btn-manage" data-uid="${u.id}" data-email="${Elvo.escapeHtml(u.email)}" data-prod="elvocareer">ElvoCareer</button>
+          <button class="btn btn-ghost btn-sm btn-manage" data-uid="${u.id}" data-email="${Elvo.escapeHtml(u.email)}" data-prod="scholaros">ScholarOS</button>
+        </td>
+      </tr>`).join('');
+    tb.querySelectorAll('.btn-manage').forEach(b => b.addEventListener('click', () => {
+      selectedUser = { id: Number(b.dataset.uid), email: b.dataset.email };
+      document.getElementById('m-user-email').textContent = selectedUser.email;
+      document.getElementById('m-product').value = b.dataset.prod;
+      fillTiers(b.dataset.prod);
+      document.getElementById('m-days').value = 30;
+      document.getElementById('m-notes').value = '';
+      document.getElementById('manage-modal').classList.add('open');
+    }));
+  }
+
+  async function loadPayments() {
+    const d = await Elvo.api('/api/elvolabs/admin/payments');
+    document.getElementById('payments-wrap').innerHTML = d.payments.length
+      ? `<div class="table-wrap"><table class="data-table"><thead><tr><th>Date</th><th>Reference</th><th>User</th><th>Plan</th><th>Provider</th><th>Amount</th><th>Status</th></tr></thead><tbody>
+          ${d.payments.map(p => `<tr><td>${Elvo.formatDateTime(p.created_at)}</td><td style="font-family:var(--font-mono);font-size:11px">${Elvo.escapeHtml(p.reference)}</td><td>${Elvo.escapeHtml(p.user_email)}</td><td>${Elvo.escapeHtml(p.product)} ${Elvo.escapeHtml(p.tier)}</td><td>${Elvo.escapeHtml(p.provider)}</td><td>${Elvo.escapeHtml(p.currency)} ${(p.amount_cents/100).toLocaleString()}</td><td>${Elvo.badgeHtml(p.status)}</td></tr>`).join('')}
+        </tbody></table></div>`
+      : '<div class="empty-state">No online payment orders yet.</div>';
+  }
+  async function loadHistory() {
+    const d = await Elvo.api('/api/elvolabs/admin/history');
+    document.getElementById('history-wrap').innerHTML = `<div class="table-wrap"><table class="data-table"><thead><tr><th>Date</th><th>User</th><th>Product</th><th>Action</th><th>Transition</th><th>Actor</th></tr></thead><tbody>
+      ${d.history.map(h => `<tr><td>${Elvo.formatDateTime(h.created_at)}</td><td>${Elvo.escapeHtml(h.user_email)}</td><td>${Elvo.escapeHtml(h.product)}</td><td>${Elvo.escapeHtml(h.action)}</td><td>${Elvo.escapeHtml(h.previous_tier||'None')} → <strong>${Elvo.escapeHtml(h.new_tier||'None')}</strong></td><td>${Elvo.escapeHtml(h.actor_email)}</td></tr>`).join('')}
+    </tbody></table></div>`;
+  }
+  async function loadAudit() {
+    const d = await Elvo.api('/api/elvolabs/admin/audit-logs');
+    document.getElementById('audit-wrap').innerHTML = `<div class="table-wrap"><table class="data-table"><thead><tr><th>Timestamp</th><th>Admin</th><th>User</th><th>Product</th><th>Action</th></tr></thead><tbody>
+      ${d.logs.map(l => `<tr><td>${Elvo.formatDateTime(l.created_at)}</td><td>${Elvo.escapeHtml(l.admin_email)}</td><td>${Elvo.escapeHtml(l.affected_user_email)}</td><td>${Elvo.escapeHtml(l.product)}</td><td><strong>${Elvo.escapeHtml(l.action)}</strong></td></tr>`).join('')}
+    </tbody></table></div>`;
+  }
+  async function loadInquiries() {
+    const d = await Elvo.api('/api/elvolabs/admin/inquiries');
+    document.getElementById('inquiries-wrap').innerHTML = d.inquiries.length
+      ? d.inquiries.map(i => `<div style="padding:16px;border-bottom:1px solid var(--line)"><strong>${Elvo.escapeHtml(i.subject)}</strong> <span style="font-size:12px;color:var(--muted)">· ${Elvo.formatDateTime(i.created_at)}</span><div style="font-size:12.5px;color:var(--accent);margin:3px 0">${Elvo.escapeHtml(i.name)} &lt;${Elvo.escapeHtml(i.email)}&gt;</div><p style="margin:6px 0 0;font-size:13.5px;color:var(--ink-soft)">${Elvo.escapeHtml(i.message)}</p></div>`).join('')
+      : '<div class="empty-state">No contact inquiries yet.</div>';
+  }
+  const loadTab = (t) => t === 'users' ? loadUsers() : t === 'payments' ? loadPayments() : t === 'history' ? loadHistory() : t === 'audit' ? loadAudit() : loadInquiries();
+  const refreshAll = async () => { await loadOverview(); await loadTab(activeTab); };
+
+  document.getElementById('btn-refresh').addEventListener('click', refreshAll);
+  document.getElementById('btn-search').addEventListener('click', loadUsers);
+  document.getElementById('user-search').addEventListener('keydown', e => { if (e.key === 'Enter') loadUsers(); });
+  document.getElementById('btn-sweep').addEventListener('click', async () => {
+    try { const r = await Elvo.api('/api/elvolabs/admin/subscriptions/expire-sweep', { method: 'POST' }); Elvo.toast(r.message, 'success'); refreshAll(); }
+    catch (err) { Elvo.toast(err.message, 'error'); }
+  });
+  document.getElementById('m-activate').addEventListener('click', async () => {
+    if (!selectedUser) return;
+    try {
+      const r = await Elvo.api('/api/elvolabs/admin/subscriptions/activate', { method: 'POST', body: { user_id: selectedUser.id, product: document.getElementById('m-product').value, tier: document.getElementById('m-tier').value, duration_days: Number(document.getElementById('m-days').value), notes: document.getElementById('m-notes').value.trim() } });
+      Elvo.toast(r.message, 'success'); document.getElementById('manage-modal').classList.remove('open'); refreshAll();
+    } catch (err) { Elvo.toast(err.message, 'error'); }
+  });
+  document.getElementById('m-extend').addEventListener('click', async () => {
+    if (!selectedUser) return;
+    try {
+      const r = await Elvo.api('/api/elvolabs/admin/subscriptions/extend', { method: 'POST', body: { user_id: selectedUser.id, product: document.getElementById('m-product').value, days: Number(document.getElementById('m-days').value || 30), notes: document.getElementById('m-notes').value.trim() } });
+      Elvo.toast(r.message, 'success'); document.getElementById('manage-modal').classList.remove('open'); refreshAll();
+    } catch (err) { Elvo.toast(err.message, 'error'); }
+  });
+  document.getElementById('m-revoke').addEventListener('click', async () => {
+    if (!selectedUser) return;
+    try {
+      const r = await Elvo.api('/api/elvolabs/admin/subscriptions/revoke', { method: 'POST', body: { user_id: selectedUser.id, product: document.getElementById('m-product').value, reason: document.getElementById('m-notes').value.trim() || 'Revoked by admin' } });
+      Elvo.toast(r.message, 'success'); document.getElementById('manage-modal').classList.remove('open'); refreshAll();
+    } catch (err) { Elvo.toast(err.message, 'error'); }
+  });
+
+  (async () => {
+    try { await loadOverview(); document.getElementById('admin-app').classList.remove('hidden'); await loadUsers(); }
+    catch (err) {
+      document.getElementById('admin-gate').classList.remove('hidden');
+      document.getElementById('admin-gate-msg').textContent = err.status === 403 ? 'Access denied: administrator privileges required.' : 'Sign in with an authorized ElvoLabs administrator account.';
+    }
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Product Hub — ElvoLabs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/elvolabs-static/elvo.css">
+</head>
+<body>
+<header class="elvo-nav">
+  <div class="container nav-inner">
+    <a href="/dashboard" class="brand"><span class="brand-mark">E</span><span>ElvoLabs</span></a>
+    <div class="nav-actions">
+      <button type="button" class="sound-btn" data-sound-toggle aria-pressed="false"><span class="sound-label">Sound Off</span></button>
+      <a href="/hidden-admin" class="btn btn-ghost btn-sm hidden" id="nav-admin">Admin</a>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-billing">Billing</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-profile">Account</button>
+      <button type="button" class="btn btn-danger btn-sm" id="btn-logout">Sign Out</button>
+    </div>
+  </div>
+</header>
+
+<main class="container" style="padding:48px 0 96px">
+  <div id="banner" class="alert notice hidden"></div>
+
+  <!-- Welcome -->
+  <section class="hub-hero reveal">
+    <div>
+      <span class="eyebrow accent">Product Hub</span>
+      <h1 class="display-title" style="font-size:clamp(32px,4vw,48px);margin-top:10px">
+        Your workspace. <em>Your possibilities.</em>
+      </h1>
+      <p style="margin:10px 0 0;color:var(--ink-soft);font-size:15px;max-width:620px">
+        One account, three intelligent workspaces. CarbonOS for business, ElvoCareer for your career,
+        ScholarOS for study and research — each with its own plans and private data.
+      </p>
+    </div>
+    <div class="hub-status-row" id="hub-status-row">
+      <div class="hub-status-chip"><span class="hub-status-dot"></span><span id="sum-carbon">—</span></div>
+      <div class="hub-status-chip"><span class="hub-status-dot"></span><span id="sum-career">—</span></div>
+      <div class="hub-status-chip"><span class="hub-status-dot"></span><span id="sum-scholar">—</span></div>
+    </div>
+  </section>
+
+  <div id="gateway-banner" class="alert notice hidden" style="margin-bottom:28px"></div>
+
+  <div id="products-mount" style="display:grid;gap:44px">
+    <div class="card"><div class="skeleton" style="height:220px"></div></div>
+    <div class="card"><div class="skeleton" style="height:220px"></div></div>
+    <div class="card"><div class="skeleton" style="height:220px"></div></div>
+  </div>
+</main>
+
+<footer class="elvo-footer" style="padding:36px 0">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:0;padding-top:0">
+      <span>© 2026 ElvoLabs</span>
+      <div style="display:flex;gap:18px;flex-wrap:wrap">
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/acceptable-use">Acceptable Use</a>
+        <a href="/cookies">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Payment setup notice modal (never simulates payments) -->
+<div class="modal-backdrop" id="pay-modal" role="dialog" aria-modal="true">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <div><span class="eyebrow accent">Online Checkout</span><h2 id="pay-modal-title">Payment Setup Required</h2></div>
+      <button type="button" class="modal-close" data-close="pay-modal">×</button>
+    </div>
+    <div class="alert notice" id="pay-modal-msg"></div>
+    <p style="font-size:13.5px;color:var(--ink-soft);margin:0 0 12px">
+      Paid monthly subscriptions activate exclusively after verified payment confirmation. Configure one of the providers below on the server to enable checkout:
+    </p>
+    <pre id="pay-modal-env" style="padding:14px;border-radius:8px;background:var(--surface-tint);border:1px solid var(--line);font-family:var(--font-mono);font-size:12px;white-space:pre-wrap"></pre>
+    <div style="text-align:right;margin-top:18px"><button type="button" class="btn btn-primary" data-close="pay-modal">Close</button></div>
+  </div>
+</div>
+
+<!-- Profile modal -->
+<div class="modal-backdrop" id="profile-modal" role="dialog" aria-modal="true">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <div><span class="eyebrow accent">Account</span><h2>Your Profile</h2></div>
+      <button type="button" class="modal-close" data-close="profile-modal">×</button>
+    </div>
+    <form id="profile-form">
+      <div class="field"><label>Full Name</label><input class="input" id="p-name"></div>
+      <div class="field"><label>Organization or Business</label><input class="input" id="p-biz"></div>
+      <div class="field"><label>University or Institution</label><input class="input" id="p-inst"></div>
+      <div class="field"><label>Department or Role</label><input class="input" id="p-dept"></div>
+      <div class="field"><label>Bio</label><textarea class="textarea" id="p-bio" style="min-height:80px"></textarea></div>
+      <button type="submit" class="btn btn-primary btn-full" id="p-save">Save Changes</button>
+    </form>
+  </div>
+</div>
+
+<!-- Billing History modal -->
+<div class="modal-backdrop" id="billing-modal" role="dialog" aria-modal="true">
+  <div class="modal-panel" style="width:min(740px,100%)">
+    <div class="modal-head">
+      <div><span class="eyebrow accent">Subscriptions</span><h2>Billing &amp; Activity</h2></div>
+      <button type="button" class="modal-close" data-close="billing-modal">×</button>
+    </div>
+    <div id="billing-body"></div>
+  </div>
+</div>
+
+<script src="/elvolabs-static/elvo-sound.js"></script>
+<script src="/elvolabs-static/elvo.js"></script>
+<script>
+(() => {
+  'use strict';
+  let currentUser = null, products = [], gateway = { configured: false };
+
+  const HUB_SECTIONS = [
+    { key: 'business', eyebrow: 'Business', title: 'Run the business, not the paperwork.', desc: 'Organizational intelligence for knowledge, research and decisions.' },
+    { key: 'general',  eyebrow: 'General',  title: 'Build the career you actually want.', desc: 'Resume intelligence, ATS scoring, job matching and interview prep.' },
+    { key: 'students', eyebrow: 'Students', title: 'Study with a quiet, guided desk.', desc: 'Syllabus analysis, exam performance, practice and structured research.' },
+  ];
+  const PRODUCT_META = {
+    carbonos:    { mark: 'C', markCls: 'hub-mark-accent',  cta: 'Launch CarbonOS' },
+    elvocareer:  { mark: 'EC', markCls: 'hub-mark-lavender', cta: 'Launch ElvoCareer' },
+    scholaros:   { mark: 'S', markCls: 'hub-mark-sage',    cta: 'Launch ScholarOS' },
+  };
+
+  const openModal = (id) => document.getElementById(id)?.classList.add('open');
+  const closeModal = (id) => document.getElementById(id)?.classList.remove('open');
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.close)));
+  document.querySelectorAll('.modal-backdrop').forEach(bg => bg.addEventListener('click', e => { if (e.target === bg) bg.classList.remove('open'); }));
+  document.getElementById('btn-logout').addEventListener('click', () => Elvo.logout('/login'));
+
+  const params = new URLSearchParams(window.location.search);
+  const locked = params.get('locked');
+  if (locked) {
+    const names = { carbonos: 'CarbonOS', scholaros: 'ScholarOS', elvocareer: 'ElvoCareer' };
+    const b = document.getElementById('banner');
+    b.className = 'alert info';
+    b.textContent = `Activate ${names[locked] || locked} Basic (Free Forever) below to enter the workspace immediately.`;
+  } else if (params.get('payment') === 'return') {
+    const b = document.getElementById('banner');
+    b.className = 'alert success';
+    b.textContent = 'Returned from checkout. Your paid monthly subscription activates automatically once the payment provider webhook is verified.';
+  } else if (params.get('payment') === 'cancelled') {
+    const b = document.getElementById('banner');
+    b.className = 'alert notice';
+    b.textContent = 'Checkout cancelled. No charge was made and your current access is unchanged.';
+  }
+
+  function statusLineFor(ent) {
+    if (!ent.is_active) return 'Not activated yet — start free forever below.';
+    if (ent.is_lifetime) return 'Free Forever · No renewal charges';
+    if (ent.cancel_at_period_end) return `Active until ${Elvo.formatDate(ent.expires_at)} · Will not renew`;
+    if (ent.expires_at) return `Renews monthly on ${Elvo.formatDate(ent.expires_at)} (${ent.days_remaining}d left)`;
+    return 'Active';
+  }
+
+  function productName(pid) {
+    const p = products.find(x => x.id === pid);
+    return p ? p.name : pid;
+  }
+
+  function renderPlansAccordion(p, ent, active) {
+    const managePaidBtns = (active && !ent.is_lifetime)
+      ? (ent.cancel_at_period_end
+        ? `<button type="button" class="btn btn-ghost btn-sm btn-resume" data-product="${p.id}">Resume Renewal</button>`
+        : `<button type="button" class="btn btn-danger btn-sm btn-cancel" data-product="${p.id}">Cancel Subscription</button>`)
+      : '';
+
+    const plansHtml = Object.entries(p.tiers || {}).map(([tierName, rawInfo]) => {
+      const info = rawInfo || {};
+      const features = Array.isArray(info.features) ? info.features : [];
+      const isCurrent = active && ent.tier === tierName;
+      const isFree = Boolean(info.is_free);
+      const isMid = tierName === 'Pro';
+      let btnHtml = '';
+      if (isCurrent) {
+        btnHtml = `<a href="${Elvo.escapeHtml(p.launch_path)}" class="btn btn-primary btn-full">Open ${Elvo.escapeHtml(p.name)} →</a>`;
+      } else if (isFree) {
+        btnHtml = active
+          ? `<button class="btn btn-ghost btn-full" disabled>Included in ${Elvo.escapeHtml(ent.tier)}</button>`
+          : `<button class="btn btn-accent btn-full btn-free" data-product="${p.id}">Activate Free Forever</button>`;
+      } else {
+        btnHtml = `<button class="btn ${isMid ? 'btn-primary' : 'btn-ghost'} btn-full btn-checkout" data-product="${p.id}" data-tier="${tierName}">
+          ${gateway.configured ? `Subscribe ${tierName}` : `Checkout Setup Required`}
+        </button>`;
+      }
+
+      const priceFormatted = isFree
+        ? `PKR 0 <small>forever</small>`
+        : `${Elvo.escapeHtml(String(info.price_display || '').replace('/month', ''))}<small>/month</small>`;
+
+      return `
+        <div class="plan-card ${isMid ? 'recommended' : ''}">
+          <span class="badge ${isFree ? 'badge-active' : 'badge-accent'}" style="align-self:flex-start">${isFree ? 'Free Forever' : 'Monthly'}${isCurrent ? ' · Active' : ''}</span>
+          <h3 style="margin:12px 0 0;font-size:19px">${Elvo.escapeHtml(tierName)}</h3>
+          <div class="plan-price">${priceFormatted}</div>
+          <div class="plan-meta">${isFree ? 'No payment required · Never expires' : 'Recurring monthly · Cancel anytime'}</div>
+          <p style="margin:0 0 8px;font-size:13.2px;color:var(--ink-soft)">${Elvo.escapeHtml(info.summary)}</p>
+          <ul class="clean-list" style="flex:1">
+            ${features.map(f => `<li><span>${Elvo.escapeHtml(f)}</span></li>`).join('')}
+          </ul>
+          ${btnHtml}
+        </div>`;
+    }).join('');
+
+    const docs = Array.isArray(p.documentation) ? p.documentation : [];
+    const docsHtml = docs.map(d => `
+      <div style="padding:14px 16px;background:var(--bg);border:1px solid var(--line);border-radius:8px">
+        <h4 style="margin:0 0 4px;font-size:13.5px">${Elvo.escapeHtml(d.title)}</h4>
+        <p style="margin:0;font-size:13px;color:var(--ink-soft)">${Elvo.escapeHtml(d.content)}</p>
+      </div>
+    `).join('');
+
+    return `
+      <div class="hub-card-manage">
+        <div class="hub-card-manage-head">
+          <span style="font-size:13px;font-weight:600;color:var(--ink)">Plan &amp; billing</span>
+          <span style="font-size:12px;color:var(--muted)">${Elvo.escapeHtml(statusLineFor(ent))}</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">${managePaidBtns}</div>
+      </div>
+      <div class="accordion" style="margin-top:0;border-top:0">
+        <button type="button" class="acc-toggle" aria-expanded="${active ? 'false' : 'true'}" data-acc="plans-${p.id}" style="border-top:1px solid var(--line)">
+          <span>Monthly Subscription Plans &amp; Limits</span>
+          <span class="chev">⌄</span>
+        </button>
+        <div class="acc-body ${active ? '' : 'open'}" id="plans-${p.id}">
+          <div class="acc-inner" style="padding-bottom:16px">
+            <div class="plan-grid">${plansHtml}</div>
+          </div>
+        </div>
+        <button type="button" class="acc-toggle" aria-expanded="false" data-acc="docs-${p.id}">
+          <span>Product Documentation &amp; Architecture</span>
+          <span class="chev">⌄</span>
+        </button>
+        <div class="acc-body" id="docs-${p.id}">
+          <div class="acc-inner">${docsHtml}</div>
+        </div>
+      </div>`;
+  }
+
+  function renderHub() {
+    document.getElementById('user-name') && (document.getElementById('user-name').textContent = currentUser.display_name);
+    if (currentUser.is_admin) document.getElementById('nav-admin').classList.remove('hidden');
+
+    const entOf = (pid) => ((currentUser.entitlements) || {})[pid] || {};
+    const sumMap = { carbonos: 'sum-carbon', elvocareer: 'sum-career', scholaros: 'sum-scholar' };
+    Object.entries(sumMap).forEach(([pid, elId]) => {
+      const ent = entOf(pid);
+      document.getElementById(elId).innerHTML = `${Elvo.escapeHtml(ent.tier || 'Not Active')} ${Elvo.badgeHtml(ent.status, ent.cancel_at_period_end)}`;
+    });
+
+    const gwBanner = document.getElementById('gateway-banner');
+    if (!gateway.configured) {
+      gwBanner.className = 'alert notice';
+      gwBanner.textContent = 'Online payment gateway setup required for paid monthly plans. Every product\'s Basic tier is Free Forever and activates instantly.';
+    } else {
+      gwBanner.className = 'alert hidden';
+    }
+
+    const FALLBACK_HUB = { carbonos: 'business', scholaros: 'students', elvocareer: 'general' };
+    const hubOf = (p) => p.hub || FALLBACK_HUB[p.id] || 'general';
+    const mount = document.getElementById('products-mount');
+    if (!products.length) {
+      mount.innerHTML = '<div class="card" style="padding:40px;text-align:center"><p style="margin:0;color:var(--ink-soft)">No products are available on this deployment yet.</p></div>';
+      return;
+    }
+    try {
+    mount.innerHTML = HUB_SECTIONS.map((sec, si) => {
+      const secProducts = products.filter(p => hubOf(p) === sec.key);
+      const cards = secProducts.map(p => {
+        try {
+        const meta = PRODUCT_META[p.id] || { mark: String(p.name || p.id || '?').slice(0, 2).toUpperCase(), markCls: 'hub-mark-accent', cta: `Launch ${p.name || p.id}` };
+        const ent = entOf(p.id);
+        const active = Boolean(ent.is_active);
+        const tierFeats = (p.tiers?.Basic?.features || p.tiers?.Pro?.features || p.tiers?.Max?.features || []);
+        const highlights = (Array.isArray(tierFeats) ? tierFeats : []).slice(0, 4);
+
+        return `
+          <article class="hub-card reveal" data-reveal-delay="${si * 90}">
+            <div class="hub-card-band">
+              <span class="hub-mark ${meta.markCls}">${Elvo.escapeHtml(meta.mark)}</span>
+              <div>
+                <span class="eyebrow" style="color:var(--midnight-muted)">${Elvo.escapeHtml(p.category)}</span>
+                <h3 class="hub-card-name">${Elvo.escapeHtml(p.name)}</h3>
+              </div>
+              ${Elvo.badgeHtml(ent.status, ent.cancel_at_period_end)}
+            </div>
+            <div class="hub-card-body">
+              <p class="hub-card-desc">${Elvo.escapeHtml(p.description)}</p>
+              <ul class="hub-features">
+                ${highlights.map(f => `<li>${Elvo.escapeHtml(f)}</li>`).join('')}
+              </ul>
+              <div class="hub-card-foot">
+                <div class="hub-card-status">${Elvo.escapeHtml(statusLineFor(ent))}</div>
+                ${active
+                  ? `<a href="${Elvo.escapeHtml(p.launch_path)}" class="btn btn-primary">${Elvo.escapeHtml(meta.cta)} →</a>`
+                  : `<button type="button" class="btn btn-accent btn-free" data-product="${p.id}">Start Free Forever →</button>`}
+              </div>
+              ${renderPlansAccordion(p, ent, active)}
+            </div>
+          </article>`;
+        } catch (cardErr) {
+          console.error('Product card render failed for', p && p.id, cardErr);
+          return `<article class="hub-card"><div class="hub-card-body" style="padding:28px">
+            <h3 class="hub-card-name">${Elvo.escapeHtml(p && p.name || p && p.id || 'Product')}</h3>
+            <p class="hub-card-desc">This product could not be displayed. Please refresh or contact support.</p>
+          </div></article>`;
+        }
+      }).join('');
+
+      return `
+        <section class="hub-section reveal" data-reveal-delay="${si * 60}">
+          <div class="hub-section-head">
+            <span class="eyebrow accent">${sec.eyebrow}</span>
+            <h2 class="hub-section-title">${sec.title}</h2>
+            <p class="hub-section-desc">${sec.desc}</p>
+          </div>
+          <div class="hub-grid">${cards}</div>
+        </section>`;
+    }).join('');
+    } catch (hubErr) {
+      console.error('Product Hub render failed:', hubErr);
+      mount.innerHTML = `<div class="card" style="padding:40px;text-align:center">
+        <h3 style="margin:0 0 8px;font-family:var(--font-serif);font-weight:400">Workspace failed to render</h3>
+        <p style="margin:0 0 18px;color:var(--ink-soft);font-size:14px">${Elvo.escapeHtml(hubErr && hubErr.message || 'Unexpected rendering error.')}</p>
+        <button type="button" class="btn btn-primary" onclick="location.reload()">Reload Page</button>
+      </div>`;
+      return;
+    }
+
+    mount.querySelectorAll('.acc-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const body = document.getElementById(btn.dataset.acc);
+        const open = body.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    });
+
+    mount.querySelectorAll('.btn-free').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const product = btn.dataset.product;
+        Elvo.setBusy(btn, true, 'Activating...');
+        try {
+          const res = await Elvo.api('/api/elvolabs/subscriptions/activate-free', { method: 'POST', body: { product } });
+          currentUser.entitlements[product] = res.entitlement;
+          renderHub();
+          Elvo.celebrate(`${productName(product)} Basic Ready`, `${productName(product)} Basic is active on your account — Free Forever.`, `Enter ${productName(product)} →`, `/${product}`);
+        } catch (err) { Elvo.toast(err.message, 'error'); }
+        finally { Elvo.setBusy(btn, false); }
+      });
+    });
+
+    mount.querySelectorAll('.btn-checkout').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const product = btn.dataset.product, tier = btn.dataset.tier;
+        Elvo.setBusy(btn, true, 'Checking gateway...');
+        try {
+          const res = await Elvo.api('/api/elvolabs/payments/checkout', { method: 'POST', body: { product, tier } });
+          if (res.checkout_url) window.location.href = res.checkout_url;
+        } catch (err) {
+          if (err.status === 503 && err.data?.detail?.code === 'payment_setup_required') {
+            const d = err.data.detail;
+            document.getElementById('pay-modal-title').textContent = `Payment Setup Required (${tier})`;
+            document.getElementById('pay-modal-msg').textContent = d.message;
+            document.getElementById('pay-modal-env').textContent = (d.required_env_vars || []).join('\n');
+            openModal('pay-modal');
+          } else Elvo.toast(err.message, 'error');
+        } finally { Elvo.setBusy(btn, false); }
+      });
+    });
+
+    mount.querySelectorAll('.btn-cancel').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const product = btn.dataset.product;
+        if (!confirm(`Cancel future monthly renewal for ${productName(product)}? You will keep access until the end of your current paid period.`)) return;
+        Elvo.setBusy(btn, true, 'Cancelling...');
+        try {
+          const res = await Elvo.api('/api/elvolabs/subscriptions/cancel', { method: 'POST', body: { product } });
+          currentUser.entitlements[product] = res.entitlement;
+          renderHub();
+          Elvo.toast(res.message, 'success');
+        } catch (err) { Elvo.toast(err.message, 'error'); }
+        finally { Elvo.setBusy(btn, false); }
+      });
+    });
+
+    mount.querySelectorAll('.btn-resume').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const product = btn.dataset.product;
+        Elvo.setBusy(btn, true, 'Resuming...');
+        try {
+          const res = await Elvo.api('/api/elvolabs/subscriptions/resume', { method: 'POST', body: { product } });
+          currentUser.entitlements[product] = res.entitlement;
+          renderHub();
+          Elvo.toast(res.message, 'success');
+        } catch (err) { Elvo.toast(err.message, 'error'); }
+        finally { Elvo.setBusy(btn, false); }
+      });
+    });
+
+    // Hub markup is injected after DOMContentLoaded, so elvo.js's initial
+    // reveal pass never saw these .reveal nodes — observe them here. This
+    // fallback is version-independent (works even if elvo.js is cached).
+    if (Elvo.initReveals) Elvo.initReveals();
+    const pending = mount.querySelectorAll('.reveal:not(.visible)');
+    if (pending.length) {
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        pending.forEach(el => el.classList.add('visible'));
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -3% 0px' });
+        pending.forEach(el => io.observe(el));
+      }
+    }
+  }
+
+  document.getElementById('btn-profile').addEventListener('click', () => {
+    document.getElementById('p-name').value = currentUser.full_name || '';
+    document.getElementById('p-biz').value = currentUser.business_name || '';
+    document.getElementById('p-inst').value = currentUser.profile?.institution || '';
+    document.getElementById('p-dept').value = currentUser.profile?.department || '';
+    document.getElementById('p-bio').value = currentUser.profile?.bio || '';
+    openModal('profile-modal');
+  });
+  document.getElementById('profile-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('p-save');
+    Elvo.setBusy(btn, true, 'Saving...');
+    try {
+      const res = await Elvo.api('/api/elvolabs/auth/profile', {
+        method: 'PATCH',
+        body: {
+          full_name: document.getElementById('p-name').value.trim(),
+          business_name: document.getElementById('p-biz').value.trim(),
+          institution: document.getElementById('p-inst').value.trim(),
+          department: document.getElementById('p-dept').value.trim(),
+          bio: document.getElementById('p-bio').value.trim(),
+        },
+      });
+      currentUser = res.user;
+      renderHub();
+      closeModal('profile-modal');
+      Elvo.toast('Profile saved.', 'success');
+    } catch (err) { Elvo.toast(err.message, 'error'); }
+    finally { Elvo.setBusy(btn, false); }
+  });
+
+  document.getElementById('btn-billing').addEventListener('click', async () => {
+    const body = document.getElementById('billing-body');
+    body.innerHTML = '<div class="skeleton" style="height:100px"></div>';
+    openModal('billing-modal');
+    try {
+      const [subRes, payRes] = await Promise.all([
+        Elvo.api('/api/elvolabs/subscriptions/status'),
+        Elvo.api('/api/elvolabs/payments/orders'),
+      ]);
+      const hist = (subRes.history || []).length
+        ? `<div class="table-wrap" style="margin-bottom:20px"><table class="data-table"><thead><tr><th>Date</th><th>Product</th><th>Action</th><th>Tier</th><th>Status</th></tr></thead><tbody>
+            ${subRes.history.map(h => `<tr><td>${Elvo.formatDateTime(h.created_at)}</td><td>${Elvo.escapeHtml(h.product)}</td><td>${Elvo.escapeHtml(h.action)}</td><td>${Elvo.escapeHtml(h.new_tier || h.previous_tier || '—')}</td><td>${Elvo.badgeHtml(h.new_status)}</td></tr>`).join('')}
+          </tbody></table></div>`
+        : '<div class="empty-state" style="margin-bottom:20px">No subscription activity yet.</div>';
+      const pays = (payRes.orders || []).length
+        ? `<div class="table-wrap"><table class="data-table"><thead><tr><th>Date</th><th>Reference</th><th>Plan</th><th>Amount</th><th>Status</th></tr></thead><tbody>
+            ${payRes.orders.map(o => `<tr><td>${Elvo.formatDateTime(o.created_at)}</td><td style="font-family:var(--font-mono);font-size:11px">${Elvo.escapeHtml(o.reference)}</td><td>${Elvo.escapeHtml(o.product)} ${Elvo.escapeHtml(o.tier)}</td><td>${Elvo.escapeHtml(o.currency)} ${(o.amount_cents/100).toLocaleString()}</td><td>${Elvo.badgeHtml(o.status)}</td></tr>`).join('')}
+          </tbody></table></div>`
+        : '<div class="empty-state">No paid orders yet. Every Basic plan is Free Forever.</div>';
+      body.innerHTML = `<h4 style="margin:0 0 10px;font-size:13.5px">Subscription Activity</h4>${hist}<h4 style="margin:0 0 10px;font-size:13.5px">Payment Orders</h4>${pays}`;
+    } catch (err) { body.innerHTML = `<div class="alert error">${Elvo.escapeHtml(err.message)}</div>`; }
+  });
+
+  (async () => {
+    try {
+      const [meRes, prodRes] = await Promise.all([
+        Elvo.api('/api/elvolabs/auth/me'),
+        Elvo.api('/api/elvolabs/products'),
+      ]);
+      currentUser = meRes.user;
+      products = prodRes.products || [];
+      gateway = prodRes.payment_gateway || { configured: false };
+      renderHub();
+    } catch (err) {
+      const mount = document.getElementById('products-mount');
+      if (err.status === 401) {
+        window.location.href = '/login?next=/dashboard';
+      } else {
+        mount.innerHTML = `<div class="card" style="padding:40px;text-align:center">
+          <h3 style="margin:0 0 8px;font-family:var(--font-serif);font-weight:400">Could not load your workspace</h3>
+          <p style="margin:0 0 18px;color:var(--ink-soft);font-size:14px">${Elvo.escapeHtml(err.message)}</p>
+          <button type="button" class="btn btn-primary" onclick="location.reload()">Try Again</button>
+        </div>`;
+        Elvo.toast(err.message, 'error');
+      }
+    }
+  })();
+})();
+</script>
+</body>
+</html>
