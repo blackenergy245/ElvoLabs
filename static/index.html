@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090a0c"><meta name="color-scheme" content="dark">
+  <title>Carbon OS — The intelligence layer for your whole business</title>
+  <meta name="description" content="Carbon OS is an AI workspace that answers from your own documents, research and numbers, with sources you can verify.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%23090a0c'/%3E%3Cpath d='M386 365A170 170 0 1 1 386 147' fill='none' stroke='%23fff' stroke-width='56' stroke-linecap='round'/%3E%3Crect x='188' y='263' width='32' height='62' rx='10' fill='%23fff'/%3E%3Crect x='234' y='225' width='32' height='100' rx='10' fill='%23fff'/%3E%3Crect x='280' y='175' width='32' height='150' rx='10' fill='%23ff8a5c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/site.css">
+  <link rel="stylesheet" href="/static/motion3d.css">
+  <link rel="stylesheet" href="/static/workspace.css">
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}#loader{display:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#top">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#a99bff"/></linearGradient></defs>
+<symbol id="lg" viewBox="0 0 512 512"><path d="M386.2 365.3A170 170 0 1 1 386.2 146.7" fill="none" stroke="url(#lgg)" stroke-width="56" stroke-linecap="round"/><rect x="188" y="263" width="32" height="62" rx="10" fill="url(#lgg)" stroke="none"/><rect x="234" y="225" width="32" height="100" rx="10" fill="url(#lgg)" stroke="none"/><rect x="280" y="175" width="32" height="150" rx="10" fill="#ff8a5c" stroke="none"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h6a3 3 0 0 1 0 6h-4a3 3 0 0 0 0 6h6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-8"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5 5.5"/></symbol></svg>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="loader" class="loader" role="status" aria-label="Loading Carbon OS"><div class="ld3"><div class="ld3-stage" aria-hidden="true"><div class="ld3-rings"><i></i><i></i><i></i></div><div class="ld3-mark"><svg viewBox="0 0 512 512" style="--i:0"><use href="#lg"/></svg><svg viewBox="0 0 512 512" style="--i:1"><use href="#lg"/></svg><svg viewBox="0 0 512 512" style="--i:2"><use href="#lg"/></svg><svg viewBox="0 0 512 512" style="--i:3"><use href="#lg"/></svg><svg viewBox="0 0 512 512" style="--i:4"><use href="#lg"/></svg><svg viewBox="0 0 512 512" style="--i:5"><use href="#lg"/></svg><svg viewBox="0 0 512 512" style="--i:6"><use href="#lg"/></svg><svg viewBox="0 0 512 512" style="--i:7"><use href="#lg"/></svg><svg viewBox="0 0 512 512" style="--i:8"><use href="#lg"/></svg><svg viewBox="0 0 512 512" style="--i:9"><use href="#lg"/></svg><svg viewBox="0 0 512 512" style="--i:10"><use href="#lg"/></svg><svg viewBox="0 0 512 512" style="--i:11"><use href="#lg"/></svg><svg viewBox="0 0 512 512" style="--i:12"><use href="#lg"/></svg><svg viewBox="0 0 512 512" style="--i:13"><use href="#lg"/></svg></div></div><div class="ld3-meta"><span class="ld3-word">Carbon<b>OS</b></span><div class="ld3-bar"><i id="ld3-fill"></i></div><div class="ld3-row"><span id="ld3-msg">Waking the MetaBrain</span><span id="ld3-pct">0%</span></div></div></div></div>
+<div id="landing-screen" class="l-root">
+  <!-- NAV -->
+  <header id="landing-nav" class="l-nav">
+    <div class="l-nav-in">
+      <a class="l-logo" href="#top" aria-label="Carbon OS home"><svg class="l-mark" aria-hidden="true"><use href="#lg"/></svg><span>Carbon<b>OS</b></span></a>
+      <nav class="l-menu" id="l-menu" aria-label="Main">
+        <div class="l-dd">
+          <button type="button" class="l-dd-btn" aria-expanded="false" aria-haspopup="true">Product <svg class="chev"><use href="#i-chev"/></svg></button>
+          <div class="l-dd-panel" role="menu">
+            <a href="#metabrain" role="menuitem"><svg><use href="#i-file"/></svg><span><b>Knowledge engine</b><small>Ask your PDFs, get cited answers</small></span></a>
+            <a href="#metabrain" role="menuitem"><svg><use href="#i-search"/></svg><span><b>Research</b><small>Competitors and markets, sourced</small></span></a>
+            <a href="#metabrain" role="menuitem"><svg><use href="#i-chart"/></svg><span><b>Numbers &amp; risk</b><small>Finance, scenarios, performance</small></span></a>
+            <a href="#metabrain" role="menuitem"><svg><use href="#i-spark"/></svg><span><b>Strategic advisor</b><small>One question, every module</small></span></a>
+          </div>
+        </div>
+        <a href="#team">AI team</a><a href="#trust">Security</a><a href="#pricing">Pricing</a>
+        <div class="l-dd">
+          <button type="button" class="l-dd-btn" aria-expanded="false" aria-haspopup="true">Resources <svg class="chev"><use href="#i-chev"/></svg></button>
+          <div class="l-dd-panel" role="menu">
+            <a href="#" data-demo role="menuitem"><svg><use href="#i-play"/></svg><span><b>Watch the demo</b><small>A 4-minute guided tour</small></span></a>
+            <a href="#faq" role="menuitem"><svg><use href="#i-doc"/></svg><span><b>FAQ</b><small>Answers to common questions</small></span></a>
+            <a href="https://wa.me/923341352535" target="_blank" rel="noopener" role="menuitem"><svg><use href="#i-users"/></svg><span><b>Talk to us</b><small>Message the team on WhatsApp</small></span></a>
+          </div>
+        </div>
+        <div class="l-menu-cta"><button type="button" class="b b-ghost" data-demo>Watch demo</button><button type="button" class="b b-white" id="nav-signup-m">Sign up</button></div>
+      </nav>
+      <div class="l-nav-actions">
+        <button type="button" class="b b-ghost b-sm l-hide-sm" data-demo><svg><use href="#i-play"/></svg>Watch demo</button>
+        <button type="button" class="l-link" id="nav-signin">Sign in</button>
+        <button type="button" class="b b-white b-sm" id="nav-signup">Sign up</button>
+        <button type="button" class="l-burger" id="nav-mobile-toggle" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+  <!-- HERO -->
+  <section class="l-hero">
+    <div class="l-stars" aria-hidden="true"></div><div class="l-arc a1" aria-hidden="true"></div><div class="l-arc a2" aria-hidden="true"></div>
+    <div class="l-glow g1" aria-hidden="true"></div><div class="l-glow g2" aria-hidden="true"></div>
+    <div class="l-wrap l-hero-copy">
+      <a class="l-pill reveal" href="#team"><i></i>Meet Spark, Atlas and Cortex <svg><use href="#i-arrow"/></svg></a>
+      <h1 class="reveal">The intelligence layer for your <span class="l-grad">whole business.</span></h1>
+      <p class="l-sub reveal">Carbon OS is an AI workspace that answers from your own documents, research and numbers, with sources you can check. One place instead of scattered files, spreadsheets and guesswork.</p>
+      <div class="l-cta reveal"><button type="button" class="b b-white b-lg" id="hero-cta-primary">Get started free <svg><use href="#i-arrow"/></svg></button><button type="button" class="b b-ghost b-lg" id="hero-cta-secondary"><svg><use href="#i-play"/></svg>Watch demo</button></div>
+    </div>
+    <div class="l-wrap l-hero-vis reveal" aria-hidden="true">
+      <div class="win" id="hero-win">
+        <div class="win-bar"><i></i><i></i><i></i><span>Acme Traders<em>Private workspace</em></span><u>Illustrative</u></div>
+        <div class="win-body">
+          <aside class="win-side">
+            <b>Workspace</b><span>Overview</span><span>Knowledge base <em>7</em></span><span class="on">Ask Carbon</span><span>History</span>
+            <b>Intelligence</b><span>Competitors</span><span>Market research</span>
+            <b>Business</b><span>Financial</span><span>Risk scenarios</span><span>Strategic advisor</span>
+          </aside>
+          <div class="win-main">
+            <div class="msg-u">Why did our margin drop last quarter?</div>
+            <div class="msg-a"><small>CARBON · FINANCE</small><p id="hero-typed" data-text="Cost of goods grew faster than revenue. Two suppliers account for most of the increase, and prices were flat. Suggested next step: renegotiate those contracts, then stress-test a 5% price rise.">Cost of goods grew faster than revenue. Two suppliers account for most of the increase, and prices were flat. Suggested next step: renegotiate those contracts, then stress-test a 5% price rise.</p><div class="chips"><span>▤ Q3-Report.pdf · p.7</span><span>▤ Supplier-Costs.pdf · p.2</span></div></div>
+            <div class="win-input"><span>Brief Cortex. What decision are we making?</span><b><svg><use href="#i-arrow"/></svg></b></div>
+          </div>
+          <aside class="win-right"><b>Sources</b><div class="src"><i></i><span>Q3-Report.pdf<small>Page 7 · 98% match</small></span></div><div class="src"><i></i><span>Supplier-Costs.pdf<small>Page 2 · 91% match</small></span></div><div class="src dim"><i></i><span>Pricing-Policy.pdf<small>Page 4 · 64% match</small></span></div><b>Pipeline</b><div class="pipe"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i></div></aside>
+        </div>
+      </div>
+      <div class="win-fade"></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <section class="l-marq" aria-label="Everything in one workspace">
+    <p class="l-center l-muted">Everything you need to decide with evidence:</p>
+    <div class="marq"><div class="marq-track">
+      <span><svg><use href="#i-file"/></svg>Knowledge engine</span><span><svg><use href="#i-search"/></svg>Competitor intel</span><span><svg><use href="#i-chart"/></svg>Market research</span><span><svg><use href="#i-bolt"/></svg>Financial intel</span><span><svg><use href="#i-shield"/></svg>Risk scenarios</span><span><svg><use href="#i-users"/></svg>Customer insights</span><span><svg><use href="#i-doc"/></svg>Executive reports</span><span><svg><use href="#i-spark"/></svg>Strategic advisor</span>
+      <span><svg><use href="#i-file"/></svg>Knowledge engine</span><span><svg><use href="#i-search"/></svg>Competitor intel</span><span><svg><use href="#i-chart"/></svg>Market research</span><span><svg><use href="#i-bolt"/></svg>Financial intel</span><span><svg><use href="#i-shield"/></svg>Risk scenarios</span><span><svg><use href="#i-users"/></svg>Customer insights</span><span><svg><use href="#i-doc"/></svg>Executive reports</span><span><svg><use href="#i-spark"/></svg>Strategic advisor</span>
+    </div></div>
+  </section>
+
+  <!-- UNMATCHED ANSWERS -->
+  <section class="l-sec" id="answers">
+    <div class="l-wrap l-split">
+      <div class="reveal"><h2>Unmatched answers.</h2><p class="l-lead">Carbon OS is a knowledge, research and decision platform that gives every team a sharper way to ask: grounded in your own documents and cited to the page.</p></div>
+      <div class="l-feats">
+        <article class="reveal"><svg><use href="#i-file"/></svg><h3>Cited by default</h3><p>Every answer links back to the file and page it came from, so you can verify before you act.</p></article>
+        <article class="reveal"><svg><use href="#i-route"/></svg><h3>Routed by department</h3><p>Questions are sorted into Finance, Sales, Strategy, Operations or General automatically.</p></article>
+        <article class="reveal"><svg><use href="#i-lock"/></svg><h3>A private vault</h3><p>Each account gets its own isolated document index. Your files are not mixed with anyone else’s.</p></article>
+        <article class="reveal"><svg><use href="#i-bolt"/></svg><h3>Ask in plain words</h3><p>No query language and no setup. Upload PDFs, then ask the way you would ask a colleague.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI TEAM -->
+  <section class="l-sec" id="team">
+    <div class="l-wrap">
+      <div class="l-head reveal"><h2>Meet your AI team. Like a research office.</h2><p class="l-lead">Three personalities, one workspace. Pick the style of help you need, from friendly Q&amp;A to full decision briefs.</p></div>
+      <div class="room reveal" aria-hidden="true">
+        <div class="room-top"><b>Research room</b><span><i></i>3 online</span><u>Illustrative</u></div>
+        <div class="room-grid">
+          <div class="who"><div class="av a-s"><span>S</span></div><b>Spark</b><small>Basic · plain-English answers</small><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="who on"><div class="av a-a"><span>A</span></div><b>Atlas</b><small>Pro · research lab with a live trail</small><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="who"><div class="av a-c"><span>C</span></div><b>Cortex</b><small>Business · decision briefs</small><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        </div>
+      </div>
+      <p class="l-center l-muted room-p reveal">Work with a research team that never sleeps, without leaving your workspace or adding another tool.</p>
+      <div class="l-3 ">
+        <article class="card spot reveal"><div class="ic"><svg><use href="#i-users"/></svg></div><h3>Match the moment</h3><p>Spark, Atlas and Cortex reshape the whole interface to fit your plan and the depth of help you need.</p></article>
+        <article class="card spot reveal"><div class="ic"><svg><use href="#i-route"/></svg></div><h3>Watch it think</h3><p>See each stage as it happens: understand, retrieve, research, then synthesize. No black box.</p></article>
+        <article class="card spot reveal"><div class="ic"><svg><use href="#i-search"/></svg></div><h3>Dig deeper</h3><p>Ask follow-ups, switch on external research, or email a full research report to yourself.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVIDENCE GRID -->
+  <section class="l-sec" id="evidence">
+    <div class="l-wrap">
+      <div class="l-head reveal"><h2>Evidence in. Answers out.</h2><p class="l-lead">Bring your documents once. Carbon turns them into a searchable, citable layer for everything you ask.</p></div>
+      <div class="l-3 l-6">
+        <article class="card spot reveal"><svg class="ic2"><use href="#i-file"/></svg><h3>PDF indexing</h3><p>Upload policies, SOPs, reports and contracts. Every page is split, embedded and stored for retrieval.</p></article>
+        <article class="card spot reveal"><svg class="ic2"><use href="#i-doc"/></svg><h3>Page-level sources</h3><p>Answers cite the file and page, and Carbon says so plainly when the evidence is missing.</p></article>
+        <article class="card spot reveal"><svg class="ic2"><use href="#i-route"/></svg><h3>Department routing</h3><p>Each question is classified first, so the answer is framed for the right team.</p></article>
+        <article class="card spot reveal"><svg class="ic2"><use href="#i-lock"/></svg><h3>Private by design</h3><p>Isolated per-account indexes, hashed passwords and expiring sessions protect your workspace.</p></article>
+        <article class="card spot reveal"><svg class="ic2"><use href="#i-search"/></svg><h3>External research</h3><p>On Pro and Business, add sourced web research alongside your own documents.</p></article>
+        <article class="card spot reveal"><svg class="ic2"><use href="#i-chart"/></svg><h3>Math in code</h3><p>Finance numbers are computed by code, never estimated by the AI, so the figures stay honest.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- METABRAIN BENTO -->
+  <section class="l-sec" id="metabrain">
+    <div class="l-wrap">
+      <div class="l-head reveal"><h2>Carbon MetaBrain</h2><p class="l-lead">Connect every module to one body of evidence, so research, numbers and risk always agree.</p></div>
+      <div class="bento">
+        <article class="card spot b1 reveal"><div class="mk"><div class="file"><i></i>Policies.pdf<em>indexed</em></div><div class="file"><i></i>SOP-Refunds.pdf<em>indexed</em></div><div class="file"><i></i>Q3-Report.pdf<em>indexed</em></div></div><h3><b>Upload knowledge.</b> Add the documents that make your business unique.</h3></article>
+        <article class="card spot b2 reveal"><div class="mk"><div class="msg-u sm">What is our refund policy?</div><div class="msg-a sm"><p>Refunds are accepted within 14 days of purchase with a receipt.</p><div class="chips"><span>▤ Policies.pdf · p.3</span><span>▤ SOP-Refunds.pdf · p.1</span></div></div></div><h3><b>Ask anything.</b> Get cited answers in seconds, in plain words.</h3></article>
+        <article class="card spot b3 reveal"><div class="mk"><div class="trail"><span class="done">Understand</span><span class="done">Retrieve</span><span class="on">Research</span><span>Synthesize</span></div><div class="bar"><i></i></div><div class="bar s"><i></i></div></div><h3><b>Research the market.</b> Competitors, trends and feasibility with sourced evidence.</h3></article>
+        <article class="card spot b4 reveal"><div class="mk"><div class="chart"><i style="--h:44%"></i><i style="--h:62%"></i><i style="--h:50%"></i><i style="--h:78%"></i><i style="--h:66%"></i><i class="hl" style="--h:92%"></i></div></div><h3><b>Run the numbers.</b> Margins, trends and performance, computed in code.</h3></article>
+        <article class="card spot b5 reveal"><div class="mk"><div class="tag">Delivery delays</div><div class="tag">Pricing</div><div class="tag">Support speed</div><div class="quote">“Quotes are pulled from your own feedback.”</div></div><h3><b>Hear customers.</b> Themes with real quotes from your text.</h3></article>
+        <article class="card spot b6 reveal"><div class="mk"><div class="slid"><span>Price</span><i style="--v:62%"></i></div><div class="slid"><span>Volume</span><i style="--v:38%"></i></div><div class="slid"><span>Costs</span><i style="--v:76%"></i></div></div><h3><b>Test scenarios.</b> See the impact before you commit.</h3></article>
+        <article class="card spot b7 reveal"><div class="mk"><div class="radar"><i>Finance</i><i>Sales</i><i>Strategy</i><i>Ops</i><b></b></div></div><h3><b>Ask the advisor.</b> One question, every module.</h3></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOC EDITOR -->
+  <section class="l-sec" id="briefs">
+    <div class="l-wrap l-doc">
+      <div class="reveal"><h2>Answers you can put in a deck.</h2><p class="l-lead">Carbon drafts clear, sourced briefs you can copy, email as a report, or turn into a 30-day action plan.</p></div>
+      <div class="doc reveal" aria-hidden="true">
+        <div class="doc-tools"><span>Cite</span><span>Bold</span><span>Italic</span><span>Link</span><span>Mention</span><span class="hl">Highlight</span><u>Illustrative</u></div>
+        <div class="doc-page">
+          <h4>Decision brief · Q3 margin</h4>
+          <p id="doc-typed" data-text="Margin fell because cost of goods rose faster than revenue. Two suppliers drove most of the change, while list prices stayed flat. We recommend renegotiating those contracts first, then modelling a 5% price increase before the next planning cycle.">Margin fell because cost of goods rose faster than revenue. Two suppliers drove most of the change, while list prices stayed flat. We recommend renegotiating those contracts first, then modelling a 5% price increase before the next planning cycle.</p>
+          <div class="doc-pins"><span>▤ Q3-Report.pdf · p.7</span><span>▤ Supplier-Costs.pdf · p.2</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="l-wrap l-3 l-2">
+      <article class="card spot reveal"><div class="ic"><svg><use href="#i-doc"/></svg></div><h3>Always sourced</h3><p>Citations travel with every sentence, so reviewers can check the evidence in one click.</p></article>
+      <article class="card spot reveal"><div class="ic"><svg><use href="#i-play"/></svg></div><h3>History you can reopen</h3><p>Every question is saved. Revisit an answer, or ask it again when your documents change.</p></article>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="l-sec l-tight" id="trust">
+    <div class="l-wrap">
+      <div class="l-head reveal"><h2>Trust by design.</h2><p class="l-lead">Your knowledge stays yours. Carbon supports your judgement; it is not a substitute for professional advice.</p></div>
+      <div class="l-4">
+        <div class="card spot reveal"><svg class="ic2"><use href="#i-lock"/></svg><h3>Isolated vault</h3><p>A separate document index for every account.</p></div>
+        <div class="card spot reveal"><svg class="ic2"><use href="#i-shield"/></svg><h3>Hashed passwords</h3><p>Stored with a salted scrypt hash, never in plain text.</p></div>
+        <div class="card spot reveal"><svg class="ic2"><use href="#i-bolt"/></svg><h3>Expiring sessions</h3><p>Signed tokens that time out automatically.</p></div>
+        <div class="card spot reveal"><svg class="ic2"><use href="#i-users"/></svg><h3>Fair use</h3><p>Rate limiting and multi-account detection protect the platform.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="l-sec" id="pricing">
+    <div class="l-wrap">
+      <div class="l-head reveal"><h2>Simple plans for every stage.</h2><p class="l-lead">Start free. Upgrade through WhatsApp when you’re ready: we activate your plan once we verify your payment.</p></div>
+      <div id="landing-plans" class="l-plans"><p class="l-center l-muted">Loading plans…</p></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="l-sec" id="faq">
+    <div class="l-wrap l-narrow">
+      <div class="l-head reveal"><h2>Good questions.</h2></div>
+      <div class="faq">
+        <details class="reveal"><summary>What can I upload?</summary><div class="fa"><p>PDF documents such as policies, SOPs, reports, contracts and product sheets. Pick a category when you upload so answers stay organised.</p></div></details>
+        <details class="reveal"><summary>Is my data private?</summary><div class="fa"><p>Each account has its own isolated document index. To answer a question, the most relevant passages are sent to the AI model that writes the response. Carbon supports your decisions and is not a substitute for professional advice.</p></div></details>
+        <details class="reveal"><summary>How do I upgrade and pay?</summary><div class="fa"><p>Open Plans and usage and tap Contact to Subscribe. WhatsApp opens with a ready message, our team replies with bank transfer details, and your plan is activated once we verify your payment.</p></div></details>
+        <details class="reveal"><summary>What’s included in each plan?</summary><div class="fa"><p>Basic is free: knowledge base, assistant and history. Pro adds external research, competitor and market intelligence, and emailed research reports. Business adds finance, risk, performance, customer insights, executive reports and the strategic advisor.</p></div></details>
+        <details class="reveal"><summary>Does it make up numbers?</summary><div class="fa"><p>Carbon is instructed never to invent figures or citations, and to say when evidence is missing. Finance calculations are computed in code rather than by the AI.</p></div></details>
+        <details class="reveal"><summary>Can I change or renew my plan?</summary><div class="fa"><p>Yes. Message us on WhatsApp to renew, extend, upgrade or change plans at any time.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="l-cta-sec">
+    <div class="l-lines" aria-hidden="true"></div><div class="l-glow g3" aria-hidden="true"></div>
+    <div class="l-wrap l-center">
+      <h2 class="reveal">Start deciding with evidence.</h2>
+      <p class="l-lead reveal">Create your free workspace in a minute. Upload a PDF, ask a question, and see the sources for yourself.</p>
+      <div class="l-cta reveal"><button type="button" class="b b-white b-lg" id="contact-start">Get started free <svg><use href="#i-arrow"/></svg></button><a class="b b-ghost b-lg" href="https://wa.me/923341352535" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+    </div>
+  </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="l-foot">
+    <div class="l-wrap l-foot-grid">
+      <div><a class="l-logo" href="#top"><svg class="l-mark" aria-hidden="true"><use href="#lg"/></svg><span>Carbon<b>OS</b></span></a><p class="l-muted">The intelligence layer for your whole business.</p></div>
+      <div><h5>Product</h5><a href="#metabrain">Modules</a><a href="#team">AI team</a><a href="#briefs">Briefs</a><a href="#pricing">Pricing</a></div>
+      <div><h5>Company</h5><a href="#trust">Security</a><a href="#faq">FAQ</a><a href="https://wa.me/923341352535" target="_blank" rel="noopener">WhatsApp</a><a href="#" data-demo>Watch demo</a></div>
+      <div><h5>Legal</h5><a href="#" data-legal="terms">Terms of Service</a><a href="#" data-legal="privacy">Privacy Policy</a></div>
+    </div>
+    <div class="l-wrap l-foot-bot"><span>© 2026 Carbon OS. All rights reserved.</span><span>Made with care.</span></div>
+    <div class="l-word" aria-hidden="true">Carbon OS</div>
+  </footer>
+</div>
+
+
+<section id="auth-screen" class="auth-shell hidden">
+  <button type="button" class="auth-back" id="auth-back">← Back</button>
+  <div class="auth-brand">
+    <svg class="l-mark" aria-hidden="true"><use href="#lg"/></svg>
+    <span>CARBON<span class="brand-light"> OS</span></span>
+  </div>
+  <div class="auth-copy">
+    <div class="eyebrow"><span class="pulse-dot"></span> YOUR BUSINESS. ONE INTELLIGENCE LAYER.</div>
+    <h1>Make better<br><em>business decisions.</em></h1>
+    <p>Bring your company knowledge, data and research into one workspace. Ask sharper questions. Get evidence-grounded answers.</p>
+    <div class="auth-proof">
+      <div class="proof-icon">✳</div>
+      <div><b>Built around your business</b><span>Your files power answers tailored to your company.</span></div>
+    </div>
+    <div class="auth-orbit">
+      <div class="orbit-ring ring-one"></div>
+      <div class="orbit-ring ring-two"></div>
+      <div class="orbit-center"><div class="brand-mark large"><span></span><span></span><span></span></div></div>
+      <div class="orbit-node node-top">KNOWLEDGE</div>
+      <div class="orbit-node node-right">STRATEGY</div>
+      <div class="orbit-node node-bottom">RESEARCH</div>
+      <div class="orbit-node node-left">FINANCE</div>
+    </div>
+  </div>
+  <div class="auth-panel">
+    <div class="mobile-brand"><svg class="l-mark" aria-hidden="true"><use href="#lg"/></svg> CARBON OS</div>
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" data-mode="login">Sign in</button>
+      <button type="button" class="auth-tab" data-mode="register">Create account</button>
+    </div>
+    <div id="login-form">
+      <h2>Welcome back</h2>
+      <p class="muted">Sign in to your business workspace.</p>
+      <button type="button" class="btn btn-google full" id="google-signin-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        Continue with Google
+      </button>
+      <div class="auth-divider"><span>or</span></div>
+      <label>Email address
+        <input id="login-email" type="email" autocomplete="username" required placeholder="you@company.com">
+      </label>
+      <label>Password
+        <input id="login-password" type="password" autocomplete="current-password" required placeholder="Your password">
+      </label>
+      <label class="terms-check">
+        <input type="checkbox" id="login-terms">
+        <span>I agree to the <a href="#" data-legal="terms">Terms of Service</a> and <a href="#" data-legal="privacy">Privacy Policy</a></span>
+      </label>
+      <button type="button" class="btn btn-primary full" id="login-btn">Sign in <span>→</span></button>
+    </div>
+    <div id="register-form" class="hidden">
+      <h2>Build your workspace</h2>
+      <p class="muted">Start with your business knowledge. No payment required.</p>
+      <button type="button" class="btn btn-google full" id="google-signup-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        Continue with Google
+      </button>
+      <div class="auth-divider"><span>or</span></div>
+      <label>Business name
+        <input id="register-business" type="text" placeholder="Acme Inc.">
+      </label>
+      <label>Work email
+        <input id="register-email" type="email" autocomplete="email" required placeholder="you@company.com">
+      </label>
+      <label>Password <span class="label-hint">10+ characters</span>
+        <input id="register-password" type="password" autocomplete="new-password" minlength="10" title="At least 10 characters, with letters and numbers" required placeholder="Create a strong password">
+      </label>
+      <label class="terms-check">
+        <input type="checkbox" id="register-terms">
+        <span>I agree to the <a href="#" data-legal="terms">Terms of Service</a> and <a href="#" data-legal="privacy">Privacy Policy</a></span>
+      </label>
+      <button type="button" class="btn btn-primary full" id="register-btn">Create workspace <span>→</span></button>
+    </div>
+    <div class="auth-foot"><span class="shield">◇</span> Private workspace · Your data stays yours</div>
+  </div>
+</section>
+
+<!-- LEGAL MODAL -->
+<div id="legal-modal" class="legal-modal hidden">
+  <div class="legal-backdrop" data-close-legal></div>
+  <div class="legal-content">
+    <button type="button" class="legal-close" data-close-legal>×</button>
+    <div id="legal-body"></div>
+  </div>
+</div>
+
+<!-- MAIN WORKSPACE APP -->
+<section id="app-screen" class="app-shell hidden">
+  <aside id="sidebar" class="sidebar">
+    <div class="side-brand">
+      <svg class="l-mark" aria-hidden="true"><use href="#lg"/></svg>
+      <span>CARBON<span class="brand-light"> OS</span></span>
+      <button type="button" id="sidebar-close" class="icon-btn mobile-only">×</button>
+    </div>
+    <div class="workspace-switch">
+      <div class="workspace-avatar" id="workspace-avatar">C</div>
+      <div class="workspace-meta">
+        <b id="sidebar-business">Your business</b>
+        <span>Private workspace</span>
+      </div>
+      <span class="chevron">⌄</span>
+    </div>
+
+    <div class="sidebar-scroll-area">
+      <div class="side-label">WORKSPACE</div>
+      <button type="button" class="nav-item active" data-view="overview"><span class="nav-icon">◫</span> Overview</button>
+      <button type="button" class="nav-item" data-view="knowledge"><span class="nav-icon">▤</span> Knowledge base <span id="nav-doc-count" class="nav-count">0</span></button>
+      <button type="button" class="nav-item" data-view="assistant"><span class="nav-icon">✳</span> AI business assistant</button>
+      <button type="button" class="nav-item" data-view="history"><span class="nav-icon">◷</span> Query history</button>
+
+      <div class="side-label side-label-lower">INTELLIGENCE <span class="plan-lock-label">PRO</span></div>
+      <button type="button" class="nav-item peak-nav" data-view="competitors" data-min-plan="Pro"><span class="nav-icon">⚔</span> Competitor intelligence</button>
+      <button type="button" class="nav-item peak-nav" data-view="market" data-min-plan="Pro"><span class="nav-icon">⌕</span> Market research</button>
+
+      <div class="side-label side-label-lower">ADVANCED <span class="plan-lock-label biz">BUSINESS</span></div>
+      <button type="button" class="nav-item peak-nav" data-view="financial" data-min-plan="Business"><span class="nav-icon">₨</span> Financial intelligence</button>
+      <button type="button" class="nav-item peak-nav" data-view="risk" data-min-plan="Business"><span class="nav-icon">⚠</span> Risk &amp; scenarios</button>
+      <button type="button" class="nav-item peak-nav" data-view="performance" data-min-plan="Business"><span class="nav-icon">◐</span> Performance</button>
+      <button type="button" class="nav-item peak-nav" data-view="customer" data-min-plan="Business"><span class="nav-icon">☺</span> Customer insights</button>
+      <button type="button" class="nav-item peak-nav" data-view="exec" data-min-plan="Business"><span class="nav-icon">◆</span> Executive reports</button>
+      <button type="button" class="nav-item peak-nav" data-view="advisor" data-min-plan="Business"><span class="nav-icon">✦</span> Strategic advisor</button>
+
+      <div class="side-label side-label-lower">MANAGE</div>
+      <button type="button" class="nav-item" data-view="plans"><span class="nav-icon">◇</span> Plans &amp; usage</button>
+      <button type="button" class="nav-item admin-only hidden" data-view="admin" id="nav-admin">
+        <span class="nav-icon">⚙</span> Admin console
+      </button>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="status-card">
+        <div class="status-top"><span class="pulse-dot"></span> SYSTEM OPERATIONAL</div>
+        <p>Your workspace is ready for business intelligence.</p>
+        <div class="status-bar"><span></span></div>
+      </div>
+      <div class="user-card">
+        <div class="user-avatar" id="user-avatar">U</div>
+        <div class="user-meta">
+          <b id="user-email">you@company.com</b>
+          <span id="user-plan">Basic plan</span>
+        </div>
+        <button type="button" id="logout-btn" class="icon-btn" title="Sign out">↗</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <button type="button" id="sidebar-open" class="icon-btn mobile-only">☰</button>
+      <div class="breadcrumbs">
+        <span>Workspace</span>
+        <span class="crumb-sep">/</span>
+        <b id="page-title">Overview</b>
+      </div>
+      <div class="top-actions">
+        <span id="plan-tier-badge" class="plan-tier-badge hidden"></span>
+        <div class="secure-pill"><span>●</span> PRIVATE WORKSPACE</div>
+        <button type="button" id="top-ask" class="btn btn-primary btn-small">Ask Carbon <span>↗</span></button>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <!-- OVERVIEW VIEW -->
+      <section id="view-overview" class="view">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow">BUSINESS INTELLIGENCE, ORCHESTRATED</div>
+            <h1>Good to have you here<span class="accent-period">.</span></h1>
+            <p class="muted">Your company context. Your questions. Clearer decisions.</p>
+          </div>
+          <div class="date-chip"><span class="date-spark">✳</span> <span id="today-date">YOUR WORKSPACE</span></div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-content">
+            <div class="hero-chip"><span class="pulse-dot"></span> CARBON INTELLIGENCE ENGINE</div>
+            <h2>Every business has a story.<br><em>Let's find yours.</em></h2>
+            <p>Upload your internal knowledge, then ask Carbon to surface insights, investigate questions and help you move forward with confidence.</p>
+            <button type="button" class="btn btn-light" data-goto="knowledge">Build your knowledge base <span>→</span></button>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-grid"></div>
+            <div class="hero-core"><div class="core-inner"><div class="brand-mark large"><span></span><span></span><span></span></div></div></div>
+            <div class="hero-orbit orbit-a"></div>
+            <div class="hero-orbit orbit-b"></div>
+            <div class="float-tag tag-knowledge"><span>▤</span> Company knowledge</div>
+            <div class="float-tag tag-research"><span>⌕</span> Research</div>
+            <div class="float-tag tag-strategy"><span>↗</span> Strategy</div>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-head"><span>Knowledge documents</span><span class="metric-icon">▤</span></div>
+            <div class="metric-value" id="metric-docs">0</div>
+            <div class="metric-foot">PDFs indexed to your workspace</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-head"><span>Knowledge chunks</span><span class="metric-icon">⌘</span></div>
+            <div class="metric-value" id="metric-chunks">0</div>
+            <div class="metric-foot">Searchable pieces of context</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-head"><span>Questions asked</span><span class="metric-icon">✳</span></div>
+            <div class="metric-value" id="metric-queries">0</div>
+            <div class="metric-foot">Queries processed in your workspace</div>
+          </div>
+          <div class="metric-card plan-metric">
+            <div class="metric-head"><span>Current plan</span><span class="metric-icon">◇</span></div>
+            <div class="metric-value plan-value" id="metric-plan">Basic</div>
+            <div class="metric-foot">Your current workspace tier</div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><h3>Get started</h3><p>Three steps to business-aware AI.</p></div>
+        </div>
+        <div class="steps-grid">
+          <button type="button" class="step-card" data-goto="knowledge">
+            <div class="step-num">01</div><div class="step-icon">▤</div>
+            <h4>Upload company knowledge</h4>
+            <p>Add policies, SOPs, reports, product details and internal documents.</p>
+            <span class="step-link">Open knowledge base <b>→</b></span>
+          </button>
+          <button type="button" class="step-card" data-goto="assistant">
+            <div class="step-num">02</div><div class="step-icon">✳</div>
+            <h4>Ask your business questions</h4>
+            <p>Get answers grounded in your uploaded documents, with source references.</p>
+            <span class="step-link">Open assistant <b>→</b></span>
+          </button>
+          <button type="button" class="step-card" data-goto="plans">
+            <div class="step-num">03</div><div class="step-icon">◇</div>
+            <h4>Choose your workspace plan</h4>
+            <p>Compare the features and usage limits available to each plan.</p>
+            <span class="step-link">Compare plans <b>→</b></span>
+          </button>
+        </div>
+
+        <div class="section-heading">
+          <div><h3>Intelligence modules</h3><p>Your business context, organized by the work you need done.</p></div>
+        </div>
+        <div class="module-grid">
+          <div class="module-card"><div class="module-icon purple">▤</div><div><h4>Knowledge engine</h4><p>Retrieve relevant facts from your own business documents.</p></div><span class="module-status">READY</span></div>
+          <div class="module-card"><div class="module-icon blue">⚔</div><div><h4>Competitor intelligence</h4><p>Compare positioning, pricing, and SWOT across your market.</p></div><span class="module-status">PRO</span></div>
+          <div class="module-card"><div class="module-icon green">⌕</div><div><h4>Market research</h4><p>Explore trends, opportunities and entry feasibility.</p></div><span class="module-status" id="research-status">PRO</span></div>
+          <div class="module-card"><div class="module-icon orange">✦</div><div><h4>Strategic advisor</h4><p>One question, every module. Explainable conclusions.</p></div><span class="module-status">BUSINESS</span></div>
+        </div>
+      </section>
+
+      <!-- KNOWLEDGE BASE VIEW -->
+      <section id="view-knowledge" class="view hidden">
+        <div class="page-intro">
+          <div class="eyebrow">YOUR PRIVATE KNOWLEDGE LAYER</div>
+          <h1>Knowledge base<span class="accent-period">.</span></h1>
+          <p>Upload the files that make your business unique. Carbon indexes the text and retrieves relevant passages when you ask a question.</p>
+        </div>
+        <div class="knowledge-layout">
+          <div class="panel upload-panel">
+            <div class="panel-title">
+              <div><h3>Add company documents</h3><p>PDF format · Up to <span id="upload-limit">10</span> MB per file</p></div>
+              <div class="panel-title-icon">↥</div>
+            </div>
+            <div id="drop-zone" class="drop-zone">
+              <input type="file" id="file-input" accept="application/pdf,.pdf" multiple hidden>
+              <div class="upload-graphic"><div class="upload-file">PDF</div><div class="upload-arrow">↑</div></div>
+              <h4>Drop PDFs here to upload</h4>
+              <p>or <button type="button" id="browse-files" class="text-button">browse files</button> from your computer</p>
+              <span class="drop-hint">Company documents, policies, SOPs, reports &amp; product info</span>
+            </div>
+            <label class="category-label">DOCUMENT CATEGORY
+              <select id="upload-category">
+                <option>Company documents</option>
+                <option>SOPs</option>
+                <option>Reports</option>
+                <option>Policies</option>
+                <option>Products</option>
+                <option>Internal knowledge</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <div id="upload-queue" class="upload-queue"></div>
+            <div class="privacy-note">
+              <span>◇</span>
+              <p>Documents are stored in your workspace and indexed for your account. Do not upload information you are not authorized to share.</p>
+            </div>
+          </div>
+          <div class="panel knowledge-side">
+            <div class="panel-title"><div><h3>Knowledge at a glance</h3><p>Your searchable company context</p></div></div>
+            <div class="knowledge-stat"><div class="knowledge-stat-icon">▤</div><div><b id="kb-doc-count">0 documents</b><span>Uploaded and indexed</span></div></div>
+            <div class="knowledge-stat"><div class="knowledge-stat-icon violet">⌘</div><div><b id="kb-chunk-count">0 chunks</b><span>Available for retrieval</span></div></div>
+            <div class="divider-line"></div>
+            <h4 class="mini-heading">Good documents to start with</h4>
+            <div class="suggestion"><span>01</span><div><b>Policies &amp; SOPs</b><p>Ground answers in your official procedures.</p></div></div>
+            <div class="suggestion"><span>02</span><div><b>Reports &amp; performance</b><p>Give Carbon business context for analysis.</p></div></div>
+            <div class="suggestion"><span>03</span><div><b>Products &amp; services</b><p>Help answer product and sales questions.</p></div></div>
+            <button type="button" class="btn btn-secondary full" data-goto="assistant">Ask your documents <span>→</span></button>
+          </div>
+        </div>
+        <div class="panel documents-panel">
+          <div class="panel-title">
+            <div><h3>Your documents</h3><p>Files indexed in this workspace</p></div>
+            <span class="subtle-count" id="document-list-count">0 files</span>
+          </div>
+          <div id="document-list" class="document-list">
+            <div class="empty-state"><div>▤</div><b>Your knowledge base starts here</b><span>Uploaded PDFs will appear here.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ASSISTANT VIEW -->
+      <section id="view-assistant" class="view hidden">
+        <div class="assistant-header">
+          <div>
+            <div class="eyebrow">YOUR BUSINESS, IN CONTEXT</div>
+            <h1>Ask Carbon<span class="accent-period">.</span></h1>
+            <p>Ask about company policies, operations, products, performance or strategic decisions.</p>
+          </div>
+          <div class="assistant-badge"><span class="pulse-dot"></span> AGENT SYSTEM READY</div>
+        </div>
+        <div class="assistant-layout">
+          <div class="chat-panel panel">
+            <div class="chat-top">
+              <div class="chat-title">
+                <div class="chat-avatar"><svg class="l-mark" aria-hidden="true"><use href="#lg"/></svg></div>
+                <div><b>Carbon Intelligence</b><span><i></i> Online · Business-aware assistant</span></div>
+              </div>
+              <button type="button" id="clear-chat" class="btn btn-quiet btn-small">New question ↺</button>
+            </div>
+            <div id="chat-messages" class="chat-messages">
+              <div class="assistant-welcome">
+                <div class="welcome-orb"><div class="brand-mark large"><span></span><span></span><span></span></div></div>
+                <h2>What are we solving today?</h2>
+                <p>I'll use your company knowledge to help answer the question. The more relevant context you upload, the more specific I can be.</p>
+                <div class="prompt-suggestions">
+                  <button type="button" data-prompt="Summarize the most important policies in my company documents."><span>▤</span> Summarize company policies <b>↗</b></button>
+                  <button type="button" data-prompt="What information is missing from my current business knowledge base?"><span>⌕</span> Find knowledge gaps <b>↗</b></button>
+                  <button type="button" data-prompt="Help me evaluate a business decision using the available company evidence."><span>↗</span> Evaluate a business decision <b>↗</b></button>
+                </div>
+              </div>
+            </div>
+            <form id="query-form" class="chat-composer">
+              <textarea id="question-input" rows="1" maxlength="6000" placeholder="Ask a question about your business..." required></textarea>
+              <div class="composer-bottom">
+                <div class="composer-options">
+                  <label class="research-toggle">
+                    <input id="use-research" type="checkbox">
+                    <span class="toggle-ui"></span>
+                    <span>Include external research</span>
+                    <span class="optional-label">OPTIONAL</span>
+                  </label>
+                  <span class="composer-hint">Enter to send · Shift + Enter for a new line</span>
+                </div>
+                <button id="send-query" class="send-btn" type="submit" aria-label="Send question">↑</button>
+              </div>
+            </form>
+            <div class="chat-disclaimer">Carbon can make mistakes. Verify important decisions against original documents and data.</div>
+            <div id="research-report-panel" class="panel hidden" style="margin-top:18px">
+              <div class="panel-title">
+                <div><h3>Email a research report</h3><p>Generate a research report and send it to your account email.</p></div>
+                <span class="plan-tag">PRO &amp; BUSINESS</span>
+              </div>
+              <label for="report-question">Research question</label>
+              <textarea id="report-question" rows="3" maxlength="1500" placeholder="e.g. Analyze AI SaaS growth opportunities in Pakistan..."></textarea>
+              <button id="email-research-report" class="btn btn-primary full" type="button">Generate &amp; email report <span>→</span></button>
+              <p id="report-status" class="muted" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+          <aside class="assistant-aside">
+            <div class="panel context-panel">
+              <div class="panel-title"><div><h3>Active context</h3><p>Sources available to Carbon</p></div><span class="live-dot"></span></div>
+              <div class="context-big"><b id="context-docs">0</b><span>company documents</span></div>
+              <div class="context-meter"><span id="context-meter-fill"></span></div>
+              <p class="context-note" id="context-note">Upload PDFs to build your company context.</p>
+              <button type="button" class="btn btn-secondary full" data-goto="knowledge">Manage knowledge <span>→</span></button>
+            </div>
+            <div class="panel how-panel">
+              <div class="panel-title"><div><h3>How Carbon works</h3><p>From question to useful context</p></div></div>
+              <div class="pipeline-step"><div class="pipeline-icon">⌕</div><div><b>Understand</b><p>Identify the business area behind your question.</p></div></div>
+              <div class="pipeline-step"><div class="pipeline-icon">▤</div><div><b>Retrieve</b><p>Find relevant passages in your private knowledge base.</p></div></div>
+              <div class="pipeline-step"><div class="pipeline-icon">✳</div><div><b>Synthesize</b><p>Generate a response that distinguishes evidence from gaps.</p></div></div>
+              <div class="pipeline-step"><div class="pipeline-icon">↗</div><div><b>Act thoughtfully</b><p>Use the answer as decision support, not a substitute for judgment.</p></div></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- QUERY HISTORY VIEW -->
+      <section id="view-history" class="view hidden">
+        <div class="page-intro">
+          <div class="eyebrow">YOUR DECISION TRAIL</div>
+          <h1>Query history<span class="accent-period">.</span></h1>
+          <p>Return to previous questions and answers from your workspace.</p>
+        </div>
+        <div class="panel history-panel">
+          <div class="panel-title">
+            <div><h3>Recent questions</h3><p>Your latest business conversations</p></div>
+            <button type="button" class="btn btn-secondary btn-small" data-goto="assistant">Ask a new question <span>→</span></button>
+          </div>
+          <div id="history-list" class="history-list">
+            <div class="empty-state"><div>◷</div><b>No questions yet</b><span>Your conversation history will appear here.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPETITOR INTELLIGENCE VIEW -->
+      <section id="view-competitors" class="view hidden">
+        <div class="page-intro">
+          <div class="eyebrow">COMPETITIVE INTELLIGENCE · PRO &amp; BUSINESS</div>
+          <h1>Competitor intelligence<span class="accent-period">.</span></h1>
+          <p>Add competitors, then run a full comparison: positioning, pricing, target audience, SWOT, and market gaps.</p>
+        </div>
+        <div class="peak-layout">
+          <div class="panel peak-form-panel">
+            <div class="panel-title"><div><h3>Add competitor</h3><p>Track companies you compete with</p></div><div class="panel-title-icon">⚔</div></div>
+            <label>Competitor name<input id="comp-name" placeholder="e.g. Sapphire"></label>
+            <label>Industry<input id="comp-industry" placeholder="e.g. Apparel"></label>
+            <label>Notes (optional)<textarea id="comp-notes" rows="2" placeholder="Positioning, pricing hints, anything useful"></textarea></label>
+            <button type="button" class="btn btn-primary full" id="add-competitor-btn">Add competitor <span>→</span></button>
+            <button type="button" class="btn btn-secondary full" id="analyze-competitors-btn" style="margin-top:10px">Run comparison analysis <span>✳</span></button>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><div><h3>Your competitors</h3><p>Click any to focus its analysis</p></div><span class="subtle-count" id="competitor-count">0</span></div>
+            <div id="competitor-list" class="competitor-list"></div>
+          </div>
+        </div>
+        <div id="competitor-analysis-output" class="peak-output"></div>
+      </section>
+
+      <!-- MARKET RESEARCH VIEW -->
+      <section id="view-market" class="view hidden">
+        <div class="page-intro">
+          <div class="eyebrow">MARKET RESEARCH · PRO &amp; BUSINESS</div>
+          <h1>Market research<span class="accent-period">.</span></h1>
+          <p>Validate ideas, explore trends, and assess entry feasibility — with sourced estimates only.</p>
+        </div>
+        <div class="peak-layout">
+          <div class="panel peak-form-panel">
+            <div class="panel-title"><div><h3>New research</h3><p>Describe the market question</p></div><div class="panel-title-icon">⌕</div></div>
+            <label>Research topic<textarea id="market-topic" rows="2" placeholder="e.g. AI accounting platforms in Pakistan"></textarea></label>
+            <label>Industry<input id="market-industry" placeholder="e.g. SaaS / Fintech"></label>
+            <label>Geography<input id="market-geo" placeholder="e.g. Pakistan"></label>
+            <button type="button" class="btn btn-primary full" id="run-market-btn">Run market research <span>→</span></button>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><div><h3>Past research</h3><p>Your saved findings</p></div></div>
+            <div id="market-list" class="market-list"><div class="empty-state"><div>⌕</div><b>No research yet</b><span>Run your first market research above.</span></div></div>
+          </div>
+        </div>
+        <div id="market-output" class="peak-output"></div>
+      </section>
+
+      <!-- FINANCIAL INTELLIGENCE VIEW -->
+      <section id="view-financial" class="view hidden">
+        <div class="page-intro">
+          <div class="eyebrow">FINANCIAL INTELLIGENCE · BUSINESS</div>
+          <h1>Financial intelligence<span class="accent-period">.</span></h1>
+          <p>Add snapshots or upload a CSV. All math is computed server-side, not by the AI.</p>
+        </div>
+        <div class="peak-layout">
+          <div class="panel peak-form-panel">
+            <div class="panel-title"><div><h3>Add snapshot</h3><p>One row per period</p></div><div class="panel-title-icon">₨</div></div>
+            <label>Period label<input id="fin-period" placeholder="e.g. Q3 2026"></label>
+            <label>Revenue<input id="fin-revenue" type="number" step="0.01" placeholder="0"></label>
+            <label>Cost of goods<input id="fin-cogs" type="number" step="0.01" placeholder="0"></label>
+            <label>Operating expenses<input id="fin-opex" type="number" step="0.01" placeholder="0"></label>
+            <label>Other expenses<input id="fin-other" type="number" step="0.01" placeholder="0"></label>
+            <label>Cash on hand<input id="fin-cash" type="number" step="0.01" placeholder="0"></label>
+            <button type="button" class="btn btn-primary full" id="add-snapshot-btn">Save snapshot <span>→</span></button>
+            <div class="divider-line"></div>
+            <label>Or import CSV
+              <input id="fin-csv" type="file" accept=".csv">
+            </label>
+            <p class="muted" style="font-size:10px">CSV columns: period, revenue, cost_of_goods, operating_expenses (optional: other_expenses, cash_on_hand)</p>
+            <button type="button" class="btn btn-secondary full" id="import-csv-btn">Import CSV <span>↑</span></button>
+            <div class="divider-line"></div>
+            <button type="button" class="btn btn-primary full" id="financial-insights-btn">Analyze trends <span>✳</span></button>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><div><h3>Snapshots</h3><p>Your financial history</p></div></div>
+            <div id="financial-snapshots" class="financial-snapshots"><div class="empty-state"><div>₨</div><b>No snapshots yet</b><span>Add your first period above.</span></div></div>
+          </div>
+        </div>
+        <div id="financial-output" class="peak-output"></div>
+      </section>
+
+      <!-- RISK VIEW -->
+      <section id="view-risk" class="view hidden">
+        <div class="page-intro">
+          <div class="eyebrow">RISK &amp; SCENARIO ANALYSIS · BUSINESS</div>
+          <h1>Risk &amp; scenarios<span class="accent-period">.</span></h1>
+          <p>Simulate what-ifs against your latest financial baseline. Every assumption and calculation is shown.</p>
+        </div>
+        <div class="peak-layout">
+          <div class="panel peak-form-panel">
+            <div class="panel-title"><div><h3>New scenario</h3><p>What if...?</p></div><div class="panel-title-icon">⚠</div></div>
+            <label>Scenario<textarea id="risk-scenario" rows="2" placeholder="e.g. Raw material prices increase by 20%"></textarea></label>
+            <label>Assumptions (optional)<textarea id="risk-assumptions" rows="2" placeholder="e.g. No price increase passed to customers"></textarea></label>
+            <button type="button" class="btn btn-primary full" id="run-risk-btn">Simulate scenario <span>→</span></button>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><div><h3>Past scenarios</h3><p>Your saved simulations</p></div></div>
+            <div id="risk-list" class="risk-list"><div class="empty-state"><div>⚠</div><b>No scenarios yet</b><span>Run your first what-if above.</span></div></div>
+          </div>
+        </div>
+        <div id="risk-output" class="peak-output"></div>
+      </section>
+
+      <!-- PERFORMANCE VIEW -->
+      <section id="view-performance" class="view hidden">
+        <div class="page-intro">
+          <div class="eyebrow">PERFORMANCE ANALYTICS · BUSINESS</div>
+          <h1>Business performance<span class="accent-period">.</span></h1>
+          <p>Track KPIs over time. Deltas computed in Python; the AI explains what changed.</p>
+        </div>
+        <div class="peak-layout">
+          <div class="panel peak-form-panel">
+            <div class="panel-title"><div><h3>Add metric</h3><p>Any KPI you want to track</p></div><div class="panel-title-icon">◐</div></div>
+            <label>Metric name<input id="metric-name" placeholder="e.g. Monthly churn rate"></label>
+            <label>Current value<input id="metric-value" type="number" step="0.01" placeholder="0"></label>
+            <label>Previous value (optional)<input id="metric-prev" type="number" step="0.01" placeholder="0"></label>
+            <label>Period label<input id="metric-period" placeholder="e.g. October 2026"></label>
+            <button type="button" class="btn btn-primary full" id="add-metric-btn">Record metric <span>→</span></button>
+            <div class="divider-line"></div>
+            <button type="button" class="btn btn-primary full" id="metrics-insights-btn">Analyze metrics <span>✳</span></button>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><div><h3>Metrics</h3><p>Everything you've recorded</p></div></div>
+            <div id="metrics-list" class="metrics-list"><div class="empty-state"><div>◐</div><b>No metrics yet</b><span>Record your first KPI above.</span></div></div>
+          </div>
+        </div>
+        <div id="metrics-output" class="peak-output"></div>
+      </section>
+
+      <!-- CUSTOMER INSIGHTS VIEW -->
+      <section id="view-customer" class="view hidden">
+        <div class="page-intro">
+          <div class="eyebrow">CUSTOMER INTELLIGENCE · BUSINESS</div>
+          <h1>Customer insights<span class="accent-period">.</span></h1>
+          <p>Paste reviews, support tickets, survey answers. Carbon extracts themes with verbatim evidence.</p>
+        </div>
+        <div class="peak-layout">
+          <div class="panel peak-form-panel">
+            <div class="panel-title"><div><h3>Analyze feedback</h3><p>Every quote is verified against your input</p></div><div class="panel-title-icon">☺</div></div>
+            <label>Feedback text<textarea id="customer-feedback" rows="8" placeholder="Paste customer reviews, survey responses, or support tickets here..."></textarea></label>
+            <button type="button" class="btn btn-primary full" id="analyze-customer-btn">Analyze feedback <span>→</span></button>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><div><h3>Past analyses</h3><p>Recent insights</p></div></div>
+            <div id="customer-list" class="customer-list"><div class="empty-state"><div>☺</div><b>No analyses yet</b><span>Paste feedback to begin.</span></div></div>
+          </div>
+        </div>
+        <div id="customer-output" class="peak-output"></div>
+      </section>
+
+      <!-- EXECUTIVE REPORTS VIEW -->
+      <section id="view-exec" class="view hidden">
+        <div class="page-intro">
+          <div class="eyebrow">EXECUTIVE REPORTS · BUSINESS</div>
+          <h1>Executive reports<span class="accent-period">.</span></h1>
+          <p>One-click synthesis across every Business module you've populated.</p>
+        </div>
+        <div class="peak-layout">
+          <div class="panel peak-form-panel">
+            <div class="panel-title"><div><h3>Generate report</h3><p>Pulls from all your modules</p></div><div class="panel-title-icon">◆</div></div>
+            <label>Period<input id="exec-period" placeholder="e.g. Q3 2026"></label>
+            <label>Focus (optional)<textarea id="exec-focus" rows="2" placeholder="e.g. Growth strategy and risk review"></textarea></label>
+            <button type="button" class="btn btn-primary full" id="generate-exec-btn">Generate report <span>→</span></button>
+            <div class="divider-line"></div>
+            <button type="button" class="btn btn-secondary full" id="load-exec-history-btn">Load past reports <span>↺</span></button>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><div><h3>Saved reports</h3><p>Recent executive summaries</p></div></div>
+            <div id="exec-reports-list" class="exec-reports-list"><div class="empty-state"><div>◆</div><b>No reports yet</b><span>Generate your first executive report.</span></div></div>
+          </div>
+        </div>
+        <div id="exec-output" class="peak-output"></div>
+      </section>
+
+      <!-- STRATEGIC ADVISOR VIEW -->
+      <section id="view-advisor" class="view hidden">
+        <div class="page-intro">
+          <div class="eyebrow">AI STRATEGIC ADVISOR · BUSINESS</div>
+          <h1>Strategic advisor<span class="accent-period">.</span></h1>
+          <p>One question, every module. Answers cite which module each claim came from.</p>
+        </div>
+        <div class="peak-layout">
+          <div class="panel peak-form-panel">
+            <div class="panel-title"><div><h3>Ask anything</h3><p>Pulls from all modules + your PDFs</p></div><div class="panel-title-icon">✦</div></div>
+            <label>Your question<textarea id="advisor-question" rows="4" placeholder="e.g. Why did our revenue decrease this quarter and what should we do?"></textarea></label>
+            <button type="button" class="btn btn-primary full" id="ask-advisor-btn">Ask advisor <span>→</span></button>
+            <div class="divider-line"></div>
+            <p class="muted" style="font-size:10px">Examples</p>
+            <div class="advisor-examples">
+              <button type="button" class="advisor-example" data-q="Which competitor poses the biggest threat and why?">Which competitor is the biggest threat?</button>
+              <button type="button" class="advisor-example" data-q="What are our biggest operational and financial risks right now?">What are our biggest risks?</button>
+              <button type="button" class="advisor-example" data-q="What happens if we increase prices by 10%?">What if we raise prices 10%?</button>
+              <button type="button" class="advisor-example" data-q="Give me three strategies to improve profitability this quarter.">Three strategies to boost profit</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><div><h3>Recent answers</h3><p>Your strategy trail</p></div><button type="button" class="btn btn-quiet btn-small" id="load-advisor-history-btn">Refresh ↺</button></div>
+            <div id="advisor-history" class="advisor-history"><div class="empty-state"><div>✦</div><b>No questions yet</b><span>Ask your first strategic question.</span></div></div>
+          </div>
+        </div>
+        <div id="advisor-output" class="peak-output"></div>
+      </section>
+
+      <!-- PLANS & USAGE VIEW -->
+      <section id="view-plans" class="view hidden">
+        <div class="page-intro centered">
+          <div class="eyebrow">SUBSCRIPTIONS</div>
+          <h1>Choose your plan<span class="accent-period">.</span></h1>
+          <p>Subscriptions are activated manually after our team verifies your bank transfer. Select a plan below to start the process on WhatsApp.</p>
+          <div class="no-billing-pill"><span>✓</span> Manual activation · Bank transfer</div>
+        </div>
+        <div id="plan-status-banner" class="plan-status-banner hidden"></div>
+        <div class="plans-grid" id="plans-grid"></div>
+        <div class="payment-instructions panel">
+          <div class="panel-title">
+            <div><h3>How to subscribe</h3><p>Manual bank-transfer activation</p></div>
+            <div class="panel-title-icon">₨</div>
+          </div>
+          <ol class="payment-steps">
+            <li><b>1.</b> Choose the plan you need.</li>
+            <li><b>2.</b> Message us on WhatsApp using the button on the plan card.</li>
+            <li><b>3.</b> We'll send you bank transfer details.</li>
+            <li><b>4.</b> Transfer the agreed amount.</li>
+            <li><b>5.</b> Send us the transaction reference number.</li>
+            <li><b>6.</b> Once we verify your payment, your subscription is activated.</li>
+          </ol>
+          <p class="muted" style="font-size:11px;margin-top:14px">
+            Subscriptions activate within one business day of our team verifying your payment. Contact us on WhatsApp for renewal, extension, or upgrade requests.
+          </p>
+        </div>
+      </section>
+
+      <!-- ADMIN CONSOLE VIEW -->
+      <section id="view-admin" class="view hidden">
+        <div class="page-intro">
+          <div class="eyebrow">ADMIN · SUBSCRIPTION MANAGEMENT</div>
+          <h1>Admin console<span class="accent-period">.</span></h1>
+          <p>Verify payments, activate and manage customer subscriptions.</p>
+        </div>
+        <div class="admin-stats-grid" id="admin-stats"></div>
+        <div class="panel" style="margin-top:16px">
+          <div class="panel-title">
+            <div><h3>All customers</h3><p>Search and manage subscriptions</p></div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <input id="admin-search" placeholder="Search email or business..." style="min-width:220px">
+              <button type="button" class="btn btn-secondary btn-small" id="admin-refresh">Refresh ↺</button>
+              <button type="button" class="btn btn-secondary btn-small" id="admin-expire-now">Run expiry sweep</button>
+            </div>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="matrix-table" id="admin-users-table">
+              <thead>
+                <tr>
+                  <th>User</th><th>Business</th><th>Account plan</th>
+                  <th>Sub status</th><th>Expires</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:16px">
+          <div class="panel-title">
+            <div><h3>Payment history</h3><p>Verified bank transfers</p></div>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="matrix-table" id="admin-payments-table">
+              <thead>
+                <tr>
+                  <th>Date</th><th>User</th><th>Plan</th><th>Amount</th>
+                  <th>Reference</th><th>Period</th><th>Verified by</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="app-footer">
+      <span>© 2026 Carbon OS</span>
+      <span>Evidence-led intelligence for better decisions.</span>
+      <span class="footer-status"><i></i> SYSTEM READY</span>
+    </footer>
+    </div> <!-- /.page-content -->
+  </main>
+</section> <!-- /#app-screen -->
+
+
+<script src="/static/app.js"></script>
+<script src="/static/site.js"></script>
+<script src="/static/auth.js"></script>
+<script src="/static/demo.js"></script>
+<script src="/static/shell.js"></script>
+<script src="/static/motion3d.js"></script>
+<script src="/static/workspace.js"></script>
+<script>setTimeout(function(){var l=document.getElementById('loader');if(l)l.classList.add('hidden')},9000)</script>
+</body>
+</html>

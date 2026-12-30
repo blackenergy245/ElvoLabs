@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carbon OS — Product demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07090f;--tx:#f1f4fb;--mu:#8e9ab0;--ln:#252d45;--pn:#0e1322;--mint:#9af2cf;--vio:#a78bfa;--gold:#fbbf24;--rose:#fb7185;--arn:1.7778;--disp:'Bricolage Grotesque','Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000;color:var(--tx);font-family:var(--disp);overflow:hidden}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#stage{position:relative;aspect-ratio:16/9;width:min(100vw,calc((100dvh - 84px)*1.7778));container-type:size;background:var(--bg);overflow:hidden}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2cqmin;padding:4cqmin 5cqmin 11cqmin;text-align:center;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s;--a:var(--mint)}
+.sc.on{opacity:1;visibility:visible}
+.sc::before{content:"";position:absolute;inset:-20%;background:radial-gradient(38% 38% at 50% 45%,color-mix(in srgb,var(--a) 20%,transparent),transparent 70%);animation:dr 9s ease-in-out infinite alternate}
+@keyframes dr{to{transform:translate(5%,-4%) scale(1.15)}}
+.sc>*{position:relative}
+.grain{position:absolute;inset:0;z-index:20;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+[data-at]{opacity:0;transform:translateY(1.6cqmin);transition:opacity .7s,transform .9s cubic-bezier(.16,1,.3,1)}
+[data-at].go{opacity:1;transform:none}.fly{transform:translateY(-12cqmin) scale(.8)!important}.fly.go{transform:none!important}
+.big{font-size:7.4cqmin;line-height:1;font-weight:800;letter-spacing:-.04em}.big.m{font-size:5.2cqmin}
+.mid{font-size:2.8cqmin;color:var(--mu);max-width:78cqmin;line-height:1.35}
+.tag{font:700 1.5cqmin var(--mono);letter-spacing:.2em;color:var(--a)}
+.pt{position:absolute!important;top:2.4cqmin;right:3cqmin;font:700 1.3cqmin var(--mono);letter-spacing:.18em;color:var(--mu);z-index:5}
+.hd{display:flex;gap:1.6cqmin;align-items:center;font-size:3.2cqmin;font-weight:800;letter-spacing:-.03em}
+.hd b{font:700 1.5cqmin var(--mono);letter-spacing:.14em;background:var(--a);color:#07090f;padding:.7cqmin 1.4cqmin;border-radius:9cqmin}
+.hl{color:var(--a)}
+/* window mock */
+.win{width:88cqw;height:64cqh;border:1px solid var(--ln);border-radius:1.4cqmin;background:var(--pn);overflow:hidden;box-shadow:0 3cqmin 8cqmin -2cqmin #000a;display:flex;flex-direction:column;text-align:left}
+.bar{height:3cqmin;background:#0a0e1a;display:flex;gap:.7cqmin;align-items:center;padding:0 1.4cqmin;border-bottom:1px solid var(--ln)}.bar i{width:1cqmin;height:1cqmin;border-radius:50%;background:#2a3350}
+.wb{flex:1;display:flex;min-height:0}
+.sb{width:19cqmin;background:#0a0e1a;border-right:1px solid var(--ln);padding:1.2cqmin;display:flex;flex-direction:column;gap:.35cqmin;font-size:1.35cqmin}
+.bm{display:flex;gap:.8cqmin;align-items:center;font-weight:800;letter-spacing:.1em;margin-bottom:1cqmin;font-size:1.4cqmin}.bm svg{width:2.6cqmin;height:2.6cqmin}
+.ni{padding:.55cqmin .9cqmin;border-radius:.8cqmin;color:var(--mu);display:flex;justify-content:space-between;white-space:nowrap;transition:all .4s}
+.ni.act,.ni.hit{background:color-mix(in srgb,var(--a) 16%,transparent);color:var(--a)}
+.ni em{font:700 .9cqmin var(--mono);font-style:normal;padding:.2cqmin .6cqmin;border-radius:9cqmin;border:1px solid currentColor}.ni em.P{color:var(--vio)}.ni em.B{color:var(--gold)}
+.usr{margin-top:auto;display:flex;gap:.8cqmin;align-items:center;color:var(--mu);font-size:1.2cqmin}.usr i{width:2.4cqmin;height:2.4cqmin;border-radius:50%;background:var(--a)}
+.ct{flex:1;padding:2cqmin 2.4cqmin;display:flex;flex-direction:column;gap:1.5cqmin;min-width:0;font-size:1.6cqmin}
+.ct h4{font-size:2.3cqmin;letter-spacing:-.02em}.ct p{color:var(--mu)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2cqmin}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqmin}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqmin}
+.mc{border:1px solid var(--ln);border-radius:1.2cqmin;padding:1.4cqmin;background:#ffffff05}.mc b{font-size:3cqmin;display:block;color:var(--a)}.mc span{font-size:1.2cqmin;color:var(--mu)}
+.mc.hit,.fld.hit,.btn.hit,.tg.hit,.sel.hit,.pc.hit{box-shadow:0 0 0 .3cqmin var(--a),0 0 3cqmin var(--a)}
+.btn{display:inline-block;background:linear-gradient(120deg,var(--a),color-mix(in srgb,var(--a) 60%,#fff));color:#07090f;font-weight:800;padding:1.2cqmin 2.4cqmin;border-radius:9cqmin;font-size:1.7cqmin;align-self:flex-start;transition:box-shadow .3s}
+.btn.full{align-self:stretch;text-align:center}
+.fld{border:1px solid var(--ln);background:#080b16;border-radius:1cqmin;padding:1.1cqmin 1.4cqmin;min-height:4cqmin;font-size:1.7cqmin;transition:box-shadow .3s}.fld:empty::before{content:attr(data-ph);color:#4b5671}
+.lbl{font:600 1.2cqmin var(--mono);color:var(--mu);letter-spacing:.1em;margin-bottom:-.8cqmin}
+.chk{display:flex;gap:1cqmin;align-items:center;font-size:1.4cqmin;color:var(--mu)}.chk i{width:2cqmin;height:2cqmin;border:1px solid var(--mu);border-radius:.5cqmin;display:flex;align-items:center;justify-content:center;font-style:normal;color:#07090f}.chk i.hit{background:var(--a);border-color:var(--a)}
+.toast{position:absolute!important;bottom:13cqmin;left:50%;translate:-50% 0;background:var(--a);color:#07090f;font-weight:800;padding:1.2cqmin 2.6cqmin;border-radius:9cqmin;font-size:1.8cqmin;z-index:9}
+.pdfc{font:700 1.3cqmin var(--mono);border:1px solid var(--a);color:var(--a);padding:.9cqmin 1.4cqmin;border-radius:.8cqmin;background:#0f1a1a}
+.dz{border:.25cqmin dashed var(--a);border-radius:1.6cqmin;min-height:15cqmin;display:flex;gap:1.4cqmin;align-items:center;justify-content:center;flex-wrap:wrap;color:var(--mu);padding:1.4cqmin}
+.row{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--ln);border-radius:1cqmin;padding:1cqmin 1.4cqmin;font-size:1.4cqmin}.row small{font:700 1cqmin var(--mono);color:var(--a)}
+.chat{display:grid;gap:1.2cqmin;font-size:1.6cqmin}.q{justify-self:end;background:#1b2238;padding:1.1cqmin 1.6cqmin;border-radius:1.6cqmin 1.6cqmin .4cqmin 1.6cqmin;max-width:75%}
+.an{border-left:.4cqmin solid var(--a);background:#ffffff08;padding:1.3cqmin 1.7cqmin;border-radius:.4cqmin 1.6cqmin 1.6cqmin 1.6cqmin}
+.chip{display:inline-block;font:700 1.1cqmin var(--mono);border:1px solid var(--a);color:var(--a);padding:.4cqmin 1cqmin;border-radius:9cqmin;margin:1cqmin .8cqmin 0 0}
+.tg{display:inline-flex;gap:1cqmin;align-items:center;font-size:1.4cqmin;color:var(--mu)}.tg i{width:4.4cqmin;height:2.3cqmin;border-radius:9cqmin;background:#2a3350;position:relative;transition:.3s}.tg i::after{content:"";position:absolute;left:.3cqmin;top:.3cqmin;width:1.7cqmin;height:1.7cqmin;border-radius:50%;background:#fff;transition:.3s}.tg.hit i{background:var(--a)}.tg.hit i::after{left:2.4cqmin}
+.think{color:var(--a);font:700 1.3cqmin var(--mono);animation:pl 1s infinite}@keyframes pl{50%{opacity:.4}}
+.track{height:1.4cqmin;border-radius:9cqmin;background:#1a2036;overflow:hidden}.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--rose));transition:width 1.4s cubic-bezier(.16,1,.3,1)}.go .track i,.track.go i{width:var(--w)}
+.mx{display:grid;grid-template-columns:11cqmin 1fr;gap:1cqmin;align-items:center;font:600 1.3cqmin var(--mono)}
+.tile{border:1px solid color-mix(in srgb,var(--a) 50%,transparent);border-radius:1.4cqmin;padding:1.8cqmin;background:#ffffff05;text-align:left}.tile h5{font-size:2.1cqmin;color:var(--a)}.tile p{font-size:1.4cqmin;color:var(--mu);margin-top:.6cqmin}
+.plan{border:1px solid var(--c);border-radius:1.8cqmin;padding:2.2cqmin;background:#0d1220;text-align:left;display:flex;flex-direction:column;gap:1cqmin;position:relative}.plan h5{font-size:3.2cqmin;color:var(--c)}.plan li{list-style:none;font-size:1.4cqmin;color:var(--mu);padding-left:2cqmin;position:relative}.plan li::before{content:"✓";position:absolute;left:0;color:var(--c)}.plan .btn{margin-top:auto;background:var(--c);align-self:stretch;text-align:center;font-size:1.4cqmin}
+.rib{position:absolute;top:-1.4cqmin;right:1.6cqmin;background:var(--c);color:#07090f;font:800 1.1cqmin var(--mono);padding:.4cqmin 1.2cqmin;border-radius:9cqmin}
+.steps{display:grid;gap:1.4cqmin;width:34cqw;text-align:left}.stp{display:flex;gap:1.6cqmin;align-items:center;border:1px solid var(--ln);border-radius:1.4cqmin;padding:1.6cqmin;font-size:2cqmin;font-weight:600;background:#0d1220}.stp b{width:4.4cqmin;height:4.4cqmin;flex:none;border-radius:50%;background:var(--a);color:#07090f;display:flex;align-items:center;justify-content:center;font-size:2.1cqmin}.stp.hit{box-shadow:0 0 0 .3cqmin var(--a)}
+.wa{width:44cqw;background:#0b141a;border:1px solid var(--ln);border-radius:2cqmin;overflow:hidden;text-align:left;font-size:1.7cqmin;display:flex;flex-direction:column;gap:1.2cqmin;padding:0 0 2cqmin}.wah{background:#1f2c34;padding:1.4cqmin 2cqmin;font-weight:700}.wa .m{padding:1.1cqmin 1.6cqmin;border-radius:1.4cqmin;margin:0 2cqmin;max-width:80%;line-height:1.35}.wa .u{background:#005c4b;align-self:flex-end}.wa .r{background:#1f2c34}
+.banner{border:1px solid var(--a);border-radius:1.6cqmin;padding:1.8cqmin 2.4cqmin;background:color-mix(in srgb,var(--a) 10%,transparent);display:flex;gap:1.6cqmin;align-items:center;text-align:left;font-size:1.9cqmin}.banner b{display:block;font-size:2.4cqmin}.banner span{color:var(--mu)}
+.il{position:absolute!important;bottom:10.4cqmin;font:500 1.2cqmin var(--mono);color:var(--mu);opacity:.7}
+.doc{position:absolute!important;width:5.4cqmin;height:7cqmin;border:1px solid var(--ln);border-radius:.6cqmin;background:#111627;animation:fl 7s ease-in-out infinite alternate;--r:10deg}@keyframes fl{to{transform:translate(2cqmin,2cqmin) rotate(calc(var(--r)*-1))}}
+.logoBig svg{width:24cqmin;height:24cqmin}.logoBig path,.logoBig rect{opacity:0}.on .logoBig path{animation:draw 1.6s ease forwards}.on .logoBig rect{animation:pop .6s ease forwards}.logoBig rect:nth-of-type(1){animation-delay:1.2s!important}.logoBig rect:nth-of-type(2){animation-delay:1.5s!important}.logoBig rect:nth-of-type(3){animation-delay:1.8s!important}
+@keyframes draw{from{opacity:1;stroke-dasharray:1100;stroke-dashoffset:1100}to{opacity:1;stroke-dasharray:1100;stroke-dashoffset:0}}@keyframes pop{from{opacity:0;transform:translateY(3cqmin)}to{opacity:1}}
+.wm{font-size:7cqmin;font-weight:800;letter-spacing:.14em}.wm span{font-weight:300;color:var(--mint)}
+#cur{position:absolute;z-index:18;left:105%;top:105%;width:3.2cqmin;transition:left .9s cubic-bezier(.6,0,.2,1),top .9s cubic-bezier(.6,0,.2,1);pointer-events:none;filter:drop-shadow(0 .3cqmin .5cqmin #000a)}
+.rip{position:absolute;z-index:17;width:1cqmin;height:1cqmin;margin:-.5cqmin;border-radius:50%;border:.3cqmin solid var(--mint);animation:rp .7s ease-out forwards}@keyframes rp{to{transform:scale(7);opacity:0}}
+#cap{position:absolute;left:0;right:0;bottom:3cqmin;text-align:center;z-index:12;font-size:2.2cqmin;font-weight:600;padding:0 9cqmin;min-height:5cqmin}#cap span{background:rgba(0,0,0,.62);padding:.5cqmin 1.4cqmin;border-radius:1cqmin;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.7}
+#prog{position:absolute;left:0;bottom:0;height:.6cqmin;background:linear-gradient(90deg,var(--mint),var(--vio),var(--gold));width:0;z-index:16}
+#start{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;gap:2cqmin;align-items:center;justify-content:center;background:rgba(5,7,12,.9);backdrop-filter:blur(8px);padding:4cqmin;text-align:center}
+body.embed{background:transparent}body.embed #ctl{padding-top:2px}#start button{font:800 2.6cqmin var(--disp);padding:1.8cqmin 5cqmin;border-radius:9cqmin;border:0;background:linear-gradient(120deg,var(--mint),#4cc9a0);color:#06090c;cursor:pointer}
+#ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:0 10px;max-width:100vw}
+#ctl button,#ctl select,#ctl label{font:600 12px var(--mono);padding:8px 14px;border-radius:99px;border:1px solid var(--ln);background:transparent;color:var(--tx);cursor:pointer;max-width:220px}#ctl select option{background:#10141f}
+#ctl button:hover,#ctl label:hover{border-color:var(--mint)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8ffe3"/><stop offset="1" stop-color="#4cc9a0"/></linearGradient></defs></svg>
+<div id="stage"><div class="grain"></div><div id="cap"></div><div id="prog"></div>
+ <svg id="cur" viewBox="0 0 24 24"><path d="M3 2l7 19 3-8 8-3z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/></svg>
+ <div id="start"><div class="tag" style="--a:var(--mint)">CARBON OS · INTRODUCTION, TUTORIAL &amp; PAYMENTS · 3 MIN 45 SEC</div><button id="go">▶ Play with sound</button><div class="mid" style="font-size:1.8cqmin">Choose a narrator voice below the video (natural voices sound best), or upload your own voiceover files.</div></div>
+</div>
+<div id="ctl">
+ <select id="jump" title="Jump to scene"></select><select id="vsel" title="Narrator voice"></select>
+ <button id="replay">↺ Replay</button><button id="vo">🎙 Voice: on</button>
+ <label>⬆ Upload voiceover<input id="up" type="file" accept="audio/*" multiple hidden></label>
+ <button id="dl">⬇ Narration script</button><button id="rec">⏺ Record video</button>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),stage=$('#stage');
+const ICON='<svg viewBox="0 0 512 512"><path d="M386.2 365.3A170 170 0 1 1 386.2 146.7" fill="none" stroke="url(#g2)" stroke-width="56" stroke-linecap="round"/><rect x="188" y="263" width="32" height="62" rx="10" fill="url(#g2)"/><rect x="234" y="225" width="32" height="100" rx="10" fill="url(#g2)"/><rect x="280" y="175" width="32" height="150" rx="10" fill="#fbbf24"/></svg>';
+const NAV=[['Overview'],['Knowledge base'],['AI assistant'],['Query history'],['Competitors','P'],['Market research','P'],['Financial','B'],['Risk & scenarios','B'],['Performance','B'],['Customers','B'],['Exec reports','B'],['Advisor','B'],['Plans & usage']];
+const sb=(act,plan)=>`<aside class="sb"><div class="bm">${ICON}CARBON OS</div>`+NAV.map(([n,t],i)=>`<div class="ni${n===act?' act':''}" data-n="${i}">${n}${t?`<em class="${t}">${t==='P'?'PRO':'BIZ'}</em>`:''}</div>`).join('')+`<div class="usr"><i></i><span>${plan}</span></div></aside>`;
+const win=(act,inner,plan='Basic plan')=>`<div class="win"><div class="bar"><i></i><i></i><i></i></div><div class="wb">${sb(act,plan)}<main class="ct">${inner}</main></div></div>`;
+const hd=(n,t,part)=>`<div class="pt">${part}</div><div class="hd" data-at=".2"><b>STEP ${n}</b>${t}</div>`;
+
+const S=[
+/* ---- PART 1: INTRO ---- */
+{min:14,part:'PART 1 · INTRODUCTION',a:'--rose',say:"Every business is sitting on a mountain of knowledge. Policies, reports, numbers, decisions. Scattered everywhere, and almost impossible to find when it matters.",
+ sfx:'low',html:`<div class="doc" style="left:10%;top:18%"></div><div class="doc" style="left:80%;top:24%;--r:-8deg"></div><div class="doc" style="left:22%;top:68%;--r:20deg"></div><div class="doc" style="left:72%;top:62%"></div><div class="tag" data-at=".3">EVERY BUSINESS HAS THE SAME PROBLEM</div><h1 class="big" data-at=".8">Your knowledge is everywhere.<br><span class="hl">Your answers aren’t.</span></h1>`},
+{min:12,part:'PART 1 · INTRODUCTION',say:"Meet Carbon O S. One intelligence layer that turns your company's documents and data into answers you can trust.",sfx:'boom',
+ html:`<div class="logoBig">${ICON}</div><div class="wm" data-at="2.4">CARBON <span>OS</span></div><p class="mid" data-at="3.4">One intelligence layer for your entire business.</p>`},
+{min:18,part:'PART 1 · INTRODUCTION',say:"Carbon O S brings eight intelligence modules into one private workspace. Knowledge, competitors, markets, finance, risk, performance, customers, and a strategic advisor. Let's walk through it, step by step.",sfx:'whoosh',
+ html:`<h2 class="big m" data-at=".3">Eight modules. <span class="hl">One workspace.</span></h2><div class="grid4" style="width:84cqw">${['Knowledge engine|Ask your PDFs|--mint','Competitor intel|Positioning &amp; SWOT|--vio','Market research|Trends &amp; feasibility|--vio','Financial intel|Margins &amp; trends|--gold','Risk scenarios|What-if analysis|--gold','Performance|KPIs over time|--gold','Customer insights|Themes with quotes|--gold','Strategic advisor|One question, every module|--gold'].map((x,i)=>{const[t,d,c]=x.split('|');return`<div class="tile" style="--a:var(${c})" data-at="${1.5+i*1.1}"><h5>${t}</h5><p>${d}</p></div>`}).join('')}</div>`},
+/* ---- PART 2: TUTORIAL ---- */
+{min:19,part:'PART 2 · TUTORIAL',a:'--mint',say:"Step one. Create your account. Enter your business name, your work email, and a password of at least ten characters with letters and numbers. Tap the eye to check it. If you ever forget it, use the reset link on the sign-in screen.",sfx:'whoosh',
+ html:hd(1,'Create your account','PART 2 · TUTORIAL')+`<div class="win" style="width:40cqw;height:auto;padding:2.4cqmin;gap:1.4cqmin;display:flex;flex-direction:column;text-align:left" data-at=".5"><div style="font-size:2.6cqmin;font-weight:800">Build your workspace</div><div class="lbl">BUSINESS NAME</div><div class="fld" data-ph="Acme Inc." data-type="Acme Traders" data-cur="1.5"></div><div class="lbl">WORK EMAIL</div><div class="fld" data-ph="you@company.com" data-type="you@acme.com" data-cur="3.8"></div><div class="lbl">PASSWORD · 10+ CHARACTERS, LETTERS &amp; NUMBERS</div><div class="fld" data-ph="Create a strong password" data-type="••••••••••••" data-cur="6.2"></div><div class="lbl" style="margin-top:-.6cqmin;color:var(--mint)" data-at="8.2">👁 Tap the eye to show or hide it · Forgot it later? Reset by email</div><div class="chk"><i data-cur="8.6">✓</i>I agree to the Terms of Service and Privacy Policy</div><div class="btn full" data-cur="10.2">Create workspace →</div></div><div class="toast" data-at="11.8">✓ Workspace created. Welcome to Carbon OS.</div>`},
+{min:14,part:'PART 2 · TUTORIAL',say:"Welcome to your workspace. The sidebar is your control centre. Your documents, your assistant, your history, and the tools your plan unlocks. Your current plan always shows below.",sfx:'whoosh',
+ html:hd(2,'Tour your workspace','PART 2 · TUTORIAL')+win('Overview',`<h4>Good to have you here.</h4><div class="grid4"><div class="mc"><b>0</b><span>Knowledge documents</span></div><div class="mc"><b>0</b><span>Knowledge chunks</span></div><div class="mc"><b>0</b><span>Questions asked</span></div><div class="mc"><b>Basic</b><span>Current plan</span></div></div><p>Upload your internal knowledge, then ask Carbon to surface insights.</p>`).replace('class="win"','class="win" data-at=".6"')+`<span data-cur="2.2" data-sel=".ni[data-n='1']" style="position:absolute"></span><span data-cur="4.8" data-sel=".ni[data-n='2']" style="position:absolute"></span><span data-cur="7.2" data-sel=".ni[data-n='3']" style="position:absolute"></span><span data-cur="9.6" data-sel=".usr" style="position:absolute"></span>`},
+{min:18,part:'PART 2 · TUTORIAL',say:"Next, build your knowledge base. Drop in your P D Fs, policies, S O Ps, reports, product details. Choose a category, and Carbon indexes every page privately for your account only.",sfx:'whoosh',
+ html:hd(3,'Build your knowledge base','PART 2 · TUTORIAL')+win('Knowledge base',`<h4>Knowledge base</h4><div class="dz" data-at=".8"><span class="pdfc fly" data-at="1.6">Policies.pdf</span><span class="pdfc fly" data-at="2.8">SOP-Refunds.pdf</span><span class="pdfc fly" data-at="4">Q3-Report.pdf</span></div><div class="grid2"><div><div class="lbl">DOCUMENT CATEGORY</div><div class="fld sel" data-cur="5.4" style="margin-top:1cqmin">Policies ⌄</div></div><div style="display:grid;gap:.8cqmin"><div class="row" data-at="7"><span>Policies.pdf</span><small>INDEXED</small></div><div class="row" data-at="8.2"><span>SOP-Refunds.pdf</span><small>INDEXED</small></div><div class="row" data-at="9.4"><span>Q3-Report.pdf</span><small>INDEXED</small></div></div></div>`).replace('class="win"','class="win" data-at=".5"')+`<div class="il">Illustrative demo</div>`},
+{min:18,part:'PART 2 · TUTORIAL',say:"Now ask your first question. Carbon identifies the business area, searches your documents, and answers with sources, so you can check the evidence yourself. Switch on external research when you need the wider world.",sfx:'whoosh',
+ html:hd(4,'Ask Carbon','PART 2 · TUTORIAL')+win('AI assistant',`<h4>Ask Carbon.</h4><div class="chat"><div class="q" data-at="1.4" data-type="What is our refund policy?"></div><div class="think" data-at="8" data-off="11.6">Carbon is retrieving company context…</div><div class="an" data-at="11.8"><div class="lbl" style="margin-bottom:.4cqmin">CARBON INTELLIGENCE · GENERAL</div>Refunds are accepted within 14 days of purchase with a receipt.<div><span class="chip">▤ Policies.pdf · p.3</span><span class="chip">▤ SOP-Refunds.pdf · p.1</span></div></div></div><div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center"><div class="tg" data-cur="5.4"><i></i>Include external research</div><div class="btn" data-cur="7">Send ↑</div></div>`).replace('class="win"','class="win" data-at=".5"')+`<div class="il">Illustrative demo</div>`},
+{min:8,part:'PART 2 · TUTORIAL',say:"Every question is saved in your history. Revisit it, or ask it again.",sfx:'tick',
+ html:hd(5,'Query history','PART 2 · TUTORIAL')+win('Query history',`<h4>Query history.</h4>${['What is our refund policy?|General','Summarize our key policies|General','Where is margin leaking?|Finance'].map((x,i)=>{const[q,d]=x.split('|');return`<div class="row" data-at="${1+i*.8}"><span><b>${q}</b><br><small>${d}</small></span><span class="btn" ${i==0?'data-cur="4.2"':''} style="padding:.7cqmin 1.4cqmin;font-size:1.2cqmin">Ask again ↗</span></div>`}).join('')}`).replace('class="win"','class="win" data-at=".5"')},
+{min:18,part:'PART 2 · TUTORIAL',a:'--vio',say:"On Pro, you unlock competitor intelligence and market research. And you can have a full research report generated and emailed straight to your inbox.",sfx:'chime',
+ html:hd(6,'Pro: research &amp; email reports','PART 2 · TUTORIAL')+win('Competitors',`<div class="grid2"><div><h4>Competitor intelligence</h4>${['Pricing|78%','Positioning|52%','Market gap|92%'].map((x,i)=>{const[n,w]=x.split('|');return`<div class="mx" data-at="${1.2+i*.9}" style="margin-top:1.2cqmin"><span>${n}</span><div class="track"><i style="--w:${w}"></i></div></div>`}).join('')}<p style="margin-top:1.6cqmin" data-at="4.4">Positioning, pricing, SWOT and market gaps.</p></div><div style="display:grid;gap:1cqmin"><h4>Email a research report</h4><div class="fld" data-ph="Your research question" data-type="Analyze growth opportunities in my market" data-cur="5.2" style="min-height:7cqmin"></div><div class="btn full" data-cur="10.2">Generate &amp; email report →</div></div></div>`,'Pro plan').replace('class="win"','class="win" style="--a:var(--vio)" data-at=".5"')+`<div class="toast" style="background:var(--vio)" data-at="12.4">✉ Your research report has been emailed to you.</div>`},
+{min:22,part:'PART 2 · TUTORIAL',a:'--gold',say:"On Business, you get everything. Financial intelligence, risk scenarios, performance tracking, customer insights, executive reports, and a strategic advisor. All calculations are computed in code, never guessed by the A I.",sfx:'chime',
+ html:hd(7,'Business: the full command deck','PART 2 · TUTORIAL')+`<div class="grid3" style="width:80cqw">${['Financial intelligence|Snapshots, CSV import, margins','Risk &amp; scenarios|What-ifs on your baseline','Performance|Track KPIs and deltas','Customer insights|Themes with verified quotes','Executive reports|One-click synthesis','Strategic advisor|One question, every module'].map((x,i)=>{const[t,d]=x.split('|');return`<div class="tile" data-at="${1+i*1.3}"><h5>${t}</h5><p>${d}</p></div>`}).join('')}</div><p class="mid" data-at="10.5">All math is computed server-side, <span class="hl">not by the AI.</span></p>`},
+/* ---- PART 3: PAYMENTS ---- */
+{min:11,part:'PART 3 · PAYMENTS',a:'--mint',say:"Ready to upgrade? Open Plans and usage to compare Basic, Pro, and Business.",sfx:'whoosh',
+ html:hd(8,'Compare plans','PART 3 · PAYMENTS')+win('Plans & usage',`<div class="grid3" style="flex:1">${[['Basic','--mint',['Knowledge base','AI business assistant','Query history'],'Current plan ✓'],['Pro','--vio',['Everything in Basic','External research','Competitor &amp; market intelligence','Email research reports'],'Contact to Subscribe ↗'],['Business','--gold',['Everything in Pro','Financial, risk &amp; advisor modules','Customer insights','Executive reports'],'Contact to Subscribe ↗']].map((p,i)=>`<div class="plan" style="--c:var(${p[1]})" data-at="${1+i*1}">${p[0]=='Pro'?'<div class="rib">POPULAR</div>':''}<h5>${p[0]}</h5><ul style="display:grid;gap:.7cqmin;padding:0">${p[2].map(x=>`<li>${x}</li>`).join('')}</ul><div class="btn" ${p[0]=='Pro'?'data-cur="5"':''}>${p[3]}</div></div>`).join('')}</div>`).replace('class="win"','class="win" data-at=".5"')},
+{min:16,part:'PART 3 · PAYMENTS',say:"To pay, click Contact to Subscribe on your plan. WhatsApp opens with a ready message. Send it, and our team replies with the bank transfer details.",sfx:'whoosh',a:'--mint',
+ html:hd(9,'Start on WhatsApp','PART 3 · PAYMENTS')+`<div style="display:flex;gap:4cqmin;align-items:center"><div class="steps">${['Choose your plan','Tap “Contact to Subscribe”','Receive bank transfer details'].map((x,i)=>`<div class="stp" data-at="${.8+i*2.6}"><b>${i+1}</b>${x}</div>`).join('')}</div><div class="wa" data-at="1"><div class="wah">Carbon OS · WhatsApp</div><div class="m u" data-at="3.4" data-type="Hello, I am interested in subscribing to the Pro plan of CarbonOS. Please provide payment instructions."></div><div class="m r" data-at="11.6">Thank you! Here are our bank transfer details…<br><span style="color:var(--mu)">Account name · bank · account number</span></div></div></div><div class="il">Illustrative chat</div>`},
+{min:16,part:'PART 3 · PAYMENTS',say:"Transfer the agreed amount, then send us the transaction reference. Once we verify your payment, your subscription is activated, usually within one business day.",sfx:'chime',a:'--gold',
+ html:hd(10,'Pay &amp; get activated','PART 3 · PAYMENTS')+`<div style="display:flex;gap:2cqmin;align-items:stretch;width:86cqw">${['Transfer the agreed amount|₨','Send the transaction reference|#','We verify your payment|✓'].map((x,i)=>{const[t,s]=x.split('|');return`<div class="plan" style="--c:var(--gold);flex:1;align-items:center;text-align:center" data-at="${.8+i*3}"><div class="big m hl">${s}</div><h5 style="font-size:2.2cqmin;color:var(--tx)">${i+4}. ${t}</h5></div>`}).join('')}</div><div class="banner" style="--a:var(--gold);width:70cqw" data-at="10.5"><div class="big m hl">✓</div><div><b>Your Pro plan is active</b><span>Activated after verification, usually within one business day.</span></div></div>`},
+{min:11,part:'PART 3 · PAYMENTS',say:"To renew, extend, or change plans, just message us on WhatsApp again. Your plan card always shows when it renews.",sfx:'tick',a:'--mint',
+ html:hd(11,'Renew, extend or upgrade','PART 3 · PAYMENTS')+`<div class="banner" data-at=".8" style="width:70cqw"><div class="big m hl">●</div><div><b>Your Pro plan is active</b><span>Renews on your expiry date · <u>Contact us to renew →</u></span></div></div><div style="display:flex;gap:1.6cqmin" data-at="3">${['Renew','Extend','Upgrade','Change plan'].map(x=>`<span class="pdfc" style="font-size:1.9cqmin;padding:1.2cqmin 2.4cqmin">${x}</span>`).join('')}</div><p class="mid" data-at="5">All handled in one WhatsApp message.</p>`},
+/* ---- CLOSE ---- */
+{min:14,part:'',say:"That's Carbon O S. Start free, build your knowledge base, and decide with evidence. Message us on WhatsApp whenever you need a hand.",sfx:'boom',a:'--mint',
+ html:`<div class="logoBig">${ICON}</div><h1 class="big" data-at="2">Decide with <span class="hl">evidence.</span></h1><p class="mid" data-at="3.4">Start free today · WhatsApp 0334 1352535</p><div class="wm" style="font-size:3cqmin" data-at="4.6">CARBON <span>OS</span></div>`}
+];
+const stageHTML=S.map(s=>`<section class="sc" style="--a:var(${s.a||'--mint'})">${s.part&&!s.html.includes('class="pt"')?`<div class="pt">${s.part}</div>`:''}${s.html}</section>`).join('');
+stage.insertAdjacentHTML('afterbegin',stageHTML);
+const scs=[...document.querySelectorAll('.sc')];
+S.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${i+1}. ${(s.html.match(/<b>STEP (\d+)<\/b>([^<]*)/)||[0,0,'Introduction'])[2].replace(/&amp;/g,'&')||'Scene'}`;if(i==0)o.textContent='1. Problem';if(i==1)o.textContent='2. Meet Carbon OS';if(i==2)o.textContent='3. The 8 modules';if(i==S.length-1)o.textContent=`${i+1}. Close`;$('#jump').append(o)});
+const TOTAL=S.reduce((a,s)=>a+s.min,0);
+
+/* ---------- audio: music + sfx ---------- */
+let ac,master,mg,voiceOn=true,uploads=[];
+function initAudio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);
+ mg=ac.createGain();mg.gain.value=.0001;mg.connect(master);mg.gain.exponentialRampToValueAtTime(.5,ac.currentTime+4);
+ const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;lp.connect(mg);
+ const CH=[[220,261.6,329.6],[174.6,220,261.6],[196,261.6,329.6],[196,246.9,293.7]];let step=0;
+ const play=()=>{const t=ac.currentTime,ch=CH[Math.floor(step/8)%4];
+  if(step%8==0)ch.forEach(f=>[1,2].forEach(m=>{const o=ac.createOscillator(),g=ac.createGain();o.type=m==1?'triangle':'sine';o.frequency.value=f/2*m;o.detune.value=(Math.random()-.5)*8;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.05,t+1.2);g.gain.linearRampToValueAtTime(.0001,t+4.2);o.connect(g);g.connect(lp);o.start(t);o.stop(t+4.4)}));
+  if(step%2==0){const f=ch[Math.floor(Math.random()*3)]*2,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.035,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.7);o.connect(g);g.connect(lp);o.start(t);o.stop(t+.8)}
+  step++};play();setInterval(play,500)}
+function tone(f,d,type='sine',v=.07,slide=1,delay=0){const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide!==1)o.frequency.exponentialRampToValueAtTime(Math.max(25,f*slide),t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)}
+function noise(d,f0,f1,v){const n=ac.sampleRate*d,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=ac.createBufferSource();s.buffer=b;const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=1.1;f.frequency.setValueAtTime(f0,ac.currentTime);f.frequency.exponentialRampToValueAtTime(f1,ac.currentTime+d);const g=ac.createGain();g.gain.value=v;s.connect(f);f.connect(g);g.connect(master);s.start()}
+const SFX={whoosh:()=>noise(.7,250,3500,.08),boom:()=>{tone(90,1.2,'sine',.45,.3);noise(1,2000,120,.1);[392,494,587,784].forEach((f,i)=>tone(f,1.4,'sine',.05,1,.5+i*.08))},low:()=>tone(70,3,'sawtooth',.04,.7),chime:()=>[523,659,784,988].forEach((f,i)=>tone(f,.5,'sine',.05,1,i*.09)),tick:()=>tone(900,.08,'sine',.05),click:()=>{tone(320,.08,'triangle',.05,.5);tone(900,.05,'sine',.03,1.4,.02)},key:()=>tone(1700+Math.random()*500,.02,'square',.006),ok:()=>[659,880].forEach((f,i)=>tone(f,.3,'sine',.06,1,i*.1))};
+const duck=on=>mg&&mg.gain.setTargetAtTime(on?.22:.5,ac.currentTime,.4);
+
+/* ---------- voice ---------- */
+let voices=[];function loadVoices(){voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const sel=$('#vsel');const keep=sel.value;sel.innerHTML='';
+ const score=v=>(/Natural|Neural|Online|Premium|Enhanced|Siri/i.test(v.name)?6:0)+(/Jenny|Aria|Sonia|Libby|Guy|Ryan|Ava|Samantha|Serena|Daniel|Google UK English Female|Google US English|Karen/i.test(v.name)?3:0)+(v.localService?0:1);
+ voices.sort((a,b)=>score(b)-score(a)).forEach((v,i)=>{const o=document.createElement('option');o.value=v.name;o.textContent='🎙 '+v.name;sel.append(o)});if(keep)sel.value=keep}
+speechSynthesis.onvoiceschanged=loadVoices;loadVoices();
+function speakLine(i){return new Promise(res=>{if(!voiceOn)return res();
+ if(uploads[i]){const a=new Audio(uploads[i]);a.onended=a.onerror=()=>res();a.play().catch(res);return}
+ if(!('speechSynthesis' in window))return res();const u=new SpeechSynthesisUtterance(S[i].say);u.voice=voices.find(v=>v.name===$('#vsel').value)||voices[0]||null;u.rate=.94;u.pitch=1;u.onend=u.onerror=()=>res();speechSynthesis.speak(u);setTimeout(res,28000)})}
+$('#up').onchange=e=>{const f=[...e.target.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));uploads=f.map(x=>URL.createObjectURL(x));alert(`${f.length} voiceover file(s) loaded. They play in filename order: line 1, 2, 3…`)};
+
+/* ---------- scene engine ---------- */
+let timers=[],run=0;const cur=$('#cur');
+const clear=()=>{timers.forEach(clearTimeout);timers=[]};const at=(t,f)=>timers.push(setTimeout(f,t*1000));
+function ripple(el){const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect(),d=document.createElement('div');d.className='rip';d.style.left=(r.left+r.width/2-s.left)+'px';d.style.top=(r.top+r.height/2-s.top)+'px';stage.append(d);setTimeout(()=>d.remove(),800)}
+function goto(el){const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect();cur.style.left=(r.left+r.width*.55-s.left)+'px';cur.style.top=(r.top+r.height*.6-s.top)+'px'}
+function typeInto(el,txt){let i=0;el.textContent='';const iv=setInterval(()=>{el.textContent=txt.slice(0,++i);if(i%3==0)SFX.key();if(i>=txt.length)clearInterval(iv)},txt.length>40?32:55);timers.push(iv)}
+function prep(sc){sc.querySelectorAll('.go,.hit').forEach(e=>e.classList.remove('go','hit'));sc.querySelectorAll('[data-type]').forEach(e=>e.textContent='');cur.style.left='105%';cur.style.top='105%'}
+function arm(sc){
+ sc.querySelectorAll('[data-at]').forEach(e=>{const t=+e.dataset.at;at(t,()=>e.classList.add('go'));if(e.dataset.off)at(+e.dataset.off,()=>e.classList.remove('go'));
+  if(e.dataset.type&&e.dataset.cur==null)at(t+.4,()=>typeInto(e,e.dataset.type))});
+ sc.querySelectorAll('[data-cur]').forEach(e=>{const t=+e.dataset.cur;let target=e;if(e.dataset.sel)target=sc.querySelector(e.dataset.sel)||e;
+  at(t,()=>goto(target));at(t+.95,()=>{ripple(target);SFX.click();target.classList.add('hit');if(e.dataset.type)setTimeout(()=>typeInto(e,e.dataset.type),250);if(target.classList.contains('ni'))setTimeout(()=>target.classList.remove('hit'),1800)})})}
+function captions(i,ms){const sents=S[i].say.match(/[^.!?]+[.!?]+/g)||[S[i].say],tot=sents.join('').length;let acc=900;sents.forEach(s=>{const t=acc;at(t/1000,()=>$('#cap').innerHTML=`<span>${s.trim().replace(/Carbon O S/g,'Carbon OS').replace(/P D Fs/g,'PDFs').replace(/S O Ps/g,'SOPs').replace(/A I/g,'AI')}</span>`);acc+=ms*s.length/tot})}
+async function playFrom(start=0){initAudio();if(ac.state==='suspended')ac.resume();const my=++run;clear();speechSynthesis.cancel();let el=S.slice(0,start).reduce((a,s)=>a+s.min,0);
+ for(let i=start;i<S.length;i++){if(my!==run)return;clear();scs.forEach(s=>s.classList.remove('on'));prep(scs[i]);void stage.offsetWidth;scs[i].classList.add('on');
+  const est=Math.max(4000,S[i].say.split(' ').length*380);arm(scs[i]);captions(i,est);SFX[S[i].sfx]?.();duck(true);
+  const min=S[i].min*1000,t0=performance.now(),pv=setInterval(()=>{$('#prog').style.width=Math.min(100,(el+(performance.now()-t0)/1000)/TOTAL*100)+'%'},100);
+  await Promise.all([new Promise(r=>setTimeout(r,min)),new Promise(r=>setTimeout(r,900)).then(()=>speakLine(i))]);
+  clearInterval(pv);el+=S[i].min;duck(false);if(my!==run)return}
+ $('#prog').style.width='100%';$('#cap').innerHTML='';try{parent.postMessage('carbon-demo-end',location.origin)}catch(e){}if(window._rec&&window._rec.state==='recording')setTimeout(()=>window._rec.stop(),1500)}
+if(new URLSearchParams(location.search).has('embed'))document.body.classList.add('embed');
+/* pro voiceover drop-in: put 01.mp3 … 15.mp3 (or .m4a/.wav/.ogg) in /static/voice/ and they are used automatically */
+(async()=>{const found=await Promise.all(S.map(async(_,i)=>{const n=String(i+1).padStart(2,'0');for(const ext of['mp3','m4a','wav','ogg']){try{const u=`/static/voice/${n}.${ext}`,r=await fetch(u,{method:'HEAD'});if(r.ok&&/audio|ogg|octet/i.test(r.headers.get('content-type')||'audio'))return u}catch(e){}}return null}));
+ if(found.every(Boolean)){uploads=found;const t=document.createElement('div');t.className='tag';t.style.cssText='position:absolute;top:2cqmin;left:3cqmin;z-index:25;font-size:1.2cqmin;opacity:.7';t.textContent='STUDIO VOICEOVER';stage.append(t)}})();
+const startNow=()=>{$('#start')?.remove();playFrom(0)};
+$('#go').onclick=startNow;
+addEventListener('message',async e=>{if(e.origin!==location.origin)return;if(e.data==='carbon-demo-play'){initAudio();await new Promise(r=>setTimeout(r,250));if(ac&&ac.state==='running')startNow();else{const s=$('#start');if(s)s.querySelector('button').textContent='▶ Tap to play with sound'}}if(e.data==='carbon-demo-stop'){run++;speechSynthesis.cancel();clear()}});
+$('#replay').onclick=()=>{$('#start')?.remove();playFrom(0)};
+$('#jump').onchange=e=>{$('#start')?.remove();playFrom(+e.target.value)};
+$('#vo').onclick=e=>{voiceOn=!voiceOn;e.target.textContent='🎙 Voice: '+(voiceOn?'on':'off');if(!voiceOn)speechSynthesis.cancel()};
+$('#dl').onclick=()=>{const t='CARBON OS — NARRATION SCRIPT (15 lines, ~3:45)\nVoice direction: warm, confident, unhurried; friendly human presenter; ~150 words per minute. Spell out “Carbon OS”, “PDF”, “SOP”, “AI” as written below.\nExport each line as its own file named 01.mp3, 02.mp3 … 15.mp3, then use “Upload voiceover”.\n\n'+S.map((s,i)=>`${String(i+1).padStart(2,'0')} (${s.min}s max): ${s.say}`).join('\n\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='carbon-os-narration-script.txt';a.click()};
+$('#rec').onclick=async()=>{try{const s=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:true,preferCurrentTab:true}),ch=[],r=new MediaRecorder(s,{mimeType:'video/webm;codecs=vp9,opus',videoBitsPerSecond:9e6});window._rec=r;r.ondataavailable=e=>ch.push(e.data);r.onstop=()=>{s.getTracks().forEach(t=>t.stop());const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(ch,{type:'video/webm'}));a.download='carbon-os-video-ad.webm';a.click()};r.start();$('#start')?.remove();playFrom(0)}catch(e){alert('Recording needs Chrome or Edge with this page open in its own tab. Choose “This tab” and tick “Share tab audio”.')}};
+</script>
+</body>
+</html>
